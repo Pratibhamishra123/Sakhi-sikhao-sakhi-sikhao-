@@ -123,11 +123,6 @@
           <span class="khortha-badge" title="खोरठा भाषा समर्थन जल्द ही जोड़ा जाएगा" data-i18n="khortha_chip">खोरठा — जल्द</span>
         </div>
 
-        <a href="#pilot-form" class="btn btn-primary btn-header-cta" data-i18n="header_cta">
-          <span class="btn-icon">🌾</span>
-          <span class="btn-text" data-i18n="header_cta_text">पायलट से जुड़ें</span>
-        </a>
-
         <!-- Mobile Menu Toggle Button -->
         <button type="button" class="mobile-toggle" id="mobile-menu-btn" aria-expanded="false" aria-controls="main-nav" aria-label="मेनू खोलें">
           <span class="bar"></span>
@@ -436,7 +431,18 @@
           <p class="section-subtitle" data-i18n="sec_teacher_subtitle">
             झारखंड की कुशल दीदियों को सम्मानजनक शिक्षण मंच। 5-चरणीय पारदर्शी सत्यापन के बाद आप मंच शिक्षिका बनती हैं:
           </p>
+          <div class="teacher-top-cta-wrap">
+            <button type="button" id="btnOpenTeacherRegTop" class="btn btn-secondary btn-teacher-top-reg">
+              <span>👩‍🏫</span>
+              <span data-i18n="tr_top_btn">शिक्षिका बनें – Register Now</span>
+            </button>
+            <button type="button" id="btnOpenTeacherLoginTop" class="teacher-inline-link">
+              <span data-i18n="tr_already_started">Already started? Log in to continue</span>
+            </button>
+          </div>
         </div>
+
+        <div id="teacherInfoView">
 
         <!-- 5-Step Verification Stepper -->
         <div class="stepper-box">
@@ -527,6 +533,388 @@
             <div class="fee-pending-tag" data-i18n="fair_pay_pending">राशि: पायलट परीक्षण के दौरान तय की जाएगी (To be decided in pilot)</div>
           </div>
         </div>
+
+        <!-- Bottom Teacher Registration Area (Task 3A) -->
+        <div class="teacher-cta-card" id="teacherBottomCta">
+          <h3 class="teacher-cta-heading" data-i18n="tr_bottom_heading">क्या आप भी शिक्षिका बनना चाहती हैं?</h3>
+          <p class="teacher-cta-desc" data-i18n="tr_bottom_desc">
+            अपना हुनर साझा करें और झारखंड की दूसरी महिलाओं को सिखाने के लिए हमारे मंच से जुड़ें।
+          </p>
+          <div class="teacher-cta-actions">
+            <button type="button" id="btnOpenTeacherRegBottom" class="btn btn-secondary btn-large">
+              <span class="btn-icon">👩‍🏫</span>
+              <span data-i18n="tr_bottom_btn">शिक्षिका बनें – Register Now</span>
+            </button>
+          </div>
+          <div class="teacher-cta-login-row">
+            <button type="button" id="btnOpenTeacherLoginBottom" class="teacher-inline-link">
+              <span data-i18n="tr_already_started">Already started? Log in to continue</span>
+            </button>
+          </div>
+        </div>
+        </div><!-- /#teacherInfoView -->
+
+        <!-- IN-PAGE TEACHER REGISTRATION WIZARD (Task 3B) -->
+        <div id="teacherRegView" class="teacher-reg-panel" hidden>
+          <div class="tr-topbar">
+            <button type="button" id="btnBackToTeacherInfo" class="btn btn-outline tr-back-btn">
+              ← <span data-i18n="tr_back_to_info">Back to Teacher Information (वापस जाएं)</span>
+            </button>
+            <div class="tr-topbar-right">
+              <button type="button" id="btnToggleLoginView" class="teacher-inline-link">
+                <span data-i18n="tr_already_started">Already started? Log in to continue</span>
+              </button>
+              <button type="button" id="btnTeacherLogout" class="btn btn-outline tr-back-btn hidden">
+                <span data-i18n="tr_logout">लॉगआउट (Log Out)</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="teacherServerOffline" class="tr-alert tr-alert-warn hidden" role="alert">
+            ⚠️ <strong>Backend server not connected:</strong> Start the Node.js server (<code>npm start</code> at <code>http://localhost:3000</code>) to save progress, upload files, and take the Skill Test.
+          </div>
+
+          <!-- Resume / Login Form (Inside Same Section) -->
+          <div id="teacherLoginPanel" class="tr-card hidden">
+            <h3 class="tr-step-heading" data-i18n="tr_login_heading">अपना आवेदन जारी रखें (Log in to Continue)</h3>
+            <p class="tr-step-sub" data-i18n="tr_login_sub">अपनी ईमेल और पासवर्ड से लॉगिन करके रुका हुआ चरण या आवेदन स्थिति देखें।</p>
+            <div id="trLoginError" class="tr-alert tr-alert-error hidden" role="alert"></div>
+            <form id="teacherLoginForm" novalidate>
+              <div class="tr-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="trLoginEmail" data-i18n="tr_lbl_email">ईमेल (Email)</label>
+                  <input type="email" id="trLoginEmail" class="form-input" required autocomplete="email">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="trLoginPassword" data-i18n="tr_lbl_password">पासवर्ड (Password)</label>
+                  <input type="password" id="trLoginPassword" class="form-input" required autocomplete="current-password">
+                </div>
+              </div>
+              <div class="tr-btn-row">
+                <button type="button" id="btnCancelLogin" class="btn btn-outline" data-i18n="tr_new_reg_link">नया पंजीकरण करें (New Registration)</button>
+                <button type="submit" id="btnSubmitLogin" class="btn btn-secondary" data-i18n="tr_login_btn">लॉगिन करें (Log In)</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Logged-in Status Summary -->
+          <div id="teacherStatusBanner" class="tr-status-banner hidden">
+            <div>
+              <strong id="trBannerName">—</strong>
+              <span class="tr-meta-sep">•</span>
+              <span id="trBannerDistrict">—</span>
+            </div>
+            <div>
+              <span class="tr-status-badge" id="trBannerStatus">Draft</span>
+            </div>
+          </div>
+
+          <!-- 5-Step Progress Indicator -->
+          <ol class="tr-progress-bar" id="teacherProgressSteps" aria-label="Teacher registration steps">
+            <li class="tr-prog-step active" data-step="1">
+              <span class="tr-prog-num">1</span>
+              <span class="tr-prog-label" data-i18n="tr_prog_1">पंजीकरण (Register)</span>
+            </li>
+            <li class="tr-prog-step" data-step="2">
+              <span class="tr-prog-num">2</span>
+              <span class="tr-prog-label" data-i18n="tr_prog_2">पोर्टफोलियो (Portfolio)</span>
+            </li>
+            <li class="tr-prog-step" data-step="3">
+              <span class="tr-prog-num">3</span>
+              <span class="tr-prog-label" data-i18n="tr_prog_3">वीडियो (Demo Video)</span>
+            </li>
+            <li class="tr-prog-step" data-step="4">
+              <span class="tr-prog-num">4</span>
+              <span class="tr-prog-label" data-i18n="tr_prog_4">परीक्षा (Skill Test)</span>
+            </li>
+            <li class="tr-prog-step" data-step="5">
+              <span class="tr-prog-num">5</span>
+              <span class="tr-prog-label" data-i18n="tr_prog_5">परिणाम (Result)</span>
+            </li>
+          </ol>
+
+          <div id="trStepGlobalMsg" class="tr-alert hidden" role="status"></div>
+
+          <!-- STEP 1: Personal Registration & Eligibility -->
+          <div id="tStep1" class="tr-card">
+            <h3 class="tr-step-heading" data-i18n="tr_s1_heading">चरण 1: व्यक्तिगत पंजीकरण एवं पात्रता (Step 1 of 5)</h3>
+            <p class="tr-step-sub" data-i18n="tr_s1_sub">यह अवसर केवल झारखंड की लड़कियों और महिलाओं के लिए है (कोई आयु सीमा नहीं)।</p>
+
+            <div class="tr-alert tr-alert-info" data-i18n="tr_no_otp_note">
+              ℹ️ ईमेल और मोबाइल नंबर की अभी OTP जांच नहीं होती (कोई SMS/ईमेल सेवा चालू नहीं है)। प्रशासन आपके विवरण व अपलोड किए गए फोटो/वीडियो के आधार पर समीक्षा करेगा।
+            </div>
+
+            <div id="trEligibilityAlert" class="tr-alert tr-alert-error hidden" role="alert"></div>
+
+            <form id="trStep1Form" novalidate>
+              <div class="tr-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="trFullName"><span data-i18n="tr_lbl_fullname">पूरा नाम (Full Name)</span> <span class="required-star">*</span></label>
+                  <input type="text" id="trFullName" class="form-input" required minlength="2" placeholder="उदा. सुनीता महतो / Sunita Mahto">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="trEmail"><span data-i18n="tr_lbl_email">ईमेल (Email)</span> <span class="required-star">*</span></label>
+                  <input type="email" id="trEmail" class="form-input" required placeholder="name@example.com">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="trMobile"><span data-i18n="tr_lbl_mobile">भारतीय मोबाइल नंबर (10 अंक, 6–9 से शुरू)</span> <span class="required-star">*</span></label>
+                  <input type="tel" id="trMobile" class="form-input" required pattern="[6-9][0-9]{9}" maxlength="10" placeholder="9876543210">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="trGender"><span data-i18n="tr_lbl_gender">लिंग (Gender)</span> <span class="required-star">*</span></label>
+                  <select id="trGender" class="form-select" required>
+                    <option value="">-- चुनें (Select) --</option>
+                    <option value="Female">महिला / बालिका (Female)</option>
+                    <option value="Male">पुरुष (Male)</option>
+                    <option value="Other">अन्य (Other)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="trState"><span data-i18n="tr_lbl_state">राज्य / केंद्र शासित प्रदेश (State / UT)</span> <span class="required-star">*</span></label>
+                  <select id="trState" class="form-select" required>
+                    <option value="">-- राज्य चुनें (Select State / UT) --</option>
+                    <option value="Andhra Pradesh">Andhra Pradesh</option>
+                    <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                    <option value="Assam">Assam</option>
+                    <option value="Bihar">Bihar</option>
+                    <option value="Chhattisgarh">Chhattisgarh</option>
+                    <option value="Goa">Goa</option>
+                    <option value="Gujarat">Gujarat</option>
+                    <option value="Haryana">Haryana</option>
+                    <option value="Himachal Pradesh">Himachal Pradesh</option>
+                    <option value="Jharkhand">Jharkhand (झारखंड)</option>
+                    <option value="Karnataka">Karnataka</option>
+                    <option value="Kerala">Kerala</option>
+                    <option value="Madhya Pradesh">Madhya Pradesh</option>
+                    <option value="Maharashtra">Maharashtra</option>
+                    <option value="Manipur">Manipur</option>
+                    <option value="Meghalaya">Meghalaya</option>
+                    <option value="Mizoram">Mizoram</option>
+                    <option value="Nagaland">Nagaland</option>
+                    <option value="Odisha">Odisha</option>
+                    <option value="Punjab">Punjab</option>
+                    <option value="Rajasthan">Rajasthan</option>
+                    <option value="Sikkim">Sikkim</option>
+                    <option value="Tamil Nadu">Tamil Nadu</option>
+                    <option value="Telangana">Telangana</option>
+                    <option value="Tripura">Tripura</option>
+                    <option value="Uttar Pradesh">Uttar Pradesh</option>
+                    <option value="Uttarakhand">Uttarakhand</option>
+                    <option value="West Bengal">West Bengal</option>
+                    <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands (UT)</option>
+                    <option value="Chandigarh">Chandigarh (UT)</option>
+                    <option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and Daman and Diu (UT)</option>
+                    <option value="Delhi">Delhi (NCT)</option>
+                    <option value="Jammu and Kashmir">Jammu and Kashmir (UT)</option>
+                    <option value="Ladakh">Ladakh (UT)</option>
+                    <option value="Lakshadweep">Lakshadweep (UT)</option>
+                    <option value="Puducherry">Puducherry (UT)</option>
+                  </select>
+                </div>
+                <div class="form-group hidden" id="trDistrictGroup">
+                  <label class="form-label" for="trDistrict"><span data-i18n="tr_lbl_district">झारखंड का ज़िला (District)</span> <span class="required-star">*</span></label>
+                  <select id="trDistrict" class="form-select">
+                    <option value="">-- ज़िला चुनें (Select District) --</option>
+                    <option value="Bokaro">Bokaro (बोकारो)</option>
+                    <option value="Chatra">Chatra (चतरा)</option>
+                    <option value="Deoghar">Deoghar (देवघर)</option>
+                    <option value="Dhanbad">Dhanbad (धनबाद)</option>
+                    <option value="Dumka">Dumka (दुमका)</option>
+                    <option value="East Singhbhum">East Singhbhum (पूर्वी सिंहभूम)</option>
+                    <option value="Garhwa">Garhwa (गढ़वा)</option>
+                    <option value="Giridih">Giridih (गिरिडीह)</option>
+                    <option value="Godda">Godda (गोड्डा)</option>
+                    <option value="Gumla">Gumla (गुमला)</option>
+                    <option value="Hazaribagh">Hazaribagh (हजारीबाग)</option>
+                    <option value="Jamtara">Jamtara (जामताड़ा)</option>
+                    <option value="Khunti">Khunti (खूंटी)</option>
+                    <option value="Koderma">Koderma (कोडरमा)</option>
+                    <option value="Latehar">Latehar (लातेहार)</option>
+                    <option value="Lohardaga">Lohardaga (लोहरदगा)</option>
+                    <option value="Pakur">Pakur (पाकुड़)</option>
+                    <option value="Palamu">Palamu (पलामू)</option>
+                    <option value="Ramgarh">Ramgarh (रामगढ़)</option>
+                    <option value="Ranchi">Ranchi (रांची)</option>
+                    <option value="Sahibganj">Sahibganj (साहिबगंज)</option>
+                    <option value="Seraikela-Kharsawan">Seraikela-Kharsawan (सरायकेला-खरसावां)</option>
+                    <option value="Simdega">Simdega (सिमडेगा)</option>
+                    <option value="West Singhbhum">West Singhbhum (पश्चिमी सिंहभूम)</option>
+                  </select>
+                </div>
+                <div class="form-group" id="trPasswordGroup">
+                  <label class="form-label" for="trPassword"><span data-i18n="tr_lbl_password_min">पासवर्ड बनाएं (कम से कम 8 अक्षर — बाद में लॉगिन हेतु)</span> <span class="required-star">*</span></label>
+                  <input type="password" id="trPassword" class="form-input" minlength="8" placeholder="Minimum 8 characters">
+                </div>
+              </div>
+
+              <label class="check-label" style="margin:0.75rem 0 1.25rem;" id="trConsentLabel">
+                <input type="checkbox" id="trConsent" required>
+                <span class="check-text" data-i18n="tr_consent_text">मैं सहमत हूं कि मेरे विवरण और अपलोड किए गए फोटो/वीडियो का उपयोग केवल मेरे शिक्षिका आवेदन की समीक्षा के लिए किया जाएगा। (I agree that my details and uploads will be used only to review my teacher application.)</span>
+              </label>
+
+              <div class="tr-btn-row tr-btn-end">
+                <button type="submit" id="trStep1NextBtn" class="btn btn-secondary btn-large">
+                  <span data-i18n="tr_next_btn">अगला चरण (Next)</span> →
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- STEP 2: Portfolio & Experience -->
+          <div id="tStep2" class="tr-card hidden">
+            <h3 class="tr-step-heading" data-i18n="tr_s2_heading">अपना हुनर और अनुभव दिखाएं (Portfolio &amp; Experience)</h3>
+            <p class="tr-step-sub" data-i18n="tr_s2_sub">पोर्टफोलियो फोटो और पुराना शिक्षण अनुभव अनिवार्य नहीं है। आपके पास जो जानकारी हो वह साझा करें।</p>
+
+            <form id="trStep2Form" novalidate>
+              <div class="tr-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="trSkillCraft" data-i18n="tr_lbl_craft">आप कौन-सा हुनर या शिल्प करती हैं? (What skill or craft do you practise?)</label>
+                  <input type="text" id="trSkillCraft" class="form-input" placeholder="उदा. सोहराई पेंटिंग, सिलाई, बांस शिल्प">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="trYearsPracticing" data-i18n="tr_lbl_years">आप यह काम कितने समय से कर रही हैं? (How long have you been practising it?)</label>
+                  <input type="text" id="trYearsPracticing" class="form-input" placeholder="उदा. 3 साल / 6 महीने">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="trTaughtBefore" data-i18n="tr_lbl_taught">क्या आपने पहले किसी को सिखाया है? (Have you taught anyone before?)</label>
+                <select id="trTaughtBefore" class="form-select">
+                  <option value="false">नहीं (No)</option>
+                  <option value="true">हाँ (Yes)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="trExperienceDesc" data-i18n="tr_lbl_exp_desc">अपने अनुभव का संक्षिप्त विवरण लिखें (Describe your experience)</label>
+                <textarea id="trExperienceDesc" class="form-textarea" rows="3" placeholder="अपने हाथ के काम या सिखाने के अनुभव के बारे में बताएं..."></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="trImagesInput" data-i18n="tr_lbl_images">अपने हस्तनिर्मित उत्पाद या काम की तस्वीरें (वैकल्पिक — JPG/PNG/WebP, अधिकतम 5 MB प्रति फोटो, कुल 10 फोटो)</label>
+                <input type="file" id="trImagesInput" class="form-input" accept="image/jpeg,image/png,image/webp" multiple>
+              </div>
+
+              <div id="trPortfolioPreview" class="tr-thumb-grid"></div>
+
+              <div class="tr-btn-row">
+                <button type="button" id="trStep2PrevBtn" class="btn btn-outline">← <span data-i18n="tr_prev_btn">पिछला (Previous)</span></button>
+                <button type="submit" id="trStep2NextBtn" class="btn btn-secondary btn-large"><span data-i18n="tr_next_btn">अगला चरण (Next)</span> →</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- STEP 3: Teaching Demo Video -->
+          <div id="tStep3" class="tr-card hidden">
+            <h3 class="tr-step-heading" data-i18n="tr_s3_heading">अपना हुनर वीडियो के माध्यम से दिखाएं (Teaching Demo Video)</h3>
+            <p class="tr-step-sub" data-i18n="tr_s3_sub">अपने हुनर या किसी नई छात्रा को सिखाने का एक छोटा पहले से रिकॉर्ड किया वीडियो अपलोड करें (MP4, MOV या WebM, अधिकतम 200 MB)। कोई लाइव कॉल या ऑफलाइन टेस्ट जरूरी नहीं है।</p>
+
+            <div class="form-group">
+              <label class="form-label" for="trVideoInput" data-i18n="tr_lbl_video">डेमो वीडियो चुनें (Choose 1 video — MP4 / MOV / WebM)</label>
+              <input type="file" id="trVideoInput" class="form-input" accept=".mp4,.mov,.webm,video/mp4,video/quicktime,video/webm">
+            </div>
+
+            <div id="trVideoProgressWrap" class="tr-progress-wrap hidden">
+              <div class="tr-progress-track"><div id="trVideoProgressBar" class="tr-progress-fill" style="width:0%"></div></div>
+              <div id="trVideoProgressText" class="tr-progress-text">0%</div>
+            </div>
+
+            <div id="trVideoPreviewBox" class="tr-video-box hidden">
+              <p><strong>अपलोड किया गया वीडियो (Uploaded File):</strong> <span id="trVideoFileName"></span> <span class="tr-status-badge">✓ Uploaded Successfully</span></p>
+              <video id="trVideoPlayer" controls class="tr-video-player"></video>
+              <p id="trVideoMovFallback" class="tr-alert tr-alert-info hidden">
+                ✓ वीडियो सुरक्षित रूप से अपलोड हो गया है (ब्राउज़र इस वीडियो फॉर्मेट का प्रीव्यू नहीं चला सका, लेकिन एडमिन इसे जांच सकेंगे)।
+              </p>
+            </div>
+
+            <div class="tr-btn-row">
+              <button type="button" id="trStep3PrevBtn" class="btn btn-outline">← <span data-i18n="tr_prev_btn">पिछला (Previous)</span></button>
+              <button type="button" id="trStep3NextBtn" class="btn btn-secondary btn-large"><span data-i18n="tr_next_btn">अगला चरण (Next)</span> →</button>
+            </div>
+          </div>
+
+          <!-- STEP 4: Platform Skill Test -->
+          <div id="tStep4" class="tr-card hidden">
+            <h3 class="tr-step-heading" data-i18n="tr_s4_heading">मंच कौशल परीक्षा (Platform Skill Test)</h3>
+
+            <div id="trTestSetup">
+              <div class="form-group">
+                <label class="form-label" for="trSubjectSelect" data-i18n="tr_lbl_subject">Select Your Subject – आप कौन-सा विषय पढ़ाना चाहती हैं?</label>
+                <select id="trSubjectSelect" class="form-select">
+                  <option value="">-- विषय चुनें (Select Subject) --</option>
+                  <option value="Sohrai Art">Sohrai Art (सोहराई कला)</option>
+                  <option value="Stitching">Stitching (सिलाई)</option>
+                  <option value="Embroidery">Embroidery (कढ़ाई)</option>
+                  <option value="Handicrafts">Handicrafts (हस्तशिल्प)</option>
+                  <option value="Painting">Painting (चित्रकला)</option>
+                  <option value="Weaving">Weaving (बुनाई)</option>
+                  <option value="Mehndi">Mehndi (मेहंदी)</option>
+                  <option value="Other">Other (अन्य)</option>
+                </select>
+              </div>
+
+              <div class="form-group hidden" id="trSubjectOtherWrap">
+                <label class="form-label" for="trSubjectOther" data-i18n="tr_lbl_subject_other">अपने विषय का नाम लिखें (Specify your subject)</label>
+                <input type="text" id="trSubjectOther" class="form-input" placeholder="उदा. टेराकोटा / लाह की चूड़ियाँ">
+              </div>
+
+              <div class="tr-instructions-box">
+                <h4 data-i18n="tr_instr_title">परीक्षा के नियम (Test Instructions):</h4>
+                <ul>
+                  <li>Total Questions: <strong>10</strong> (5 विषय से + 5 सामान्य शिक्षण प्रश्न)</li>
+                  <li>Duration: <strong>20 Minutes</strong> (समय समाप्त होने पर स्वतः जमा)</li>
+                  <li>Format: Objective MCQ • 4 options per question • 1 correct answer • 1 mark each</li>
+                  <li>Passing Marks: <strong>5 / 10</strong></li>
+                </ul>
+              </div>
+
+              <div id="trNoBankNotice" class="tr-alert tr-alert-warn hidden" role="status"></div>
+
+              <div class="tr-btn-row">
+                <button type="button" id="trStep4PrevBtn" class="btn btn-outline">← <span data-i18n="tr_prev_btn">पिछला (Previous)</span></button>
+                <button type="button" id="trStartTestBtn" class="btn btn-secondary btn-large" data-i18n="tr_start_test_btn">परीक्षा शुरू करें (Start Test)</button>
+              </div>
+            </div>
+
+            <!-- Live MCQ Test Runner -->
+            <div id="trTestRunner" class="hidden">
+              <div class="tr-test-bar">
+                <div><strong id="trTestSubjectTitle">Subject</strong> • <span id="trQuestionCounter">Question 1 of 10</span></div>
+                <div class="tr-timer-pill" id="trTestTimer">⏱️ 20:00</div>
+              </div>
+
+              <div class="tr-palette" id="trTestPalette" aria-label="Question navigation"></div>
+
+              <div id="trQuestionBox" class="tr-question-box"></div>
+
+              <div class="tr-btn-row">
+                <button type="button" id="trQPrevBtn" class="btn btn-outline">← पिछला प्रश्न (Prev)</button>
+                <button type="button" id="trQNextBtn" class="btn btn-outline">अगला प्रश्न (Next) →</button>
+                <button type="button" id="trSubmitTestBtn" class="btn btn-secondary">परीक्षा जमा करें (Submit Test)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 5: Instant Result & Status -->
+          <div id="tStep5" class="tr-card hidden">
+            <h3 class="tr-step-heading" data-i18n="tr_s5_heading">चरण 5: कौशल परीक्षा परिणाम व आवेदन स्थिति (Step 5 of 5)</h3>
+            <div class="tr-result-box" id="trResultBox">
+              <div class="tr-detail-grid">
+                <div class="tr-detail-item"><label>आवेदिका का नाम (Name)</label><strong id="resName">—</strong></div>
+                <div class="tr-detail-item"><label>चयनित विषय (Subject)</label><strong id="resSubject">—</strong></div>
+                <div class="tr-detail-item"><label>प्राप्त अंक (Marks Obtained)</label><strong id="resScore">—</strong></div>
+                <div class="tr-detail-item"><label>परिणाम (Pass/Fail)</label><strong id="resPassFail">—</strong></div>
+                <div class="tr-detail-item"><label>आवेदन स्थिति (Application Status)</label><strong id="resAppStatus">—</strong></div>
+              </div>
+              <div id="resMessageBanner" class="tr-alert"></div>
+            </div>
+
+            <div class="tr-btn-row" style="margin-top:1.25rem;">
+              <button type="button" id="trRetestBtn" class="btn btn-outline hidden">दोबारा परीक्षा दें (Retake Test)</button>
+              <button type="button" id="trDoneBackBtn" class="btn btn-secondary btn-large" data-i18n="tr_back_teacher_btn">← Back to Teacher Page (शिक्षिका पेज पर वापस जाएं)</button>
+            </div>
+          </div>
+        </div><!-- /#teacherRegView -->
       </div>
     </section>
 
@@ -625,9 +1013,6 @@
                 <span class="btn-icon">▶️</span>
                 <span data-i18n="btn_watch_demo">मुफ्त डेमो देखें (Free Demo)</span>
               </button>
-              <a href="#pilot-form" class="btn btn-outline" onclick="selectRoleInForm('student')">
-                <span data-i18n="btn_enroll_interest">दाखिले की रुचि बताएं</span> →
-              </a>
             </div>
           </div>
         </div>
@@ -698,6 +1083,7 @@
             </div>
           </div>
         </div>
+        <div class="role-reg-mount" data-role-reg="student"></div>
       </div>
     </section>
 
@@ -802,6 +1188,7 @@
             </div>
           </div>
         </div>
+        <div class="role-reg-mount" data-role-reg="sangi_hub"></div>
       </div>
     </section>
 
@@ -956,6 +1343,7 @@
             ⚖️ <strong>स्पष्ट नोट:</strong> आमदनी की कोई गारंटी नहीं दी जा सकती। सफलता उत्पाद की गुणवत्ता, बाजार मांग, सही मूल्य और ग्राहक के भरोसे पर निर्भर करती है।
           </div>
         </div>
+        <div class="role-reg-mount" data-role-reg="seller"></div>
       </div>
     </section>
 
@@ -979,8 +1367,40 @@
           <div class="rule-chip">🚚 <span data-i18n="c_rule_pan">पूरे भारत में डिलीवरी की योजना जारी है</span></div>
         </div>
 
-        <!-- 6 Sample Product Cards (Illustrated SVGs, tagged Sample / Coming Soon) -->
-        <div class="grid-3 sample-products-grid">
+        <!-- Marketplace Toolbar & Seller Upload Entry -->
+        <div id="marketplaceToolbar" class="tr-card" style="margin-bottom:1.5rem;padding:1rem 1.25rem;">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+            <div style="display:flex;flex-wrap:wrap;gap:10px;flex:1 1 360px;">
+              <select id="marketplaceCategoryFilter" class="form-select" style="flex:1 1 180px;" aria-label="Filter by category">
+                <option value="all">सभी श्रेणियाँ (All Categories)</option>
+                <option value="Painting">Painting (चित्रकला)</option>
+                <option value="Stitching">Stitching (सिलाई)</option>
+                <option value="Traditional Handicrafts">Traditional Handicrafts</option>
+                <option value="Food Products">Food Products</option>
+                <option value="Books">Books</option>
+              </select>
+              <input type="search" id="marketplaceSearchInput" class="form-input" style="flex:1 1 200px;" placeholder="उत्पाद खोजें (Search products)..." aria-label="Search products">
+            </div>
+            <button type="button" id="btnOpenProductUpload" class="btn btn-secondary">
+              <span>📦</span>
+              <span>अपना उत्पाद अपलोड करें – Upload Your Product</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="marketplaceOfflineBanner" class="tr-alert tr-alert-warn hidden" role="status">
+          ⚠️ Marketplace &amp; product upload work only when the server is running. Showing sample preview cards below.
+        </div>
+
+        <!-- Live Approved Marketplace View -->
+        <div id="marketplaceLiveView">
+          <div id="marketplaceLiveGrid" class="grid-3 sample-products-grid hidden"></div>
+          <div id="marketplaceEmptyFilter" class="tr-alert tr-alert-info hidden">
+            कोई अनुमोदित उत्पाद आपकी खोज से मेल नहीं खाता (No approved products match your filter).
+          </div>
+
+          <!-- Sample Product Cards (shown when 0 approved products in DB) -->
+          <div id="marketplaceSampleFallback" class="grid-3 sample-products-grid">
           <!-- Product 1 -->
           <article class="sample-card">
             <div class="sample-art-box">
@@ -1047,7 +1467,140 @@
               </div>
             </div>
           </article>
-        </div>
+          </div>
+        </div><!-- /#marketplaceLiveView -->
+
+        <!-- IN-PAGE SELLER UPLOAD & MY PRODUCTS PANEL -->
+        <div id="productUploadPanel" class="tr-card hidden" style="margin-top:1.5rem;">
+          <div class="tr-topbar">
+            <button type="button" id="btnBackToMarketplace" class="btn btn-outline tr-back-btn">← हाट पर वापस जाएं (Back to Marketplace)</button>
+            <button type="button" id="btnSellerLogout" class="btn btn-outline tr-back-btn hidden">लॉगआउट (Seller Logout)</button>
+          </div>
+
+          <div id="sellerUploadOffline" class="tr-alert tr-alert-warn hidden" role="alert">
+            ⚠️ Product upload works only when the server is running.
+          </div>
+
+          <!-- Seller Verification -->
+          <div id="sellerVerifyBox">
+            <h3 class="tr-step-heading">विक्रेता सत्यापन (Seller Verification)</h3>
+            <p class="tr-step-sub">उत्पाद अपलोड करने के लिए अपना Seller ID (जैसे SSSS1 या SSSS2) और पंजीकृत मोबाइल नंबर दर्ज करें।</p>
+            <div class="tr-alert tr-alert-info">
+              ℹ️ यह केवल पायलट डेमो सत्यापन है (Demo-level check, not a production login)।
+            </div>
+            <div id="sellerVerifyErr" class="tr-alert tr-alert-error hidden" role="alert"></div>
+            <form id="sellerVerifyForm" novalidate>
+              <div class="tr-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="sellerVerifyCode">Seller ID (SSSS1 / SSSS2) *</label>
+                  <input type="text" id="sellerVerifyCode" class="form-input" required placeholder="SSSS1">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="sellerVerifyMobile">पंजीकृत मोबाइल नंबर (Registered Mobile) *</label>
+                  <input type="tel" id="sellerVerifyMobile" class="form-input" required maxlength="10" placeholder="9876543210">
+                </div>
+              </div>
+              <div class="tr-btn-row tr-btn-end">
+                <button type="submit" id="btnVerifySeller" class="btn btn-secondary btn-large">सत्यापित करें और आगे बढ़ें (Verify &amp; Continue)</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Verified Seller Workspace -->
+          <div id="sellerWorkspaceBox" class="hidden">
+            <div class="tr-status-banner">
+              <div>सत्यापित विक्रेता (Verified Seller): <strong id="sellerVerifiedBadge">SSSS1</strong></div>
+              <div><span class="tr-status-badge">Session Active (30 min)</span></div>
+            </div>
+
+            <div id="prodGlobalErr" class="tr-alert tr-alert-error hidden" role="alert"></div>
+            <div id="prodGlobalOk" class="tr-alert tr-alert-info hidden" role="status"></div>
+
+            <!-- Upload New Product Form -->
+            <form id="productUploadForm" novalidate style="margin-bottom:2rem;">
+              <h3 class="tr-step-heading">नया उत्पाद अपलोड करें (Upload Product)</h3>
+              <div class="tr-grid-2">
+                <div class="form-group">
+                  <label class="form-label">Seller ID (Auto-filled)</label>
+                  <input type="text" id="prodSellerIdLabel" class="form-input" readonly>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prodCategory">श्रेणी (Category) *</label>
+                  <select id="prodCategory" class="form-select" required>
+                    <option value="">-- श्रेणी चुनें --</option>
+                    <option value="Painting">Painting (चित्रकला)</option>
+                    <option value="Stitching">Stitching (सिलाई)</option>
+                    <option value="Traditional Handicrafts">Traditional Handicrafts</option>
+                    <option value="Food Products">Food Products</option>
+                    <option value="Books">Books</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prodTitle">उत्पाद का नाम (Product Name) *</label>
+                  <input type="text" id="prodTitle" class="form-input" required placeholder="उदा. सोहराई वॉल प्लेट">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prodMaterial">प्रयुक्त सामग्री (Material Used) *</label>
+                  <input type="text" id="prodMaterial" class="form-input" required placeholder="उदा. प्राकृतिक मिट्टी व रंग">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prodPrice">मूल्य ₹ में (Price in ₹) *</label>
+                  <input type="number" id="prodPrice" class="form-input" required min="1" step="0.01" placeholder="250">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prodQty">उपलब्ध मात्रा (Available Quantity ≥ 1) *</label>
+                  <input type="number" id="prodQty" class="form-input" required min="1" step="1" placeholder="5">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prodDescription">उत्पाद विवरण (Description) *</label>
+                <textarea id="prodDescription" class="form-textarea" rows="3" required placeholder="उत्पाद का आकार, उपयोग और खासियत लिखें..."></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prodPhotosInput">उत्पाद की 1–4 तस्वीरें (JPG/PNG/WebP, अधिकतम 5 MB प्रति फोटो) *</label>
+                <input type="file" id="prodPhotosInput" class="form-input" accept="image/jpeg,image/png,image/webp" multiple required>
+              </div>
+              <div class="tr-btn-row tr-btn-end">
+                <button type="submit" id="prodSubmitBtn" class="btn btn-secondary btn-large">समीक्षा के लिए भेजें (Submit Product)</button>
+              </div>
+            </form>
+
+            <!-- Resubmit Rejected Product Inline Box -->
+            <div id="resubmitProductBox" class="tr-card hidden" style="background:var(--c-bg);margin-bottom:2rem;border-color:var(--c-terracotta);">
+              <div class="tr-topbar">
+                <h4 class="tr-step-heading" style="margin:0;">अस्वीकृत उत्पाद सुधारें और पुनः भेजें (Edit &amp; Resubmit)</h4>
+                <button type="button" id="btnCancelResubmit" class="btn btn-outline tr-back-btn">✕ Cancel</button>
+              </div>
+              <form id="resubmitProductForm" novalidate>
+                <input type="hidden" id="resubId">
+                <div class="tr-grid-2">
+                  <div class="form-group"><label class="form-label" for="resubTitle">Product Name *</label><input id="resubTitle" class="form-input" required></div>
+                  <div class="form-group"><label class="form-label" for="resubCategory">Category *</label>
+                    <select id="resubCategory" class="form-select" required>
+                      <option value="Painting">Painting</option>
+                      <option value="Stitching">Stitching</option>
+                      <option value="Traditional Handicrafts">Traditional Handicrafts</option>
+                      <option value="Food Products">Food Products</option>
+                      <option value="Books">Books</option>
+                    </select>
+                  </div>
+                  <div class="form-group"><label class="form-label" for="resubPrice">Price (₹) *</label><input id="resubPrice" type="number" min="1" step="0.01" class="form-input" required></div>
+                  <div class="form-group"><label class="form-label" for="resubQty">Quantity *</label><input id="resubQty" type="number" min="1" step="1" class="form-input" required></div>
+                  <div class="form-group"><label class="form-label" for="resubMaterial">Material *</label><input id="resubMaterial" class="form-input" required></div>
+                  <div class="form-group"><label class="form-label" for="resubPhotos">Replace Photos (optional, 1–4 JPG/PNG/WebP)</label><input id="resubPhotos" type="file" class="form-input" accept="image/jpeg,image/png,image/webp" multiple></div>
+                </div>
+                <div class="form-group"><label class="form-label" for="resubDesc">Description *</label><textarea id="resubDesc" class="form-textarea" rows="3" required></textarea></div>
+                <div class="tr-btn-row tr-btn-end">
+                  <button type="submit" id="resubSubmitBtn" class="btn btn-secondary">Resubmit for Approval</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- My Products List -->
+            <h3 class="tr-step-heading">मेरे उत्पाद (My Products)</h3>
+            <div id="myProductsList" class="grid-3 sample-products-grid" style="margin-top:1rem;"></div>
+          </div>
+        </div><!-- /#productUploadPanel -->
       </div>
     </section>
 
@@ -1095,6 +1648,7 @@
             <div class="fee-pending-tag" data-i18n="del_fee_pending">प्रति-पार्सल कमाई: पायलट परीक्षण में तय की जाएगी</div>
           </div>
         </div>
+        <div class="role-reg-mount" data-role-reg="delivery"></div>
       </div>
     </section>
 
@@ -1163,200 +1717,7 @@
     <!-- SECTION DIVIDER -->
     <div class="sohrai-border-strip" aria-hidden="true"></div>
 
-    <!-- 11. PILOT / HELP US BUILD THIS (Interest Form) -->
-    <section class="section pilot-section" id="pilot-form" aria-labelledby="pilot-title">
-      <div class="container">
-        <div class="pilot-layout">
-          <div class="pilot-intro">
-            <span class="section-kicker" data-i18n="pilot_kicker">पायलट योजना: साथ मिलकर बनाएं</span>
-            <h2 id="pilot-title" class="section-title" data-i18n="pilot_title">सुनें → परखें → सुधारें (Listen • Test • Improve)</h2>
-            <p class="pilot-lead" data-i18n="pilot_lead">
-              हम शुरुआत में 10–15 दीदियों से संवाद, एक छोटा पायलट क्षेत्र और एक प्रायोगिक संगी हब कार्यशाला से जांच कर रहे हैं:
-            </p>
-
-            <div class="pilot-steps-mini">
-              <div class="mini-step">
-                <span class="m-num">1</span>
-                <div>
-                  <strong>10–15 दीदियों से संवाद:</strong>
-                  <span>घर की परिस्थितियां, सीखने की इच्छा और फोन की आदतों को समझना।</span>
-                </div>
-              </div>
-              <div class="mini-step">
-                <span class="m-num">2</span>
-                <div>
-                  <strong>एक छोटा पायलट क्षेत्र:</strong>
-                  <span>झारखंड का एक विशेष ब्लॉक चुनकर केवल 2–3 प्राथमिक हुनर से शुरुआत।</span>
-                </div>
-              </div>
-              <div class="mini-step">
-                <span class="m-num">3</span>
-                <div>
-                  <strong>एक व्यावहारिक संगी हब कार्यशाला:</strong>
-                  <span>प्रत्यक्ष परीक्षण करके पंजीकरण, किट वितरण व अभ्यास को सरल बनाना।</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="privacy-note">
-              <span class="lock-icon">🔒</span>
-              <span data-i18n="form_privacy_line">हम आपके इस विवरण का उपयोग केवल पायलट योजना के संपर्क व सुधार हेतु करेंगे।</span>
-            </div>
-          </div>
-
-          <!-- Interest Form Card -->
-          <div class="pilot-form-card">
-            <div class="form-card-header">
-              <h3 class="form-heading" data-i18n="form_heading">अपनी रुचि साझा करें</h3>
-              <p class="form-sub" data-i18n="form_sub">आप क्या सीखना, सिखाना या बेचना चाहती हैं? हमें बताएं:</p>
-            </div>
-
-            <form id="interestForm" novalidate aria-label="पायलट अभिरुचि फॉर्म">
-              <!-- Name -->
-              <div class="form-group">
-                <label for="userName" class="form-label">
-                  <span data-i18n="form_lbl_name">आपका पूरा नाम</span>
-                  <span class="required-star">*</span>
-                </label>
-                <input type="text" id="userName" name="userName" class="form-input" placeholder="उदा. अनीता देवी / Anita Devi" required minlength="2" autocomplete="name">
-                <span class="field-error" id="nameError" aria-live="polite"></span>
-              </div>
-
-              <!-- Phone -->
-              <div class="form-group">
-                <label for="userPhone" class="form-label">
-                  <span data-i18n="form_lbl_phone">मोबाइल नंबर (WhatsApp या कॉलिंग)</span>
-                  <span class="required-star">*</span>
-                </label>
-                <input type="tel" id="userPhone" name="userPhone" class="form-input" placeholder="10 अंकों का मोबाइल नंबर" required pattern="[0-9]{10}" autocomplete="tel">
-                <span class="field-error" id="phoneError" aria-live="polite"></span>
-              </div>
-
-              <!-- District of Jharkhand (All 24 Districts) -->
-              <div class="form-group">
-                <label for="userDistrict" class="form-label">
-                  <span data-i18n="form_lbl_district">झारखंड का आपका ज़िला</span>
-                  <span class="required-star">*</span>
-                </label>
-                <select id="userDistrict" name="userDistrict" class="form-select" required>
-                  <option value="" disabled selected data-i18n="form_select_district">-- अपना ज़िला चुनें --</option>
-                  <option value="Bokaro">बोकारो (Bokaro)</option>
-                  <option value="Chatra">चतरा (Chatra)</option>
-                  <option value="Deoghar">देवघर (Deoghar)</option>
-                  <option value="Dhanbad">धनबाद (Dhanbad)</option>
-                  <option value="Dumka">दुमका (Dumka)</option>
-                  <option value="East Singhbhum">पूर्वी सिंहभूम (East Singhbhum)</option>
-                  <option value="Garhwa">गढ़वा (Garhwa)</option>
-                  <option value="Giridih">गिरिडीह (Giridih)</option>
-                  <option value="Godda">गोड्डा (Godda)</option>
-                  <option value="Gumla">गुमला (Gumla)</option>
-                  <option value="Hazaribagh">हजारीबाग (Hazaribagh)</option>
-                  <option value="Jamtara">जामताड़ा (Jamtara)</option>
-                  <option value="Khunti">खूंटी (Khunti)</option>
-                  <option value="Koderma">कोडरमा (Koderma)</option>
-                  <option value="Latehar">लातेहार (Latehar)</option>
-                  <option value="Lohardaga">लोहरदगा (Lohardaga)</option>
-                  <option value="Pakur">पाकुड़ (Pakur)</option>
-                  <option value="Palamu">पलामू (Palamu)</option>
-                  <option value="Ramgarh">रामगढ़ (Ramgarh)</option>
-                  <option value="Ranchi">रांची (Ranchi)</option>
-                  <option value="Sahibganj">साहिबगंज (Sahibganj)</option>
-                  <option value="Saraikela Kharsawan">सरायकेला खरसावां (Saraikela Kharsawan)</option>
-                  <option value="Simdega">सिमडेगा (Simdega)</option>
-                  <option value="West Singhbhum">पश्चिमी सिंहभूम (West Singhbhum)</option>
-                </select>
-                <span class="field-error" id="districtError" aria-live="polite"></span>
-              </div>
-
-              <!-- Roles (6 Roles + 2 Special Preferences Checkboxes) -->
-              <div class="form-group">
-                <fieldset class="roles-fieldset">
-                  <legend class="form-label">
-                    <span data-i18n="form_lbl_roles">आप किस रूप में जुड़ना चाहती हैं? (एक या अधिक चुनें)</span>
-                    <span class="required-star">*</span>
-                  </legend>
-                  <div class="checkbox-grid">
-                    <label class="check-label">
-                      <input type="checkbox" name="roles" value="teacher" id="role-teacher">
-                      <span class="check-text" data-i18n="role_opt_teacher">शिक्षिका (Teacher)</span>
-                    </label>
-                    <label class="check-label">
-                      <input type="checkbox" name="roles" value="student" id="role-student">
-                      <span class="check-text" data-i18n="role_opt_student">विद्यार्थी (Student)</span>
-                    </label>
-                    <label class="check-label">
-                      <input type="checkbox" name="roles" value="seller" id="role-seller">
-                      <span class="check-text" data-i18n="role_opt_seller">विक्रेता (Seller)</span>
-                    </label>
-                    <label class="check-label">
-                      <input type="checkbox" name="roles" value="buyer" id="role-buyer">
-                      <span class="check-text" data-i18n="role_opt_buyer">खरीदार (Buyer)</span>
-                    </label>
-                    <label class="check-label">
-                      <input type="checkbox" name="roles" value="delivery" id="role-delivery">
-                      <span class="check-text" data-i18n="role_opt_delivery">डिलीवरी साथी (Delivery Partner)</span>
-                    </label>
-                    <label class="check-label">
-                      <input type="checkbox" name="roles" value="hub" id="role-hub">
-                      <span class="check-text" data-i18n="role_opt_hub">संगी हब सदस्य (Sangi Hub)</span>
-                    </label>
-                    <!-- Special Preferences -->
-                    <label class="check-label check-special">
-                      <input type="checkbox" name="roles" value="travel_hub" id="role-travel-hub">
-                      <span class="check-text" data-i18n="role_opt_travel">संगी हब कार्यशाला में सिखाने हेतु (यात्रा के लिए तैयार)</span>
-                    </label>
-                    <label class="check-label check-special">
-                      <input type="checkbox" name="roles" value="outreach" id="role-outreach">
-                      <span class="check-text" data-i18n="role_opt_outreach">अपने क्षेत्र में जागरूकता व संपर्क (Outreach) में रुचि</span>
-                    </label>
-                  </div>
-                  <span class="field-error" id="rolesError" aria-live="polite"></span>
-                </fieldset>
-              </div>
-
-              <!-- Preferred Language -->
-              <div class="form-group">
-                <label for="userLang" class="form-label" data-i18n="form_lbl_lang">पसंदीदा बातचीत की भाषा</label>
-                <select id="userLang" name="userLang" class="form-select">
-                  <option value="Hindi" selected>हिन्दी (Hindi)</option>
-                  <option value="Khortha">खोरठा (Khortha)</option>
-                  <option value="Other">अन्य क्षेत्रीय भाषा (Other Local Language)</option>
-                </select>
-              </div>
-
-              <!-- Skill Text -->
-              <div class="form-group">
-                <label for="userSkill" class="form-label" data-i18n="form_lbl_skill">वह हुनर जो आप सीखना या सिखाना चाहती हैं</label>
-                <textarea id="userSkill" name="userSkill" class="form-textarea" rows="3" placeholder="उदा. मुझे सिलाई आती है, या मैं सोहराई पेंटिंग सीखना चाहती हूं..."></textarea>
-              </div>
-
-              <button type="submit" class="btn btn-primary btn-large btn-full" id="submitBtn">
-                <span class="btn-icon">🌾</span>
-                <span class="btn-text" data-i18n="form_btn_submit">पायलट में रुचि दर्ज करें</span>
-              </button>
-            </form>
-
-            <!-- Thank You Box -->
-            <div class="thank-you-card" id="thankYouMessage" style="display: none;" role="status">
-              <div class="thank-icon">🌸</div>
-              <h4 class="thank-title" data-i18n="thank_title">जोहार दीदी! आपकी जानकारी दर्ज हो गई है।</h4>
-              <p class="thank-desc" data-i18n="thank_desc">
-                आपकी रुचि को स्थानीय स्तर पर सुरक्षित सहेज लिया गया है। जैसे ही आपके जिले/ब्लॉक में पहली कार्यशाला तय होगी, हम आपसे संपर्क करेंगे।
-              </p>
-              <div class="saved-preview-box" id="savedDataPreview"></div>
-              <button type="button" class="btn btn-secondary btn-full" id="btnResetForm" data-i18n="thank_btn_again">
-                दूसरी प्रविष्टि भरें
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION DIVIDER -->
-    <div class="sohrai-border-strip" aria-hidden="true"></div>
-
-    <!-- 12. FAQ (Updated with all 6 required questions) -->
+    <!-- 11. FAQ (Updated with all 6 required questions) -->
     <section class="section faq-section" id="faq" aria-labelledby="faq-title">
       <div class="container">
         <div class="section-header text-center">
@@ -1478,7 +1839,6 @@
             <li><a href="#ways-to-join" data-i18n="nav_ways">६ भूमिकाएं</a></li>
             <li><a href="#section-sangi-hub" data-i18n="nav_hub">संगी हब कार्यशाला</a></li>
             <li><a href="#pricing" data-i18n="nav_pricing">प्रस्तावित शुल्क ढांचा</a></li>
-            <li><a href="#pilot-form" data-i18n="nav_pilot">पायलट अभिरुचि पत्र</a></li>
           </ul>
         </div>
 

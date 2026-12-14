@@ -1,58 +1,58 @@
 # Sakhi Sikho, Sakhi Sikhao (सखी सीखो, सखी सिखाओ)
 
-> **"सीखो • सिखाओ • साथ बढ़ो" (Learn • Teach • Grow Together)**  
-> A women-focused skill-learning and entrepreneurship platform for Jharkhand — concept/pilot proposal.
+A women-focused skill-learning and entrepreneurship platform for the women of Jharkhand, India — **Concept / Pilot Proposal**.
 
-🌐 **Live Website Link (GitHub Pages):**  
-https://pratibhamishra123.github.io/Sakhi-sikhao-sakhi-sikhao-/
+Live static preview: https://pratibhamishra123.github.io/Sakhi-sikhao-sakhi-sikhao-/
 
 ---
 
-## 📌 About the Project
-
-"Sakhi Sikho, Sakhi Sikhao" is a grassroots community initiative designed for the women and young girls of Jharkhand, India. It creates an ecosystem connecting traditional indigenous art (Sohrai, Khovar, Paitkar, bamboo craft, embroidery, terracotta jewelry) with modern digital learning, community workshops, and conscious commerce.
-
-> ⚠️ **Concept Stage Notice:**  
-> This platform represents an early-stage concept and pilot study. All fees, stipends, and percentages (such as the proposed 30% platform share and ~₹10 registration) are proposals being validated through conversations with local women. No earnings or sales are guaranteed.
+## Requirements (Local Backend & Admin)
+- **Node.js `>= 22.0.0`** (LTS) — required for built-in `node:sqlite`. Download from [nodejs.org](https://nodejs.org/) and ensure `node` is on your Windows `PATH`.
 
 ---
 
-## 🌾 Key Sections & Features
-
-1. **Bilingual Experience (हिन्दी / English)**: Dynamic language toggle with Devanagari-first typography (Baloo 2, Mukta, Kalam).
-2. **Women-Only Ecosystem & Pan-India Market**:
-   - Students, Teachers, Sellers, Delivery Partners, and Sangi Hub members are **verified women only**.
-   - Conscious buyers across India (any gender) can shop authentic handmade folk crafts.
-3. **Interactive Multi-Role Switcher (मेरी भूमिकाएँ)**: Allows a single woman's account to hold multiple roles (learn, teach, sell, deliver).
-4. **Safety & Privacy**: Teacher-student interaction occurs strictly through in-platform live Q&A and doubt boxes; personal phone numbers are never shared.
-5. **Six Ways to Participate**:
-   - **शिक्षिका (Teacher)**: 5-step verification stepper, up to 2 hours of daily live/recorded teaching, fortnightly Sangi Hub Workshops, fair pay principles, and verified enrolment-based outreach incentives.
-   - **विद्यार्थी (Student)**: 8-step journey, free demo class, transparent price list, course completion certificates, and a dedicated **Offline-Only Student Path** with lower fees.
-   - **संगी हब कार्यशाला (Sangi Hub Workshop)**: Fortnightly 3–4 hour in-person learning, problem-solving, kit pickup, and material sales.
-   - **प्रतियोगिता (Competitions)**: Objective judging by senior teachers with dual outcomes (Cash Prize + Optional separate platform product purchase).
-   - **विक्रेता (Seller)**: 7-step process with payment only after customer purchase, supported by a clear money-flow diagram (70% artisan / 30% platform).
-   - **खरीदार (Customer / Shop)**: Pan-India open digital marketplace with placeholder illustrated SVG cards.
-   - **डिलीवरी साथी (Delivery Partner)**: Daytime, local neighborhood deliveries for women with independence and time.
-6. **Open Decisions Strip**: Transparently outlines pilot aspects currently being validated with community members.
-7. **Pilot Interest Form**: Interactive form with all 24 Jharkhand districts, role multi-select, and secure local storage saving.
-
----
-
-## 💻 How to Run Locally
-
-No build step or dependencies required:
-1. Clone or download this repository.
-2. Open `index.html` directly in any web browser, or serve using any static server:
-   ```bash
-   python -m http.server 8085
+## How to Run Locally on Windows
+1. Install Node.js LTS (`>= 22.0.0`) from `https://nodejs.org/`.
+2. Install dependencies (if not already installed):
+   ```powershell
+   npm install
    ```
-3. Open `http://localhost:8085` in your browser.
+3. Copy `.env.example` to `.env` and fill in:
+   - `ADMIN_EMAIL`
+   - `ADMIN_MOBILE`
+   - `ADMIN_CONTACT_PHONE`
+   - `SESSION_SECRET`
+4. Create the single Owner Admin account:
+   - Double-click **`create-admin.bat`** (or run `npm run create-admin`).
+5. Seed the sample draft questions (first time only):
+   ```powershell
+   npm run seed-questions
+   ```
+6. Start the server:
+   - Double-click **`start-server.bat`** (or run `npm start`).
+7. Open in your browser:
+   - **Main Site:** `http://localhost:3000`
+   - **Owner Admin Login:** `http://localhost:3000/admin/login.html`
+   - **Owner Admin Dashboard:** `http://localhost:3000/admin/dashboard.html`
+
+> **Static Preview:** Opening `index.html` directly (or via GitHub Pages) displays the full informational site, and all registration, product upload, seller verification, and teacher test forms display honest messages that they work only when the backend server is running. To rebuild and verify the `github-upload/` static snapshot with zero drift:
+> ```powershell
+> npm run build-static
+> npm run check-static
+> ```
 
 ---
 
-## 🎨 Jharkhand Visual Identity
+## Site Sections
+1. **Hero & Vision** — *"सीखो, सिखाओ, साथ बढ़ो"* (Learn • Teach • Grow Together)
+2. **Six Ways to Participate** — Teacher, Student, Seller, Buyer, Delivery Partner, Sangi Hub
+3. **Teacher Role (`#section-teacher`)** — 5-step verification overview + in-page 5-step registration & timed MCQ skill test
+4. **Student Role (`#section-student`)** — 8-step journey, offline-only Sangi Hub Workshop path + in-page 2-step registration
+5. **Sangi Hub (`#section-sangi-hub`)** — 15-day workshops + in-page 2-step registration
+6. **Competitions (`#section-competitions`)** — Periodic skill showcase & separate prize/purchase boxes
+7. **Seller (`#section-seller`)** — 7-step flow, 70/30 split (*"Proposed — being tested"*) + in-page 2-step registration
+8. **Customer / Shop (`#section-customer`)** — Pan-India craft marketplace (loads admin-approved products from DB with category filter & search, falls back to sample SVG cards when empty, plus in-page Seller `"Upload Your Product"` & resubmission workspace)
+9. **Delivery Partner (`#section-delivery`)** — First-mile/local last-mile + in-page 3-step registration
+10. **Proposed Fees (`#pricing`) & FAQ (`#faq`)** — Transparent pilot pricing & answers
 
-- **Folk Motifs**: Original Sohrai & Khovar wall painting line-work, Sal leaves, Palash flame flowers, deer, and peacock motifs drawn in pure inline SVG.
-- **Earth & Festival Palette**: Mud-wall cream (`#F6ECD9`), Terracotta red-ochre (`#B5482A`), Palash flame orange (`#E4762B`), Haldi yellow (`#E3A82B`), and Sal green (`#2F5D3A`).
-- **Original Logo**: Two stylized women's figures passing a Palash flower and spun thread within a circular folk-art ring .
-
+*Concept stage — all fees and percentages (including the 30% platform share) are proposals being tested.*

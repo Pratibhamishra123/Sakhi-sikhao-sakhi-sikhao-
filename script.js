@@ -16,8 +16,6 @@ const translations = {
     brand_title: "सखी सीखो, सखी सिखाओ",
     brand_tagline: "सीखो • सिखाओ • साथ बढ़ो",
     khortha_chip: "खोरठा — जल्द",
-    header_cta: "पायलट से जुड़ें",
-    header_cta_text: "पायलट से जुड़ें",
 
     my_roles_label: "मेरी भूमिकाएँ",
     role_drop_title: "एक खाता • कई भूमिकाएँ",
@@ -129,7 +127,6 @@ const translations = {
     sample_course_duration: "अवधि: ३ माह (3 Months)",
     sample_course_desc: "पारंपरिक मिट्टी-दीवार अंकन, प्राकृतिक रंगों का निर्माण, ब्रश व कंघी का उपयोग, पशु-पक्षी व वृक्ष आकृतियों का अभ्यास।",
     btn_watch_demo: "मुफ्त डेमो देखें (Free Demo)",
-    btn_enroll_interest: "दाखिले की रुचि बताएं",
 
     offline_pill: "केवल ऑफलाइन विद्यार्थी मार्ग (Offline-Only Path)",
     offline_title: "जो बेटियां ऑनलाइन क्लास नहीं कर सकतीं, उनके लिए:",
@@ -237,33 +234,33 @@ const translations = {
     fee_4_desc: "ऑनलाइन विद्यार्थियों की तुलना में कम बुनियादी शुल्क प्रस्तावित।",
     od_title: "पायलट में दीदियों के साथ तय किए जा रहे बिंदु (Open Decisions):",
 
-    pilot_kicker: "पायलट योजना: साथ मिलकर बनाएं",
-    pilot_title: "सुनें → परखें → सुधारें (Listen • Test • Improve)",
-    pilot_lead: "हम शुरुआत में 10–15 दीदियों से संवाद, एक छोटा पायलट क्षेत्र और एक प्रायोगिक संगी हब कार्यशाला से जांच कर रहे हैं:",
-    form_privacy_line: "हम आपके इस विवरण का उपयोग केवल पायलट योजना के संपर्क व सुधार हेतु करेंगे।",
-
-    form_heading: "अपनी रुचि साझा करें",
-    form_sub: "आप क्या सीखना, सिखाना या बेचना चाहती हैं? हमें बताएं:",
-    form_lbl_name: "आपका पूरा नाम",
-    form_lbl_phone: "मोबाइल नंबर (WhatsApp या कॉलिंग)",
-    form_lbl_district: "झारखंड का आपका ज़िला",
-    form_select_district: "-- अपना ज़िला चुनें --",
-    form_lbl_roles: "आप किस रूप में जुड़ना चाहती हैं? (एक या अधिक चुनें)",
-    role_opt_teacher: "शिक्षिका (Teacher)",
-    role_opt_student: "विद्यार्थी (Student)",
-    role_opt_seller: "विक्रेता (Seller)",
-    role_opt_buyer: "खरीदार (Buyer)",
-    role_opt_delivery: "डिलीवरी साथी (Delivery Partner)",
-    role_opt_hub: "संगी हब सदस्य (Sangi Hub)",
-    role_opt_travel: "संगी हब कार्यशाला में सिखाने हेतु (यात्रा के लिए तैयार)",
-    role_opt_outreach: "अपने क्षेत्र में जागरूकता व संपर्क (Outreach) में रुचि",
-    form_lbl_lang: "पसंदीदा बातचीत की भाषा",
-    form_lbl_skill: "वह हुनर जो आप सीखना या सिखाना चाहती हैं",
-    form_btn_submit: "पायलट में रुचि दर्ज करें",
-
-    thank_title: "जोहार दीदी! आपकी जानकारी दर्ज हो गई है।",
-    thank_desc: "आपकी रुचि को स्थानीय स्तर पर सुरक्षित सहेज लिया गया है। जैसे ही आपके जिले/ब्लॉक में पहली कार्यशाला तय होगी, हम आपसे संपर्क करेंगे।",
-    thank_btn_again: "दूसरी प्रविष्टि भरें",
+    tr_top_btn: "शिक्षिका बनें – Register Now",
+    tr_bottom_heading: "क्या आप भी शिक्षिका बनना चाहती हैं?",
+    tr_bottom_desc: "अपना हुनर साझा करें और झारखंड की दूसरी महिलाओं को सिखाने के लिए हमारे मंच से जुड़ें।",
+    tr_bottom_btn: "शिक्षिका बनें – Register Now",
+    tr_already_started: "Already started? Log in to continue",
+    tr_back_to_info: "Back to Teacher Information (वापस जाएं)",
+    tr_logout: "लॉगआउट (Log Out)",
+    tr_login_heading: "अपना आवेदन जारी रखें (Log in to Continue)",
+    tr_login_sub: "अपनी ईमेल और पासवर्ड से लॉगिन करके रुका हुआ चरण या आवेदन स्थिति देखें।",
+    tr_lbl_email: "ईमेल (Email)",
+    tr_lbl_password: "पासवर्ड (Password)",
+    tr_new_reg_link: "नया पंजीकरण करें (New Registration)",
+    tr_login_btn: "लॉगिन करें (Log In)",
+    tr_prog_1: "पंजीकरण (Register)",
+    tr_prog_2: "पोर्टफोलियो (Portfolio)",
+    tr_prog_3: "वीडियो (Demo Video)",
+    tr_prog_4: "परीक्षा (Skill Test)",
+    tr_prog_5: "परिणाम (Result)",
+    tr_s1_heading: "चरण 1: व्यक्तिगत पंजीकरण एवं पात्रता (Step 1 of 5)",
+    tr_s1_sub: "यह अवसर केवल झारखंड की लड़कियों और महिलाओं के लिए है (कोई आयु सीमा नहीं)।",
+    tr_s2_heading: "अपना हुनर और अनुभव दिखाएं (Portfolio & Experience)",
+    tr_s2_sub: "पोर्टफोलियो फोटो और पुराना शिक्षण अनुभव अनिवार्य नहीं है। आपके पास जो जानकारी हो वह साझा करें।",
+    tr_s3_heading: "अपना हुनर वीडियो के माध्यम से दिखाएं (Teaching Demo Video)",
+    tr_s3_sub: "अपने हुनर या किसी नई छात्रा को सिखाने का एक छोटा पहले से रिकॉर्ड किया वीडियो अपलोड करें (MP4, MOV या WebM, अधिकतम 200 MB)। कोई लाइव कॉल या ऑफलाइन टेस्ट जरूरी नहीं है।",
+    tr_s4_heading: "मंच कौशल परीक्षा (Platform Skill Test)",
+    tr_s5_heading: "चरण 5: कौशल परीक्षा परिणाम व आवेदन स्थिति (Step 5 of 5)",
+    tr_back_teacher_btn: "← Back to Teacher Page (शिक्षिका पेज पर वापस जाएं)",
 
     faq_kicker: "स्पष्टता और भरोसा",
     faq_title: "अक्सर पूछे जाने वाले सवाल (FAQ)",
@@ -297,8 +294,6 @@ const translations = {
     brand_title: "Sakhi Sikho, Sakhi Sikhao",
     brand_tagline: "Learn • Teach • Grow Together",
     khortha_chip: "Khortha — Soon",
-    header_cta: "Join the Pilot",
-    header_cta_text: "Join the Pilot",
 
     my_roles_label: "My Roles",
     role_drop_title: "One Account • Multiple Roles",
@@ -410,7 +405,6 @@ const translations = {
     sample_course_duration: "Duration: 3 Months",
     sample_course_desc: "Traditional mud-wall composition, natural pigment preparation, comb & brush techniques, indigenous fauna motifs.",
     btn_watch_demo: "Watch Free Demo",
-    btn_enroll_interest: "Express Enrolment Interest",
 
     offline_pill: "Offline-Only Student Path",
     offline_title: "For Young Women Who Cannot Attend Online:",
@@ -518,33 +512,33 @@ const translations = {
     fee_4_desc: "Lower proposed fee for students attending only offline workshops.",
     od_title: "Open Decisions Being Validated in the Pilot:",
 
-    pilot_kicker: "Pilot Initiative",
-    pilot_title: "Listen → Test → Improve (सुनें • परखें • सुधारें)",
-    pilot_lead: "We start grounded: conversations with 10–15 women, a focused pilot block, and hands-on Sangi Hub Workshops:",
-    form_privacy_line: "We will only use this information to plan and coordinate the pilot.",
-
-    form_heading: "Share Your Interests",
-    form_sub: "Tell us what you want to learn, teach, sell, or deliver:",
-    form_lbl_name: "Full Name",
-    form_lbl_phone: "Mobile Number (WhatsApp or Calling)",
-    form_lbl_district: "Your District in Jharkhand",
-    form_select_district: "-- Select Your District --",
-    form_lbl_roles: "How would you like to participate? (Select all that apply)",
-    role_opt_teacher: "Become a Teacher (शिक्षिका)",
-    role_opt_student: "Become a Student (विद्यार्थी)",
-    role_opt_seller: "Become a Seller (विक्रेता)",
-    role_opt_buyer: "Become a Buyer (खरीदार)",
-    role_opt_delivery: "Delivery Partner (डिलीवरी साथी)",
-    role_opt_hub: "Sangi Hub Member (संगी हब)",
-    role_opt_travel: "Willing to travel to lead Sangi Hub Workshops",
-    role_opt_outreach: "Interested in community awareness/outreach in my area",
-    form_lbl_lang: "Preferred Communication Language",
-    form_lbl_skill: "Skill you wish to learn, teach, or sell",
-    form_btn_submit: "Submit Pilot Interest",
-
-    thank_title: "Johar! Your interest has been recorded.",
-    thank_desc: "Thank you for sharing your thoughts. We have safely saved your details locally for pilot planning. When we organize our first workshop or batch in your district, we will reach out.",
-    thank_btn_again: "Submit Another Entry",
+    tr_top_btn: "Become a Teacher – Register Now",
+    tr_bottom_heading: "Want to become a Teacher too?",
+    tr_bottom_desc: "Share your craft and join our platform to teach other women across Jharkhand.",
+    tr_bottom_btn: "Become a Teacher – Register Now",
+    tr_already_started: "Already started? Log in to continue",
+    tr_back_to_info: "Back to Teacher Information",
+    tr_logout: "Log Out",
+    tr_login_heading: "Resume Your Application (Log in to Continue)",
+    tr_login_sub: "Log in with your email and password to resume your saved step or view your status.",
+    tr_lbl_email: "Email",
+    tr_lbl_password: "Password",
+    tr_new_reg_link: "Start New Registration",
+    tr_login_btn: "Log In",
+    tr_prog_1: "1. Registration",
+    tr_prog_2: "2. Portfolio",
+    tr_prog_3: "3. Demo Video",
+    tr_prog_4: "4. Skill Test",
+    tr_prog_5: "5. Result",
+    tr_s1_heading: "Step 1: Personal Registration & Eligibility (Step 1 of 5)",
+    tr_s1_sub: "This opportunity is exclusively for girls and women residing in Jharkhand (no age limit).",
+    tr_s2_heading: "Show Your Skill & Experience (Portfolio & Experience)",
+    tr_s2_sub: "Portfolio photos and previous teaching experience are optional. Share whatever you have.",
+    tr_s3_heading: "Show Your Skill via Video (Teaching Demo Video)",
+    tr_s3_sub: "Upload one pre-recorded video demonstrating your craft or teaching a beginner (MP4, MOV, or WebM, max 200 MB). No live call or offline demo required.",
+    tr_s4_heading: "Platform Skill Test (मंच कौशल परीक्षा)",
+    tr_s5_heading: "Step 5: Skill Test Result & Application Status",
+    tr_back_teacher_btn: "← Back to Teacher Page",
 
     faq_kicker: "Clarity & Trust",
     faq_title: "Frequently Asked Questions (FAQ)",
@@ -746,136 +740,101 @@ function initFaqAccordion() {
 }
 
 // ════════════════════════════════════════════════════════════════
-// 6. PILOT INTEREST FORM (Front-End & LocalStorage Only)
+// 6. IN-PAGE TEACHER REGISTRATION WIZARD (Task 3)
 // ════════════════════════════════════════════════════════════════
-function initInterestForm() {
-  const form = document.getElementById('interestForm');
-  const thankYouCard = document.getElementById('thankYouMessage');
-  const previewBox = document.getElementById('savedDataPreview');
-  const resetBtn = document.getElementById('btnResetForm');
-
-  if (!form || !thankYouCard) return;
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    clearFormErrors();
-
-    const nameInput = document.getElementById('userName');
-    const phoneInput = document.getElementById('userPhone');
-    const districtSelect = document.getElementById('userDistrict');
-    const langSelect = document.getElementById('userLang');
-    const skillInput = document.getElementById('userSkill');
-    const roleCheckboxes = form.querySelectorAll('input[name="roles"]:checked');
-
-    let isValid = true;
-
-    // Validate Name
-    if (!nameInput.value.trim() || nameInput.value.trim().length < 2) {
-      showError('nameError', currentLang === 'hi' ? 'कृपया अपना सही नाम लिखें।' : 'Please enter your full name.');
-      isValid = false;
+function getServerOfflineMessage(context = 'default') {
+  const isEn = currentLang === 'en';
+  const map = {
+    registration: {
+      en: 'Registration works only when the server is running.',
+      hi: 'पंजीकरण केवल तब काम करता है जब सर्वर चल रहा हो। (Registration works only when the server is running.)'
+    },
+    upload: {
+      en: 'Product upload works only when the server is running.',
+      hi: 'उत्पाद अपलोड केवल तब काम करता है जब सर्वर चल रहा हो। (Product upload works only when the server is running.)'
+    },
+    verification: {
+      en: 'Seller verification works only when the server is running.',
+      hi: 'विक्रेता सत्यापन केवल तब काम करता है जब सर्वर चल रहा हो। (Seller verification works only when the server is running.)'
+    },
+    test: {
+      en: 'Skill test works only when the server is running.',
+      hi: 'कौशल परीक्षा केवल तब काम करती है जब सर्वर चल रहा हो। (Skill test works only when the server is running.)'
+    },
+    marketplace: {
+      en: 'Marketplace works only when the server is running.',
+      hi: 'हाट केवल तब काम करता है जब सर्वर चल रहा हो। (Marketplace works only when the server is running.)'
+    },
+    default: {
+      en: 'This action works only when the server is running.',
+      hi: 'यह सुविधा केवल तब काम करती है जब सर्वर चल रहा हो। (This action works only when the server is running.)'
     }
+  };
+  const entry = map[context] || map.default;
+  return isEn ? entry.en : entry.hi;
+}
 
-    // Validate Phone (10 digits)
-    const phoneClean = phoneInput.value.trim().replace(/\D/g, '');
-    if (phoneClean.length !== 10) {
-      showError('phoneError', currentLang === 'hi' ? 'कृपया 10 अंकों का वैध मोबाइल नंबर दर्ज करें।' : 'Please enter a valid 10-digit mobile number.');
-      isValid = false;
-    }
-
-    // Validate District
-    if (!districtSelect.value) {
-      showError('districtError', currentLang === 'hi' ? 'कृपया झारखंड का अपना ज़िला चुनें।' : 'Please select your district.');
-      isValid = false;
-    }
-
-    // Validate Roles (At least one)
-    if (roleCheckboxes.length === 0) {
-      showError('rolesError', currentLang === 'hi' ? 'कृपया कम से कम एक भूमिका अवश्य चुनें।' : 'Please select at least one role.');
-      isValid = false;
-    }
-
-    if (!isValid) return;
-
-    const selectedRoles = Array.from(roleCheckboxes).map(cb => cb.value);
-
-    const submissionData = {
-      id: 'PILOT-' + Date.now().toString().slice(-6),
-      name: nameInput.value.trim(),
-      phone: phoneClean,
-      district: districtSelect.value,
-      roles: selectedRoles,
-      language: langSelect ? langSelect.value : 'Hindi',
-      skill: skillInput ? skillInput.value.trim() : '',
-      timestamp: new Date().toISOString()
-    };
-
-    // Save safely in LocalStorage
-    try {
-      const existing = JSON.parse(localStorage.getItem('sakhi_pilot_submissions') || '[]');
-      existing.push(submissionData);
-      localStorage.setItem('sakhi_pilot_submissions', JSON.stringify(existing));
-    } catch (err) {
-      console.warn('LocalStorage save error:', err);
-    }
-
-    // Render Preview Summary
-    const rolesLabels = {
-      teacher: currentLang === 'hi' ? 'शिक्षिका (Teacher)' : 'Teacher',
-      student: currentLang === 'hi' ? 'विद्यार्थी (Student)' : 'Student',
-      seller: currentLang === 'hi' ? 'विक्रेता (Seller)' : 'Seller',
-      buyer: currentLang === 'hi' ? 'खरीदार (Buyer)' : 'Buyer',
-      delivery: currentLang === 'hi' ? 'डिलीवरी साथी (Delivery Partner)' : 'Delivery Partner',
-      hub: currentLang === 'hi' ? 'संगी हब सदस्य (Sangi Hub)' : 'Sangi Hub Member',
-      travel_hub: currentLang === 'hi' ? 'हब कार्यशाला हेतु यात्रा (Travel)' : 'Hub Workshop Travel',
-      outreach: currentLang === 'hi' ? 'जागरूकता व संपर्क (Outreach)' : 'Outreach'
-    };
-
-    const rolesDisplay = selectedRoles.map(r => rolesLabels[r] || r).join(', ');
-
-    if (previewBox) {
-      previewBox.innerHTML = `
-        <strong>${currentLang === 'hi' ? 'प्रविष्टि विवरण (सुरक्षित सहेजा गया):' : 'Saved Submission Summary:'}</strong><br>
-        • <strong>${currentLang === 'hi' ? 'नाम' : 'Name'}:</strong> ${escapeHTML(submissionData.name)}<br>
-        • <strong>${currentLang === 'hi' ? 'फ़ोन' : 'Phone'}:</strong> ${escapeHTML(submissionData.phone)}<br>
-        • <strong>${currentLang === 'hi' ? 'ज़िला' : 'District'}:</strong> ${escapeHTML(submissionData.district)}<br>
-        • <strong>${currentLang === 'hi' ? 'भूमिका' : 'Roles'}:</strong> ${escapeHTML(rolesDisplay)}<br>
-        • <strong>${currentLang === 'hi' ? 'हुनर / रुचि' : 'Skill / Interest'}:</strong> ${escapeHTML(submissionData.skill || (currentLang === 'hi' ? 'सामान्य रुचि' : 'General Interest'))}
-      `;
-    }
-
-    form.style.display = 'none';
-    thankYouCard.style.display = 'block';
-    thankYouCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  });
-
-  if (resetBtn) {
-    resetBtn.addEventListener('click', () => {
-      form.reset();
-      clearFormErrors();
-      form.style.display = 'block';
-      thankYouCard.style.display = 'none';
-      form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+async function apiFetch(url, options = {}, context = 'default') {
+  const isFormData = typeof FormData !== 'undefined' && options.body instanceof FormData;
+  const headers = { ...(options.headers || {}) };
+  if (!isFormData && options.body !== undefined && !headers['Content-Type'] && !headers['content-type']) {
+    headers['Content-Type'] = 'application/json';
+  }
+  let res;
+  try {
+    res = await fetch(url, {
+      credentials: 'same-origin',
+      ...options,
+      headers
     });
+  } catch (netErr) {
+    const err = new Error(getServerOfflineMessage(context));
+    err.isOffline = true;
+    throw err;
   }
-}
 
-function showError(elementId, message) {
-  const errEl = document.getElementById(elementId);
-  if (errEl) {
-    errEl.textContent = message;
+  const rawText = await res.text();
+  let data = null;
+  let isJson = false;
+  if (rawText) {
+    try {
+      data = JSON.parse(rawText);
+      isJson = data !== null && typeof data === 'object';
+    } catch (e) {
+      isJson = false;
+    }
   }
-}
 
-function clearFormErrors() {
-  const errorElements = document.querySelectorAll('.field-error');
-  errorElements.forEach((el) => {
-    el.textContent = '';
-  });
+  const isStaticOrServerDown =
+    res.status === 405 || res.status === 501 || res.status >= 500 ||
+    (res.status === 404 && !isJson) ||
+    !isJson;
+
+  if (!res.ok) {
+    if (isStaticOrServerDown) {
+      const err = new Error((isJson && data?.error) || getServerOfflineMessage(context));
+      err.isOffline = true;
+      err.status = res.status;
+      throw err;
+    }
+    const err = new Error(data.error || data.message || 'Request failed.');
+    err.status = res.status;
+    err.code = data.code;
+    throw err;
+  }
+
+  if (!isJson) {
+    const err = new Error(getServerOfflineMessage(context));
+    err.isOffline = true;
+    err.status = res.status;
+    throw err;
+  }
+  return data;
 }
 
 function escapeHTML(str) {
-  return str.replace(/[&<>'"]/g, 
-    tag => ({
+  return String(str ?? '').replace(/[&<>'"]/g,
+    (tag) => ({
       '&': '&amp;',
       '<': '&lt;',
       '>': '&gt;',
@@ -885,21 +844,1398 @@ function escapeHTML(str) {
   );
 }
 
-// Global helper to select role in form
-window.selectRoleInForm = function(roleKey) {
-  const checkbox = document.getElementById(`role-${roleKey}`);
-  if (checkbox) {
-    checkbox.checked = true;
+function initTeacherRegistration() {
+  const teacherSection = document.getElementById('section-teacher');
+  const infoView = document.getElementById('teacherInfoView');
+  const regView = document.getElementById('teacherRegView');
+  if (!teacherSection || !infoView || !regView) return;
+
+  const btnTop = document.getElementById('btnOpenTeacherRegTop');
+  const btnBottom = document.getElementById('btnOpenTeacherRegBottom');
+  const btnLoginTop = document.getElementById('btnOpenTeacherLoginTop');
+  const btnLoginBottom = document.getElementById('btnOpenTeacherLoginBottom');
+  const btnBack = document.getElementById('btnBackToTeacherInfo');
+  const btnDoneBack = document.getElementById('trDoneBackBtn');
+  const btnToggleLogin = document.getElementById('btnToggleLoginView');
+  const btnCancelLogin = document.getElementById('btnCancelLogin');
+  const btnLogout = document.getElementById('btnTeacherLogout');
+  const loginPanel = document.getElementById('teacherLoginPanel');
+  const offlineBanner = document.getElementById('teacherServerOffline');
+  const statusBanner = document.getElementById('teacherStatusBanner');
+  const progressBar = document.getElementById('teacherProgressSteps');
+  const stepGlobalMsg = document.getElementById('trStepGlobalMsg');
+
+  let currentApplicant = null;
+  let currentStepNum = 1;
+  let activeTest = null; // { attemptId, subject, deadline, questions, savedAnswers }
+  let currentQIdx = 0;
+  let serverTimeOffset = 0;
+  let timerInterval = null;
+  let submittingTest = false;
+  let serverConfig = { requireDemoVideo: true, maxImageMb: 5, maxVideoMb: 200 };
+
+  function showStepMessage(msg, type = 'info') {
+    if (!msg) {
+      stepGlobalMsg.classList.add('hidden');
+      stepGlobalMsg.textContent = '';
+      return;
+    }
+    stepGlobalMsg.className = `tr-alert tr-alert-${type}`;
+    stepGlobalMsg.textContent = msg;
+    stepGlobalMsg.classList.remove('hidden');
   }
-  const formSection = document.getElementById('pilot-form');
-  if (formSection) {
-    formSection.scrollIntoView({ behavior: 'smooth' });
-    const nameInput = document.getElementById('userName');
-    if (nameInput) {
-      setTimeout(() => nameInput.focus(), 600);
+
+  function openRegPanel({ showLogin = false } = {}) {
+    infoView.classList.add('hidden');
+    regView.hidden = false;
+    regView.classList.remove('hidden');
+
+    if (showLogin && !currentApplicant) {
+      showLoginForm(true);
+    } else {
+      showLoginForm(false);
+    }
+    teacherSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function closeRegPanel() {
+    regView.classList.add('hidden');
+    regView.hidden = true;
+    infoView.classList.remove('hidden');
+    teacherSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function showLoginForm(show) {
+    if (show) {
+      loginPanel.classList.remove('hidden');
+      progressBar.classList.add('hidden');
+      for (let i = 1; i <= 5; i++) document.getElementById(`tStep${i}`)?.classList.add('hidden');
+      document.getElementById('trLoginError').classList.add('hidden');
+    } else {
+      loginPanel.classList.add('hidden');
+      progressBar.classList.remove('hidden');
+      goToStep(currentStepNum);
     }
   }
-};
+
+  function goToStep(stepNum) {
+    currentStepNum = Math.max(1, Math.min(5, stepNum));
+    for (let i = 1; i <= 5; i++) {
+      const el = document.getElementById(`tStep${i}`);
+      if (el) el.classList.toggle('hidden', i !== currentStepNum);
+    }
+    progressBar.querySelectorAll('.tr-prog-step').forEach((li) => {
+      const s = Number(li.getAttribute('data-step'));
+      li.classList.toggle('active', s === currentStepNum);
+      li.classList.toggle('done', s < currentStepNum);
+    });
+    showStepMessage('');
+  }
+
+  async function apiJson(url, options = {}) {
+    const ctx = url.includes('/test/') ? 'test' : 'registration';
+    return apiFetch(url, options, ctx);
+  }
+
+  function syncApplicantToUI(app) {
+    currentApplicant = app;
+    if (!app) {
+      statusBanner.classList.add('hidden');
+      btnLogout.classList.add('hidden');
+      btnToggleLogin.classList.remove('hidden');
+      // Unlock Step 1 fields
+      ['trEmail', 'trMobile', 'trGender', 'trState', 'trPassword'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = false;
+      });
+      document.getElementById('trPasswordGroup')?.classList.remove('hidden');
+      document.getElementById('trConsentLabel')?.classList.remove('hidden');
+      return;
+    }
+
+    statusBanner.classList.remove('hidden');
+    btnLogout.classList.remove('hidden');
+    btnToggleLogin.classList.add('hidden');
+    document.getElementById('trBannerName').textContent = app.full_name;
+    document.getElementById('trBannerDistrict').textContent = `${app.district}, ${app.state}`;
+    document.getElementById('trBannerStatus').textContent = app.status;
+
+    // Populate Step 1 (keep identity fields locked once registered)
+    document.getElementById('trFullName').value = app.full_name || '';
+    document.getElementById('trEmail').value = app.email || '';
+    document.getElementById('trMobile').value = app.mobile || '';
+    document.getElementById('trGender').value = app.gender || 'Female';
+    document.getElementById('trState').value = app.state || 'Jharkhand';
+    document.getElementById('trDistrictGroup').classList.remove('hidden');
+    document.getElementById('trDistrict').value = app.district || '';
+    document.getElementById('trEmail').disabled = true;
+    document.getElementById('trMobile').disabled = true;
+    document.getElementById('trGender').disabled = true;
+    document.getElementById('trState').disabled = true;
+    document.getElementById('trPasswordGroup')?.classList.add('hidden');
+    document.getElementById('trConsentLabel')?.classList.add('hidden');
+
+    // Populate Step 2
+    document.getElementById('trSkillCraft').value = app.skill_craft || '';
+    document.getElementById('trYearsPracticing').value = app.years_practicing || '';
+    document.getElementById('trTaughtBefore').value = app.taught_before ? 'true' : 'false';
+    document.getElementById('trExperienceDesc').value = app.experience_desc || '';
+    renderPortfolioThumbnails(app.images || []);
+
+    // Populate Step 3
+    if (app.has_video) {
+      showUploadedVideoPreview(app.id, app.demo_video_name || 'Demo Video');
+    } else {
+      document.getElementById('trVideoPreviewBox').classList.add('hidden');
+    }
+
+    // Populate Step 4 / 5
+    if (app.subject) {
+      document.getElementById('trSubjectSelect').value = app.subject;
+      if (app.subject === 'Other') {
+        document.getElementById('trSubjectOtherWrap').classList.remove('hidden');
+        document.getElementById('trSubjectOther').value = app.subject_other || '';
+      }
+    }
+
+    if (app.status === 'Awaiting question bank') {
+      const noBank = document.getElementById('trNoBankNotice');
+      noBank.textContent = 'यह परीक्षा अभी उपलब्ध नहीं है, हम जल्द आपसे संपर्क करेंगे (Status: Awaiting question bank)';
+      noBank.classList.remove('hidden');
+      goToStep(4);
+      return;
+    }
+
+    if (app.latestAttempt && app.latestAttempt.status === 'in_progress') {
+      goToStep(4);
+      resumeRunningTest();
+      return;
+    }
+
+    if (app.latestAttempt && app.latestAttempt.status === 'submitted') {
+      renderResultStep(app.latestAttempt, app.status);
+      goToStep(5);
+      return;
+    }
+
+    goToStep(app.current_step || 2);
+  }
+
+  function renderPortfolioThumbnails(images) {
+    const grid = document.getElementById('trPortfolioPreview');
+    if (!grid) return;
+    if (!images.length) {
+      grid.innerHTML = '';
+      return;
+    }
+    grid.innerHTML = images.map((img) => `
+      <div class="tr-thumb-card">
+        <img src="/api/files/image/${img.id}" alt="${escapeHTML(img.original_name)}">
+        <div style="font-size:0.78rem;margin-bottom:5px;word-break:break-all;">${escapeHTML(img.original_name)}</div>
+        <button type="button" class="tr-thumb-remove" data-img-id="${img.id}">हटाएं (Remove)</button>
+      </div>
+    `).join('');
+
+    grid.querySelectorAll('.tr-thumb-remove').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const imgId = btn.getAttribute('data-img-id');
+        try {
+          const res = await apiJson(`/api/teacher/portfolio-image/${imgId}`, { method: 'DELETE' });
+          syncApplicantToUI(res.applicant);
+        } catch (err) {
+          showStepMessage(err.message, 'error');
+        }
+      });
+    });
+  }
+
+  function showUploadedVideoPreview(applicantId, fileName) {
+    const box = document.getElementById('trVideoPreviewBox');
+    const nameEl = document.getElementById('trVideoFileName');
+    const player = document.getElementById('trVideoPlayer');
+    const fallback = document.getElementById('trVideoMovFallback');
+    nameEl.textContent = fileName;
+    fallback.classList.add('hidden');
+    player.classList.remove('hidden');
+    player.src = `/api/files/video/${applicantId}?t=${Date.now()}`;
+    player.onerror = () => {
+      player.classList.add('hidden');
+      fallback.classList.remove('hidden');
+    };
+    box.classList.remove('hidden');
+  }
+
+  // ── Check backend & session on load ──
+  (async function initCheck() {
+    try {
+      const healthRes = await fetch('/api/health', { credentials: 'same-origin' });
+      if (!healthRes.ok) throw new Error('offline');
+      const health = await healthRes.json();
+      serverConfig = {
+        requireDemoVideo: health.requireDemoVideo !== false,
+        maxImageMb: health.maxImageMb || 5,
+        maxVideoMb: health.maxVideoMb || 200
+      };
+      offlineBanner.classList.add('hidden');
+
+      const meRes = await fetch('/api/teacher/me', { credentials: 'same-origin' });
+      if (meRes.ok) {
+        const me = await meRes.json();
+        if (me.applicant) {
+          syncApplicantToUI(me.applicant);
+        }
+      }
+    } catch (e) {
+      offlineBanner.classList.remove('hidden');
+    }
+  })();
+
+  // ── Entry / Navigation Listeners ──
+  btnTop?.addEventListener('click', () => openRegPanel({ showLogin: false }));
+  btnBottom?.addEventListener('click', () => openRegPanel({ showLogin: false }));
+  btnLoginTop?.addEventListener('click', () => openRegPanel({ showLogin: true }));
+  btnLoginBottom?.addEventListener('click', () => openRegPanel({ showLogin: true }));
+  btnBack?.addEventListener('click', closeRegPanel);
+  btnDoneBack?.addEventListener('click', closeRegPanel);
+
+  btnToggleLogin?.addEventListener('click', () => showLoginForm(loginPanel.classList.contains('hidden')));
+  btnCancelLogin?.addEventListener('click', () => showLoginForm(false));
+
+  btnLogout?.addEventListener('click', async () => {
+    try { await apiJson('/api/teacher/logout', { method: 'POST' }); } catch (e) {}
+    if (timerInterval) clearInterval(timerInterval);
+    activeTest = null;
+    document.getElementById('trStep1Form').reset();
+    document.getElementById('trStep2Form').reset();
+    document.getElementById('trDistrictGroup').classList.add('hidden');
+    document.getElementById('trEligibilityAlert').classList.add('hidden');
+    syncApplicantToUI(null);
+    goToStep(1);
+    showStepMessage('Logged out cleanly.', 'info');
+  });
+
+  // ── Login to Continue ──
+  document.getElementById('teacherLoginForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const errEl = document.getElementById('trLoginError');
+    errEl.classList.add('hidden');
+    const email = document.getElementById('trLoginEmail').value.trim();
+    const password = document.getElementById('trLoginPassword').value;
+    try {
+      const data = await apiJson('/api/teacher/login', {
+        method: 'POST',
+        body: JSON.stringify({ email, password })
+      });
+      showLoginForm(false);
+      syncApplicantToUI(data.applicant);
+    } catch (err) {
+      errEl.textContent = err.message;
+      errEl.classList.remove('hidden');
+    }
+  });
+
+  // ── Step 1: State/Gender immediate feedback + Submit ──
+  const trGender = document.getElementById('trGender');
+  const trState = document.getElementById('trState');
+  const trDistrictGroup = document.getElementById('trDistrictGroup');
+  const trEligibilityAlert = document.getElementById('trEligibilityAlert');
+
+  function checkEligibilityLive() {
+    const g = trGender.value;
+    const s = trState.value;
+    trDistrictGroup.classList.toggle('hidden', s !== 'Jharkhand');
+
+    if (g === 'Male') {
+      trEligibilityAlert.textContent = 'Male applicants are not eligible for Teacher registration. This opportunity is currently designed exclusively for girls and women.';
+      trEligibilityAlert.classList.remove('hidden');
+      return false;
+    }
+    if (g === 'Other') {
+      trEligibilityAlert.textContent = 'Teacher registration is currently available only for girls and women. Thank you for your interest.';
+      trEligibilityAlert.classList.remove('hidden');
+      return false;
+    }
+    if (s && s !== 'Jharkhand') {
+      trEligibilityAlert.textContent = 'Registration is currently open only for residents of Jharkhand. Thank you for your interest.';
+      trEligibilityAlert.classList.remove('hidden');
+      return false;
+    }
+    trEligibilityAlert.classList.add('hidden');
+    trEligibilityAlert.textContent = '';
+    return true;
+  }
+
+  trGender?.addEventListener('change', checkEligibilityLive);
+  trState?.addEventListener('change', checkEligibilityLive);
+
+  document.getElementById('trStep1Form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    showStepMessage('');
+    if (!checkEligibilityLive()) return;
+
+    const full_name = document.getElementById('trFullName').value.trim();
+    const district = document.getElementById('trDistrict').value;
+
+    if (currentApplicant) {
+      // Update allowed fields when navigating back from Step 2
+      try {
+        const res = await apiJson('/api/teacher/step1', {
+          method: 'PATCH',
+          body: JSON.stringify({ full_name, district, gender: trGender.value, state: trState.value })
+        });
+        syncApplicantToUI(res.applicant);
+        goToStep(2);
+      } catch (err) {
+        showStepMessage(err.message, 'error');
+      }
+      return;
+    }
+
+    const email = document.getElementById('trEmail').value.trim();
+    const mobile = document.getElementById('trMobile').value.trim();
+    const gender = trGender.value;
+    const state = trState.value;
+    const password = document.getElementById('trPassword').value;
+    const consent = document.getElementById('trConsent').checked;
+
+    if (!full_name || !email || !mobile || !gender || !state || !district || !password) {
+      return showStepMessage('Please fill in all required fields.', 'error');
+    }
+    if (!/^[6-9]\d{9}$/.test(mobile)) {
+      return showStepMessage('Enter a valid 10-digit Indian mobile number starting with 6–9.', 'error');
+    }
+    if (password.length < 8) {
+      return showStepMessage('Password must be at least 8 characters.', 'error');
+    }
+    if (!consent) {
+      return showStepMessage('Please tick the consent checkbox to continue.', 'error');
+    }
+
+    const btn = document.getElementById('trStep1NextBtn');
+    btn.disabled = true;
+    try {
+      const data = await apiJson('/api/teacher/register', {
+        method: 'POST',
+        body: JSON.stringify({ full_name, email, mobile, gender, state, district, password, consent })
+      });
+      syncApplicantToUI(data.applicant);
+      goToStep(2);
+    } catch (err) {
+      if (err.code && err.code.startsWith('GENDER_') || err.code === 'STATE_NOT_JHARKHAND') {
+        trEligibilityAlert.textContent = err.message;
+        trEligibilityAlert.classList.remove('hidden');
+      } else {
+        showStepMessage(err.message, 'error');
+      }
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  // ── Step 2: Portfolio & Experience ──
+  const imagesInput = document.getElementById('trImagesInput');
+  imagesInput?.addEventListener('change', async () => {
+    if (!imagesInput.files?.length) return;
+    showStepMessage('');
+    const formData = new FormData();
+    formData.append('skill_craft', document.getElementById('trSkillCraft').value.trim());
+    formData.append('years_practicing', document.getElementById('trYearsPracticing').value.trim());
+    formData.append('taught_before', document.getElementById('trTaughtBefore').value);
+    formData.append('experience_desc', document.getElementById('trExperienceDesc').value.trim());
+    formData.append('saveOnly', 'true');
+    for (const file of imagesInput.files) {
+      if (file.size > serverConfig.maxImageMb * 1024 * 1024) {
+        imagesInput.value = '';
+        return showStepMessage(`"${file.name}" exceeds ${serverConfig.maxImageMb} MB limit.`, 'error');
+      }
+      formData.append('images', file);
+    }
+
+    try {
+      const data = await apiFetch('/api/teacher/step2', {
+        method: 'POST',
+        body: formData
+      }, 'upload');
+      imagesInput.value = '';
+      syncApplicantToUI(data.applicant);
+      showStepMessage('Portfolio image(s) uploaded and verified.', 'info');
+    } catch (err) {
+      imagesInput.value = '';
+      showStepMessage(err.message, 'error');
+    }
+  });
+
+  document.getElementById('trStep2PrevBtn')?.addEventListener('click', () => goToStep(1));
+
+  document.getElementById('trStep2Form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData();
+    formData.append('skill_craft', document.getElementById('trSkillCraft').value.trim());
+    formData.append('years_practicing', document.getElementById('trYearsPracticing').value.trim());
+    formData.append('taught_before', document.getElementById('trTaughtBefore').value);
+    formData.append('experience_desc', document.getElementById('trExperienceDesc').value.trim());
+    try {
+      const data = await apiFetch('/api/teacher/step2', {
+        method: 'POST',
+        body: formData
+      }, 'registration');
+      syncApplicantToUI(data.applicant);
+      goToStep(3);
+    } catch (err) {
+      showStepMessage(err.message, 'error');
+    }
+  });
+
+  // ── Step 3: Teaching Demo Video (Real XHR progress) ──
+  const videoInput = document.getElementById('trVideoInput');
+  videoInput?.addEventListener('change', () => {
+    const file = videoInput.files?.[0];
+    if (!file) return;
+    showStepMessage('');
+
+    if (file.size > serverConfig.maxVideoMb * 1024 * 1024) {
+      videoInput.value = '';
+      return showStepMessage(`Video exceeds ${serverConfig.maxVideoMb} MB limit.`, 'error');
+    }
+
+    const wrap = document.getElementById('trVideoProgressWrap');
+    const bar = document.getElementById('trVideoProgressBar');
+    const txt = document.getElementById('trVideoProgressText');
+    wrap.classList.remove('hidden');
+    bar.style.width = '0%';
+    txt.textContent = '0%';
+
+    const formData = new FormData();
+    formData.append('video', file);
+
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', '/api/teacher/step3/video', true);
+    xhr.withCredentials = true;
+
+    xhr.upload.onprogress = (ev) => {
+      if (ev.lengthComputable) {
+        const pct = Math.round((ev.loaded / ev.total) * 100);
+        bar.style.width = pct + '%';
+        txt.textContent = `${pct}% (${(ev.loaded / (1024 * 1024)).toFixed(1)} MB)`;
+      }
+    };
+
+    xhr.onload = () => {
+      videoInput.value = '';
+      let data = {};
+      try { data = JSON.parse(xhr.responseText); } catch (e) {}
+      if (xhr.status >= 200 && xhr.status < 300 && data.applicant) {
+        bar.style.width = '100%';
+        txt.textContent = '100% — Uploaded!';
+        syncApplicantToUI(data.applicant);
+        showStepMessage('Demo video uploaded successfully.', 'info');
+      } else {
+        wrap.classList.add('hidden');
+        showStepMessage(data.error || 'Video upload failed.', 'error');
+      }
+    };
+
+    xhr.onerror = () => {
+      videoInput.value = '';
+      wrap.classList.add('hidden');
+      showStepMessage('Network error during video upload.', 'error');
+    };
+
+    xhr.send(formData);
+  });
+
+  document.getElementById('trStep3PrevBtn')?.addEventListener('click', () => goToStep(2));
+
+  document.getElementById('trStep3NextBtn')?.addEventListener('click', async () => {
+    try {
+      const data = await apiJson('/api/teacher/step3/continue', { method: 'POST', body: '{}' });
+      syncApplicantToUI(data.applicant);
+      goToStep(4);
+    } catch (err) {
+      showStepMessage(err.message, 'error');
+    }
+  });
+
+  // ── Step 4: Platform Skill Test ──
+  const subjectSelect = document.getElementById('trSubjectSelect');
+  subjectSelect?.addEventListener('change', () => {
+    document.getElementById('trSubjectOtherWrap').classList.toggle('hidden', subjectSelect.value !== 'Other');
+    document.getElementById('trNoBankNotice').classList.add('hidden');
+  });
+
+  document.getElementById('trStep4PrevBtn')?.addEventListener('click', () => goToStep(3));
+
+  async function resumeRunningTest() {
+    try {
+      const data = await apiJson('/api/teacher/test/attempt');
+      if (data.status === 'submitted' && data.result) {
+        renderResultStep(data.result, data.result.applicationStatus);
+        goToStep(5);
+        return;
+      }
+      if (data.status === 'in_progress') {
+        startTestRunnerUI(data);
+      }
+    } catch (e) {}
+  }
+
+  document.getElementById('trStartTestBtn')?.addEventListener('click', async () => {
+    showStepMessage('');
+    const noBank = document.getElementById('trNoBankNotice');
+    noBank.classList.add('hidden');
+
+    const subject = subjectSelect.value;
+    const subject_other = document.getElementById('trSubjectOther').value.trim();
+    if (!subject) {
+      return showStepMessage('कृपया अपना विषय चुनें (Please select your subject).', 'error');
+    }
+    if (subject === 'Other' && subject_other.length < 2) {
+      return showStepMessage('कृपया अपने विषय का नाम लिखें (Please specify your subject).', 'error');
+    }
+
+    try {
+      const data = await apiJson('/api/teacher/test/start', {
+        method: 'POST',
+        body: JSON.stringify({ subject, subject_other })
+      });
+
+      if (data.status === 'awaiting_question_bank') {
+        noBank.textContent = data.message || 'यह परीक्षा अभी उपलब्ध नहीं है, हम जल्द आपसे संपर्क करेंगे';
+        noBank.classList.remove('hidden');
+        if (data.applicant) syncApplicantToUI(data.applicant);
+        return;
+      }
+
+      if ((data.status === 'already_passed' || data.status === 'auto_submitted') && data.result) {
+        renderResultStep(data.result, data.result.applicationStatus);
+        goToStep(5);
+        return;
+      }
+
+      if (data.status === 'in_progress') {
+        startTestRunnerUI(data);
+      }
+    } catch (err) {
+      showStepMessage(err.message, 'error');
+    }
+  });
+
+  function startTestRunnerUI(payload) {
+    activeTest = {
+      attemptId: payload.attemptId,
+      subject: payload.subject,
+      deadline: payload.deadline,
+      questions: payload.questions || [],
+      savedAnswers: payload.savedAnswers || {}
+    };
+    serverTimeOffset = (payload.serverNow || Date.now()) - Date.now();
+    currentQIdx = 0;
+
+    document.getElementById('trTestSetup').classList.add('hidden');
+    document.getElementById('trTestRunner').classList.remove('hidden');
+    document.getElementById('trTestSubjectTitle').textContent = activeTest.subject;
+
+    if (timerInterval) clearInterval(timerInterval);
+    updateTimerTick();
+    timerInterval = setInterval(updateTimerTick, 1000);
+    renderCurrentQuestion();
+  }
+
+  function updateTimerTick() {
+    if (!activeTest) return;
+    const nowServer = Date.now() + serverTimeOffset;
+    const remainingMs = Math.max(0, activeTest.deadline - nowServer);
+    const totalSec = Math.floor(remainingMs / 1000);
+    const mins = String(Math.floor(totalSec / 60)).padStart(2, '0');
+    const secs = String(totalSec % 60).padStart(2, '0');
+    const timerEl = document.getElementById('trTestTimer');
+    if (timerEl) timerEl.textContent = `⏱️ ${mins}:${secs}`;
+
+    if (remainingMs <= 0 && !submittingTest) {
+      clearInterval(timerInterval);
+      submitActiveTest(true);
+    }
+  }
+
+  function renderCurrentQuestion() {
+    if (!activeTest || !activeTest.questions.length) return;
+    const total = activeTest.questions.length;
+    const q = activeTest.questions[currentQIdx];
+    const selected = activeTest.savedAnswers[String(q.id)] || '';
+
+    document.getElementById('trQuestionCounter').textContent = `Question ${currentQIdx + 1} of ${total}`;
+
+    // Palette
+    const palEl = document.getElementById('trTestPalette');
+    palEl.innerHTML = activeTest.questions.map((item, idx) => {
+      const isAnswered = Boolean(activeTest.savedAnswers[String(item.id)]);
+      return `<button type="button" class="tr-pal-btn ${isAnswered ? 'answered' : ''} ${idx === currentQIdx ? 'current' : ''}" data-qidx="${idx}">${idx + 1}</button>`;
+    }).join('');
+    palEl.querySelectorAll('.tr-pal-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        currentQIdx = Number(b.getAttribute('data-qidx'));
+        renderCurrentQuestion();
+      });
+    });
+
+    // Question + 4 options
+    const opts = [
+      { key: 'A', hi: q.option_a_hi, en: q.option_a_en },
+      { key: 'B', hi: q.option_b_hi, en: q.option_b_en },
+      { key: 'C', hi: q.option_c_hi, en: q.option_c_en },
+      { key: 'D', hi: q.option_d_hi, en: q.option_d_en }
+    ];
+
+    const box = document.getElementById('trQuestionBox');
+    box.innerHTML = `
+      <div class="tr-q-title-hi">${currentQIdx + 1}. ${escapeHTML(q.question_hi)}</div>
+      <div class="tr-q-title-en">${escapeHTML(q.question_en)}</div>
+      <div class="tr-options-list">
+        ${opts.map((o) => `
+          <label class="tr-option-label ${selected === o.key ? 'selected' : ''}">
+            <input type="radio" name="trQOpt" value="${o.key}" ${selected === o.key ? 'checked' : ''}>
+            <span><strong>(${o.key})</strong> ${escapeHTML(o.hi)}<br><small style="color:var(--c-text-muted);">${escapeHTML(o.en)}</small></span>
+          </label>
+        `).join('')}
+      </div>
+    `;
+
+    box.querySelectorAll('input[name="trQOpt"]').forEach((radio) => {
+      radio.addEventListener('change', async () => {
+        const chosen = radio.value;
+        activeTest.savedAnswers[String(q.id)] = chosen;
+        renderCurrentQuestion();
+        try {
+          const resp = await apiJson('/api/teacher/test/answer', {
+            method: 'POST',
+            body: JSON.stringify({
+              attemptId: activeTest.attemptId,
+              questionId: q.id,
+              answer: chosen
+            })
+          });
+          if (resp.autoSubmitted && resp.result) {
+            clearInterval(timerInterval);
+            renderResultStep(resp.result, resp.result.applicationStatus);
+            goToStep(5);
+          }
+        } catch (err) {
+          showStepMessage(err.message, 'error');
+        }
+      });
+    });
+
+    document.getElementById('trQPrevBtn').disabled = currentQIdx === 0;
+    document.getElementById('trQNextBtn').disabled = currentQIdx === total - 1;
+  }
+
+  document.getElementById('trQPrevBtn')?.addEventListener('click', () => {
+    if (currentQIdx > 0) { currentQIdx--; renderCurrentQuestion(); }
+  });
+  document.getElementById('trQNextBtn')?.addEventListener('click', () => {
+    if (activeTest && currentQIdx < activeTest.questions.length - 1) { currentQIdx++; renderCurrentQuestion(); }
+  });
+  document.getElementById('trSubmitTestBtn')?.addEventListener('click', () => submitActiveTest(false));
+
+  async function submitActiveTest(isAuto) {
+    if (!activeTest || submittingTest) return;
+    submittingTest = true;
+    if (timerInterval) clearInterval(timerInterval);
+    try {
+      const data = await apiJson('/api/teacher/test/submit', {
+        method: 'POST',
+        body: JSON.stringify({ attemptId: activeTest.attemptId })
+      });
+      activeTest = null;
+      document.getElementById('trTestRunner').classList.add('hidden');
+      document.getElementById('trTestSetup').classList.remove('hidden');
+      if (data.applicant) syncApplicantToUI(data.applicant);
+      if (data.result) renderResultStep(data.result, data.applicant?.status || data.result.applicationStatus);
+      goToStep(5);
+      if (isAuto) showStepMessage('Time expired — your saved answers were automatically submitted.', 'info');
+    } catch (err) {
+      showStepMessage(err.message, 'error');
+    } finally {
+      submittingTest = false;
+    }
+  }
+
+  function renderResultStep(result, appStatus) {
+    document.getElementById('resName').textContent = result.applicantName || currentApplicant?.full_name || '—';
+    document.getElementById('resSubject').textContent = result.subject || currentApplicant?.subject || '—';
+    document.getElementById('resScore').textContent = `${result.score} / ${result.total || 10}`;
+    document.getElementById('resPassFail').textContent = result.passed ? 'PASS (उत्तीर्ण)' : 'NOT PASSED (अनुत्तीर्ण)';
+    document.getElementById('resAppStatus').textContent = appStatus || result.applicationStatus || '—';
+
+    const msgBox = document.getElementById('resMessageBanner');
+    msgBox.className = `tr-alert ${result.passed ? 'tr-alert-info' : 'tr-alert-warn'}`;
+    msgBox.textContent = result.resultMessageHi || (result.passed
+      ? 'बधाई! आपने शिक्षिका कौशल परीक्षा सफलतापूर्वक पास कर ली है। आप Sakhi Sikho, Sakhi Sikhao मंच से शिक्षिका के रूप में जुड़ने के अगले चरण के लिए योग्य हैं।'
+      : 'आप इस बार परीक्षा में उत्तीर्ण नहीं हो सकीं। कृपया उपलब्ध होने पर दोबारा प्रयास करें।');
+
+    document.getElementById('trRetestBtn')?.classList.toggle('hidden', result.passed);
+  }
+
+  document.getElementById('trRetestBtn')?.addEventListener('click', () => {
+    document.getElementById('trTestRunner').classList.add('hidden');
+    document.getElementById('trTestSetup').classList.remove('hidden');
+    goToStep(4);
+  });
+}
+
+// ════════════════════════════════════════════════════════════════
+// 6B. OTHER ROLE IN-PAGE REGISTRATIONS (Student, Sangi Hub, Seller, Delivery)
+// ════════════════════════════════════════════════════════════════
+function initRoleRegistrations() {
+  const JHARKHAND_DISTRICTS = [
+    'Bokaro', 'Chatra', 'Deoghar', 'Dhanbad', 'Dumka', 'East Singhbhum',
+    'Garhwa', 'Giridih', 'Godda', 'Gumla', 'Hazaribagh', 'Jamtara',
+    'Khunti', 'Koderma', 'Latehar', 'Lohardaga', 'Pakur', 'Palamu',
+    'Ramgarh', 'Ranchi', 'Sahibganj', 'Seraikela-Kharsawan', 'Simdega', 'West Singhbhum'
+  ];
+
+  const ROLE_CONFIG = {
+    student: {
+      ctaTitle: 'क्या आप विद्यार्थी के रूप में जुड़ना चाहती हैं?',
+      ctaDesc: 'अपना हुनर सीखने के लिए पंजीकरण करें (केवल झारखंड की बेटियों/महिलाओं हेतु)।',
+      btnText: 'दाखिले की रुचि बताएं →',
+      btnClass: 'btn-primary',
+      backText: 'Back to Student Page',
+      steps: ['1. विद्यार्थी पंजीकरण', '2. आप क्या सीखना चाहती हैं?']
+    },
+    sangi_hub: {
+      ctaTitle: 'संगी हब कार्यशाला से जुड़ें (Sangi Hub)',
+      ctaDesc: 'हर 15 दिन में 3–4 घंटे की प्रत्यक्ष कार्यशाला एवं मार्गदर्शन के लिए जुड़ें।',
+      btnText: 'संगी हब से जुड़ें – Register Now',
+      btnClass: 'btn-secondary',
+      backText: 'Back to Sangi Hub',
+      steps: ['1. Personal Information', '2. Location Information']
+    },
+    delivery: {
+      ctaTitle: 'स्थानीय डिलीवरी साथी बनें (Delivery Partner)',
+      ctaDesc: 'दिन के समय नजदीकी क्षेत्र में सुरक्षित डिलीवरी कार्य से जुड़ें (केवल महिलाएं)।',
+      btnText: 'डिलीवरी साथी बनें – Register Now',
+      btnClass: 'btn-secondary',
+      backText: 'Back to Delivery Partner Page',
+      steps: ['1. Personal Information', '2. Location', '3. Delivery Information']
+    },
+    seller: {
+      ctaTitle: 'अपने हस्तनिर्मित उत्पाद बेचें (Seller)',
+      ctaDesc: 'केवल महिलाओं हेतु — बिक्री के बाद 70% कमाई सीधे आपकी (कोई अग्रिम शुल्क नहीं)।',
+      btnText: 'विक्रेता बनें – Register Now',
+      btnClass: 'btn-secondary',
+      backText: 'Back to Seller Page',
+      steps: ['1. विक्रेता पंजीकरण', '2. आप क्या बेचना चाहती हैं?']
+    }
+  };
+
+  function districtOptionsHtml() {
+    return JHARKHAND_DISTRICTS.map((d) => `<option value="${d}">${d}</option>`).join('');
+  }
+
+  function renderStepProgress(steps, activeIdx) {
+    return `<ol class="tr-progress-bar" style="grid-template-columns:repeat(${steps.length}, 1fr);margin-bottom:1.25rem;">
+      ${steps.map((label, i) => `
+        <li class="tr-prog-step ${i === activeIdx ? 'active' : (i < activeIdx ? 'done' : '')}">
+          <span class="tr-prog-num">${i + 1}</span>
+          <span class="tr-prog-label">${escapeHTML(label)}</span>
+        </li>
+      `).join('')}
+    </ol>`;
+  }
+
+  document.querySelectorAll('.role-reg-mount[data-role-reg]').forEach((mount) => {
+    const role = mount.getAttribute('data-role-reg');
+    const cfg = ROLE_CONFIG[role];
+    if (!cfg) return;
+
+    mount.innerHTML = `
+      <div class="teacher-cta-card role-cta-box">
+        <h3 class="teacher-cta-heading">${escapeHTML(cfg.ctaTitle)}</h3>
+        <p class="teacher-cta-desc">${escapeHTML(cfg.ctaDesc)}</p>
+        <div class="teacher-cta-actions">
+          <button type="button" class="btn ${cfg.btnClass || 'btn-secondary'} btn-large role-open-btn">${escapeHTML(cfg.btnText)}</button>
+        </div>
+      </div>
+
+      <div class="tr-card role-form-box hidden" style="margin-top:1.5rem;">
+        <div class="tr-topbar">
+          <button type="button" class="btn btn-outline tr-back-btn role-back-btn">← ${escapeHTML(cfg.backText)}</button>
+        </div>
+
+        <div class="role-progress-wrap"></div>
+        <div class="tr-alert tr-alert-error hidden role-err-box" role="alert"></div>
+        <div class="role-body-wrap"></div>
+        <div class="role-success-wrap hidden"></div>
+      </div>
+    `;
+
+    const ctaBox = mount.querySelector('.role-cta-box');
+    const formBox = mount.querySelector('.role-form-box');
+    const openBtn = mount.querySelector('.role-open-btn');
+    const backBtn = mount.querySelector('.role-back-btn');
+    const progressWrap = mount.querySelector('.role-progress-wrap');
+    const errBox = mount.querySelector('.role-err-box');
+    const bodyWrap = mount.querySelector('.role-body-wrap');
+    const successWrap = mount.querySelector('.role-success-wrap');
+
+    let stepIdx = 0;
+    let isSubmitting = false;
+    const state = {
+      full_name: '', email: '', mobile: '', gender: '',
+      state: 'Jharkhand', district: '', city_village: '', block: '', area_locality: '',
+      dob: '', course: '', language: '',
+      delivery_type: '', availability: '',
+      categories: [], all_categories: false, consent: false
+    };
+
+    function showErr(msg) {
+      if (!msg) {
+        errBox.classList.add('hidden');
+        errBox.textContent = '';
+      } else {
+        errBox.textContent = msg;
+        errBox.classList.remove('hidden');
+      }
+    }
+
+    function checkGenderMsg(g) {
+      if (g === 'Male') {
+        showErr('Male applicants are not eligible. This opportunity is currently designed exclusively for girls and women.');
+        return false;
+      }
+      if (g === 'Other') {
+        showErr('Registration is currently available only for girls and women. Thank you for your interest.');
+        return false;
+      }
+      return true;
+    }
+
+    function validatePersonalFields(needDistrict) {
+      if (state.full_name.trim().length < 2) {
+        showErr('Please enter your full name (minimum 2 characters).');
+        return false;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.email.trim())) {
+        showErr('Please enter a valid email address.');
+        return false;
+      }
+      if (!/^[6-9]\d{9}$/.test(state.mobile.trim())) {
+        showErr('Please enter a valid 10-digit Indian mobile number starting with 6–9.');
+        return false;
+      }
+      if (!state.gender) {
+        showErr('Please select your gender.');
+        return false;
+      }
+      if (!checkGenderMsg(state.gender)) return false;
+      if (needDistrict && !state.district) {
+        showErr('Please select your district of Jharkhand.');
+        return false;
+      }
+      return true;
+    }
+
+    function captureCurrentInputs() {
+      const getVal = (sel) => bodyWrap.querySelector(sel)?.value ?? undefined;
+      if (getVal('[name="full_name"]') !== undefined) state.full_name = getVal('[name="full_name"]').trim();
+      if (getVal('[name="email"]') !== undefined) state.email = getVal('[name="email"]').trim();
+      if (getVal('[name="mobile"]') !== undefined) state.mobile = getVal('[name="mobile"]').trim();
+      if (getVal('[name="gender"]') !== undefined) state.gender = getVal('[name="gender"]');
+      if (getVal('[name="district"]') !== undefined) state.district = getVal('[name="district"]');
+      if (getVal('[name="city_village"]') !== undefined) state.city_village = getVal('[name="city_village"]').trim();
+      if (getVal('[name="block"]') !== undefined) state.block = getVal('[name="block"]').trim();
+      if (getVal('[name="area_locality"]') !== undefined) state.area_locality = getVal('[name="area_locality"]').trim();
+      if (getVal('[name="dob"]') !== undefined) state.dob = getVal('[name="dob"]');
+      if (getVal('[name="language"]') !== undefined) state.language = getVal('[name="language"]');
+      if (getVal('[name="availability"]') !== undefined) state.availability = getVal('[name="availability"]');
+      const checkedCourse = bodyWrap.querySelector('input[name="course"]:checked');
+      if (checkedCourse) state.course = checkedCourse.value;
+      const checkedDel = bodyWrap.querySelector('input[name="delivery_type"]:checked');
+      if (checkedDel) state.delivery_type = checkedDel.value;
+      const consentCb = bodyWrap.querySelector('input[name="consent"]');
+      if (consentCb) state.consent = consentCb.checked;
+      const catBoxes = bodyWrap.querySelectorAll('input[name="categories"]');
+      if (catBoxes.length) {
+        state.categories = Array.from(catBoxes).filter((c) => c.checked).map((c) => c.value);
+      }
+    }
+
+    function render() {
+      showErr('');
+      progressWrap.innerHTML = renderStepProgress(cfg.steps, stepIdx);
+      successWrap.classList.add('hidden');
+      bodyWrap.classList.remove('hidden');
+
+      if (role === 'student') {
+        if (stepIdx === 0) {
+          bodyWrap.innerHTML = `
+            <h3 class="tr-step-heading">विद्यार्थी पंजीकरण (Student Registration)</h3>
+            <div class="tr-grid-2">
+              <div class="form-group">
+                <label class="form-label">पूरा नाम (Full Name) *</label>
+                <input type="text" name="full_name" class="form-input" value="${escapeHTML(state.full_name)}" placeholder="उदा. अनीता कुमारी">
+              </div>
+              <div class="form-group">
+                <label class="form-label">ईमेल (Email) *</label>
+                <input type="email" name="email" class="form-input" value="${escapeHTML(state.email)}" placeholder="name@example.com">
+              </div>
+              <div class="form-group">
+                <label class="form-label">मोबाइल नंबर (10 अंक, 6–9 से शुरू) *</label>
+                <input type="tel" name="mobile" class="form-input" maxlength="10" value="${escapeHTML(state.mobile)}" placeholder="9876543210">
+              </div>
+              <div class="form-group">
+                <label class="form-label">शहर / गाँव (City / Village) *</label>
+                <input type="text" name="city_village" class="form-input" value="${escapeHTML(state.city_village)}" placeholder="अपने गाँव या शहर का नाम">
+              </div>
+              <div class="form-group">
+                <label class="form-label">राज्य (State)</label>
+                <input type="text" class="form-input" value="Jharkhand (झारखंड)" readonly>
+              </div>
+              <div class="form-group">
+                <label class="form-label">झारखंड का ज़िला (Search & Select District) *</label>
+                <input type="text" class="form-input role-dist-search" placeholder="ज़िला खोजें (Type to search)..." style="margin-bottom:6px;">
+                <select name="district" class="form-select role-dist-sel">
+                  <option value="">-- ज़िला चुनें --</option>
+                  ${districtOptionsHtml()}
+                </select>
+              </div>
+              <div class="form-group role-block-wrap ${state.district ? '' : 'hidden'}">
+                <label class="form-label">प्रखंड (Block) *</label>
+                <input type="text" name="block" class="form-input" value="${escapeHTML(state.block)}" placeholder="अपने प्रखंड का नाम लिखें">
+              </div>
+              <div class="form-group">
+                <label class="form-label">जन्म तिथि (Date of Birth) *</label>
+                <input type="date" name="dob" class="form-input" value="${escapeHTML(state.dob)}">
+              </div>
+              <div class="form-group">
+                <label class="form-label">लिंग (Gender) *</label>
+                <select name="gender" class="form-select role-gender-sel">
+                  <option value="">-- चुनें --</option>
+                  <option value="Female" ${state.gender === 'Female' ? 'selected' : ''}>महिला / बालिका (Female)</option>
+                  <option value="Male" ${state.gender === 'Male' ? 'selected' : ''}>पुरुष (Male)</option>
+                  <option value="Other" ${state.gender === 'Other' ? 'selected' : ''}>अन्य (Other)</option>
+                </select>
+              </div>
+            </div>
+            <div class="tr-btn-row tr-btn-end">
+              <button type="button" class="btn btn-secondary btn-large role-next-btn">Next →</button>
+            </div>
+          `;
+          const distSel = bodyWrap.querySelector('.role-dist-sel');
+          if (state.district) distSel.value = state.district;
+          const searchInp = bodyWrap.querySelector('.role-dist-search');
+          searchInp.addEventListener('input', () => {
+            const q = searchInp.value.trim().toLowerCase();
+            Array.from(distSel.options).forEach((opt) => {
+              if (!opt.value) return;
+              opt.hidden = q && !opt.value.toLowerCase().includes(q);
+            });
+          });
+          distSel.addEventListener('change', () => {
+            bodyWrap.querySelector('.role-block-wrap').classList.toggle('hidden', !distSel.value);
+          });
+          bodyWrap.querySelector('.role-gender-sel').addEventListener('change', (e) => {
+            showErr('');
+            checkGenderMsg(e.target.value);
+          });
+          bodyWrap.querySelector('.role-next-btn').addEventListener('click', () => {
+            captureCurrentInputs();
+            if (!validatePersonalFields(true)) return;
+            if (!state.city_village) return showErr('Please enter your City / Village.');
+            if (!state.block) return showErr('Please enter your Block.');
+            if (!state.dob) return showErr('Please select your Date of Birth.');
+            stepIdx = 1;
+            render();
+          });
+        } else {
+          const courses = [
+            { val: 'Painting', title: 'Painting (चित्रकला)', desc: 'पारंपरिक सोहराई व लोक चित्रकला' },
+            { val: 'Stitching', title: 'Stitching (सिलाई)', desc: 'कपड़ों की सिलाई व कटिंग' },
+            { val: 'Traditional Handicrafts', title: 'Traditional Handicrafts (पारंपरिक हस्तशिल्प)', desc: 'Tikki craft, bamboo basket making, clay pottery, clay statue making' },
+            { val: 'Food Processing', title: 'Food Processing (खाद्य निर्माण)', desc: 'अचार (Pickle), पापड़ (Papad), बड़ी (Badi)' },
+            { val: 'Regional Languages', title: 'Regional Languages (क्षेत्रीय भाषाएं)', desc: 'नागपुरी, खोरठा, संथाली, मुंडारी, हो, कुरुख' }
+          ];
+          bodyWrap.innerHTML = `
+            <h3 class="tr-step-heading">आप क्या सीखना चाहती हैं?</h3>
+            <div class="tr-options-list" style="margin-bottom:1rem;">
+              ${courses.map((c) => `
+                <label class="tr-option-label ${state.course === c.val ? 'selected' : ''}">
+                  <input type="radio" name="course" value="${c.val}" ${state.course === c.val ? 'checked' : ''}>
+                  <span><strong>${c.title}</strong><br><small style="color:var(--c-text-muted);">${c.desc}</small></span>
+                </label>
+              `).join('')}
+            </div>
+            <div class="form-group role-lang-wrap ${state.course === 'Regional Languages' ? '' : 'hidden'}">
+              <label class="form-label">क्षेत्रीय भाषा चुनें (Select Regional Language) *</label>
+              <select name="language" class="form-select">
+                <option value="">-- भाषा चुनें --</option>
+                ${['Nagpuri', 'Khortha', 'Santhali', 'Mundari', 'Ho', 'Kurukh'].map((l) => `<option value="${l}" ${state.language === l ? 'selected' : ''}>${l}</option>`).join('')}
+              </select>
+            </div>
+            <label class="check-label" style="margin:0.75rem 0 1.25rem;">
+              <input type="checkbox" name="consent" ${state.consent ? 'checked' : ''}>
+              <span class="check-text">मैं सहमत हूं कि मेरे विवरण का उपयोग केवल विद्यार्थी पंजीकरण के लिए किया जाएगा।</span>
+            </label>
+            <div class="tr-btn-row">
+              <button type="button" class="btn btn-outline role-prev-btn">← Previous</button>
+              <button type="button" class="btn btn-secondary btn-large role-submit-btn">Submit Registration</button>
+            </div>
+          `;
+          bodyWrap.querySelectorAll('input[name="course"]').forEach((r) => {
+            r.addEventListener('change', () => {
+              state.course = r.value;
+              bodyWrap.querySelectorAll('.tr-option-label').forEach((lbl) => lbl.classList.remove('selected'));
+              r.closest('.tr-option-label').classList.add('selected');
+              bodyWrap.querySelector('.role-lang-wrap').classList.toggle('hidden', r.value !== 'Regional Languages');
+            });
+          });
+          bodyWrap.querySelector('.role-prev-btn').addEventListener('click', () => {
+            captureCurrentInputs();
+            stepIdx = 0;
+            render();
+          });
+          bodyWrap.querySelector('.role-submit-btn').addEventListener('click', () => {
+            captureCurrentInputs();
+            if (!state.course) return showErr('Please select one course.');
+            if (state.course === 'Regional Languages' && !state.language) {
+              return showErr('Please select a regional language.');
+            }
+            if (!state.consent) return showErr('Please tick the consent checkbox.');
+            submitRegistration();
+          });
+        }
+      } else if (role === 'sangi_hub') {
+        if (stepIdx === 0) {
+          bodyWrap.innerHTML = `
+            <h3 class="tr-step-heading">Personal Information</h3>
+            <div class="tr-grid-2">
+              <div class="form-group"><label class="form-label">पूरा नाम (Full Name) *</label><input type="text" name="full_name" class="form-input" value="${escapeHTML(state.full_name)}" placeholder="उदा. मीरा देवी"></div>
+              <div class="form-group"><label class="form-label">ईमेल (Email) *</label><input type="email" name="email" class="form-input" value="${escapeHTML(state.email)}" placeholder="name@example.com"></div>
+              <div class="form-group"><label class="form-label">मोबाइल नंबर (10 अंक, 6–9 से शुरू) *</label><input type="tel" name="mobile" class="form-input" maxlength="10" value="${escapeHTML(state.mobile)}" placeholder="9876543210"></div>
+              <div class="form-group"><label class="form-label">लिंग (Gender) *</label>
+                <select name="gender" class="form-select role-gender-sel">
+                  <option value="">-- चुनें --</option>
+                  <option value="Female" ${state.gender === 'Female' ? 'selected' : ''}>महिला / बालिका (Female)</option>
+                  <option value="Male" ${state.gender === 'Male' ? 'selected' : ''}>पुरुष (Male)</option>
+                  <option value="Other" ${state.gender === 'Other' ? 'selected' : ''}>अन्य (Other)</option>
+                </select>
+              </div>
+            </div>
+            <div class="tr-btn-row tr-btn-end"><button type="button" class="btn btn-secondary btn-large role-next-btn">Next →</button></div>
+          `;
+          bodyWrap.querySelector('.role-gender-sel').addEventListener('change', (e) => { showErr(''); checkGenderMsg(e.target.value); });
+          bodyWrap.querySelector('.role-next-btn').addEventListener('click', () => {
+            captureCurrentInputs();
+            if (!validatePersonalFields(false)) return;
+            stepIdx = 1;
+            render();
+          });
+        } else {
+          bodyWrap.innerHTML = `
+            <h3 class="tr-step-heading">Location Information</h3>
+            <div class="tr-grid-2">
+              <div class="form-group"><label class="form-label">राज्य (State)</label><input type="text" class="form-input" value="Jharkhand (झारखंड)" readonly></div>
+              <div class="form-group"><label class="form-label">झारखंड का ज़िला (District) *</label><select name="district" class="form-select role-dist-sel"><option value="">-- ज़िला चुनें --</option>${districtOptionsHtml()}</select></div>
+              <div class="form-group"><label class="form-label">प्रखंड (Block) *</label><input type="text" name="block" class="form-input" value="${escapeHTML(state.block)}" placeholder="प्रखंड का नाम"></div>
+              <div class="form-group"><label class="form-label">क्षेत्र / गाँव / मोहल्ला (Area / Village / Locality) *</label><input type="text" name="area_locality" class="form-input" value="${escapeHTML(state.area_locality)}" placeholder="अपने गाँव, टोले या मोहल्ले का नाम लिखें"><small style="color:var(--c-text-muted);">अपने गाँव, टोले या मोहल्ले का नाम लिखें ताकि नजदीकी संगी हब से जोड़ा जा सके।</small></div>
+            </div>
+            <label class="check-label" style="margin:0.75rem 0 1.25rem;"><input type="checkbox" name="consent" ${state.consent ? 'checked' : ''}><span class="check-text">मैं सहमत हूं कि मेरे विवरण का उपयोग संगी हब कार्यशाला समन्वय हेतु किया जाएगा।</span></label>
+            <div class="tr-btn-row"><button type="button" class="btn btn-outline role-prev-btn">← Previous</button><button type="button" class="btn btn-secondary btn-large role-submit-btn">Submit Registration</button></div>
+          `;
+          if (state.district) bodyWrap.querySelector('.role-dist-sel').value = state.district;
+          bodyWrap.querySelector('.role-prev-btn').addEventListener('click', () => { captureCurrentInputs(); stepIdx = 0; render(); });
+          bodyWrap.querySelector('.role-submit-btn').addEventListener('click', () => {
+            captureCurrentInputs();
+            if (!state.district) return showErr('Please select your district of Jharkhand.');
+            if (!state.block) return showErr('Please enter your Block.');
+            if (!state.area_locality) return showErr('Please enter your Area / Village / Locality.');
+            if (!state.consent) return showErr('Please tick the consent checkbox.');
+            submitRegistration();
+          });
+        }
+      } else if (role === 'delivery') {
+        if (stepIdx === 0) {
+          bodyWrap.innerHTML = `
+            <h3 class="tr-step-heading">Personal Information</h3>
+            <div class="tr-grid-2">
+              <div class="form-group"><label class="form-label">पूरा नाम (Full Name) *</label><input type="text" name="full_name" class="form-input" value="${escapeHTML(state.full_name)}" placeholder="उदा. रीता देवी"></div>
+              <div class="form-group"><label class="form-label">ईमेल (Email) *</label><input type="email" name="email" class="form-input" value="${escapeHTML(state.email)}" placeholder="name@example.com"></div>
+              <div class="form-group"><label class="form-label">मोबाइल नंबर (10 अंक, 6–9 से शुरू) *</label><input type="tel" name="mobile" class="form-input" maxlength="10" value="${escapeHTML(state.mobile)}" placeholder="9876543210"></div>
+              <div class="form-group"><label class="form-label">लिंग (Gender) *</label>
+                <select name="gender" class="form-select role-gender-sel">
+                  <option value="">-- चुनें --</option>
+                  <option value="Female" ${state.gender === 'Female' ? 'selected' : ''}>महिला / बालिका (Female)</option>
+                  <option value="Male" ${state.gender === 'Male' ? 'selected' : ''}>पुरुष (Male)</option>
+                  <option value="Other" ${state.gender === 'Other' ? 'selected' : ''}>अन्य (Other)</option>
+                </select>
+              </div>
+            </div>
+            <div class="tr-btn-row tr-btn-end"><button type="button" class="btn btn-secondary btn-large role-next-btn">Next →</button></div>
+          `;
+          bodyWrap.querySelector('.role-gender-sel').addEventListener('change', (e) => { showErr(''); checkGenderMsg(e.target.value); });
+          bodyWrap.querySelector('.role-next-btn').addEventListener('click', () => {
+            captureCurrentInputs();
+            if (!validatePersonalFields(false)) return;
+            stepIdx = 1;
+            render();
+          });
+        } else if (stepIdx === 1) {
+          bodyWrap.innerHTML = `
+            <h3 class="tr-step-heading">Location Information</h3>
+            <div class="tr-grid-2">
+              <div class="form-group"><label class="form-label">राज्य (State)</label><input type="text" class="form-input" value="Jharkhand (झारखंड)" readonly></div>
+              <div class="form-group"><label class="form-label">झारखंड का ज़िला (District) *</label><select name="district" class="form-select role-dist-sel"><option value="">-- ज़िला चुनें --</option>${districtOptionsHtml()}</select></div>
+              <div class="form-group"><label class="form-label">प्रखंड (Block) *</label><input type="text" name="block" class="form-input" value="${escapeHTML(state.block)}" placeholder="प्रखंड का नाम"></div>
+              <div class="form-group"><label class="form-label">गाँव / क्षेत्र / मोहल्ला (Village / Area / Locality) *</label><input type="text" name="area_locality" class="form-input" value="${escapeHTML(state.area_locality)}" placeholder="अपने गाँव या क्षेत्र का नाम लिखें"><small style="color:var(--c-text-muted);">अपने गाँव या नजदीकी क्षेत्र का नाम लिखें जहाँ आप दिन में डिलीवरी कर सकती हैं।</small></div>
+            </div>
+            <div class="tr-btn-row"><button type="button" class="btn btn-outline role-prev-btn">← Previous</button><button type="button" class="btn btn-secondary btn-large role-next-btn">Next →</button></div>
+          `;
+          if (state.district) bodyWrap.querySelector('.role-dist-sel').value = state.district;
+          bodyWrap.querySelector('.role-prev-btn').addEventListener('click', () => { captureCurrentInputs(); stepIdx = 0; render(); });
+          bodyWrap.querySelector('.role-next-btn').addEventListener('click', () => {
+            captureCurrentInputs();
+            if (!state.district) return showErr('Please select your district of Jharkhand.');
+            if (!state.block) return showErr('Please enter your Block.');
+            if (!state.area_locality) return showErr('Please enter your Village / Area / Locality.');
+            stepIdx = 2;
+            render();
+          });
+        } else {
+          const dTypes = [
+            { val: 'First-mile', title: 'First-mile (फ़र्स्ट-माईल)', desc: 'विक्रेता दीदी के घर से सामान लेकर स्थानीय संगी हब या पिकअप पॉइंट तक पहुंचाना।' },
+            { val: 'Local Last-mile', title: 'Local Last-mile (लोकल लास्ट-माईल)', desc: 'नजदीकी कस्बे/पंचायत के स्थानीय ग्राहकों तक सीधे पार्सल पहुंचाना।' },
+            { val: 'Both', title: 'Both (दोनों)', desc: 'फ़र्स्ट-माईल और लोकल लास्ट-माईल दोनों डिलीवरी कार्य।' }
+          ];
+          bodyWrap.innerHTML = `
+            <h3 class="tr-step-heading">Delivery Information</h3>
+            <div class="form-group">
+              <label class="form-label">पसंदीदा डिलीवरी प्रकार (Preferred Delivery Type) *</label>
+              <div class="tr-options-list">
+                ${dTypes.map((d) => `
+                  <label class="tr-option-label ${state.delivery_type === d.val ? 'selected' : ''}">
+                    <input type="radio" name="delivery_type" value="${d.val}" ${state.delivery_type === d.val ? 'checked' : ''}>
+                    <span><strong>${d.title}</strong><br><small style="color:var(--c-text-muted);">${d.desc}</small></span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">उपलब्धता (Availability) *</label>
+              <select name="availability" class="form-select">
+                <option value="">-- उपलब्धता चुनें --</option>
+                <option value="Daily" ${state.availability === 'Daily' ? 'selected' : ''}>Daily (प्रतिदिन)</option>
+                <option value="Selected days" ${state.availability === 'Selected days' ? 'selected' : ''}>Selected days (चुने हुए दिन)</option>
+                <option value="Flexible" ${state.availability === 'Flexible' ? 'selected' : ''}>Flexible (सुविधाजनक समय)</option>
+              </select>
+            </div>
+            <label class="check-label" style="margin:0.75rem 0 1.25rem;"><input type="checkbox" name="consent" ${state.consent ? 'checked' : ''}><span class="check-text">मैं सहमत हूं कि दिन के समय नजदीकी सुरक्षित क्षेत्र में डिलीवरी कार्य हेतु संपर्क किया जाए।</span></label>
+            <div class="tr-btn-row"><button type="button" class="btn btn-outline role-prev-btn">← Previous</button><button type="button" class="btn btn-secondary btn-large role-submit-btn">Submit Registration</button></div>
+          `;
+          bodyWrap.querySelectorAll('input[name="delivery_type"]').forEach((r) => {
+            r.addEventListener('change', () => {
+              state.delivery_type = r.value;
+              bodyWrap.querySelectorAll('.tr-option-label').forEach((lbl) => lbl.classList.remove('selected'));
+              r.closest('.tr-option-label').classList.add('selected');
+            });
+          });
+          bodyWrap.querySelector('.role-prev-btn').addEventListener('click', () => { captureCurrentInputs(); stepIdx = 1; render(); });
+          bodyWrap.querySelector('.role-submit-btn').addEventListener('click', () => {
+            captureCurrentInputs();
+            if (!state.delivery_type) return showErr('Please select your Preferred Delivery Type.');
+            if (!state.availability) return showErr('Please select your Availability.');
+            if (!state.consent) return showErr('Please tick the consent checkbox.');
+            submitRegistration();
+          });
+        }
+      } else if (role === 'seller') {
+        if (stepIdx === 0) {
+          bodyWrap.innerHTML = `
+            <h3 class="tr-step-heading">विक्रेता पंजीकरण – Personal Details</h3>
+            <div class="tr-grid-2">
+              <div class="form-group"><label class="form-label">पूरा नाम (Full Name) *</label><input type="text" name="full_name" class="form-input" value="${escapeHTML(state.full_name)}" placeholder="उदा. गीता देवी"></div>
+              <div class="form-group"><label class="form-label">ईमेल (Email) *</label><input type="email" name="email" class="form-input" value="${escapeHTML(state.email)}" placeholder="name@example.com"></div>
+              <div class="form-group"><label class="form-label">मोबाइल नंबर (10 अंक, 6–9 से शुरू) *</label><input type="tel" name="mobile" class="form-input" maxlength="10" value="${escapeHTML(state.mobile)}" placeholder="9876543210"></div>
+              <div class="form-group"><label class="form-label">राज्य (State)</label><input type="text" class="form-input" value="Jharkhand (झारखंड)" readonly></div>
+              <div class="form-group"><label class="form-label">झारखंड का ज़िला (District) *</label><select name="district" class="form-select role-dist-sel"><option value="">-- ज़िला चुनें --</option>${districtOptionsHtml()}</select></div>
+              <div class="form-group"><label class="form-label">लिंग (Gender) *</label>
+                <select name="gender" class="form-select role-gender-sel">
+                  <option value="">-- चुनें --</option>
+                  <option value="Female" ${state.gender === 'Female' ? 'selected' : ''}>महिला / बालिका (Female)</option>
+                  <option value="Male" ${state.gender === 'Male' ? 'selected' : ''}>पुरुष (Male)</option>
+                  <option value="Other" ${state.gender === 'Other' ? 'selected' : ''}>अन्य (Other)</option>
+                </select>
+              </div>
+            </div>
+            <div class="tr-btn-row tr-btn-end"><button type="button" class="btn btn-secondary btn-large role-next-btn">Next →</button></div>
+          `;
+          if (state.district) bodyWrap.querySelector('.role-dist-sel').value = state.district;
+          bodyWrap.querySelector('.role-gender-sel').addEventListener('change', (e) => { showErr(''); checkGenderMsg(e.target.value); });
+          bodyWrap.querySelector('.role-next-btn').addEventListener('click', () => {
+            captureCurrentInputs();
+            if (!validatePersonalFields(true)) return;
+            stepIdx = 1;
+            render();
+          });
+        } else {
+          const cats = [
+            { val: 'Painting', label: 'Painting (चित्रकला)' },
+            { val: 'Stitching', label: 'Stitching (सिलाई)' },
+            { val: 'Traditional Handicrafts', label: 'Traditional Handicrafts — Tikki Craft, Bamboo Basket Making, Clay Pottery, Clay Statue Making' },
+            { val: 'Food Products', label: 'Food Products — Pickle, Papad, Badi' },
+            { val: 'Books', label: 'Books (Jharkhand history and culture, any language)' }
+          ];
+          bodyWrap.innerHTML = `
+            <h3 class="tr-step-heading">आप क्या बेचना चाहती हैं?</h3>
+            <p class="tr-step-sub">आप मंच पर कौन-कौन से उत्पाद बेचना चाहती हैं? (कम से कम एक श्रेणी चुनें)</p>
+            <label class="check-label check-special" style="margin-bottom:10px;">
+              <input type="checkbox" class="role-all-cats-cb" ${state.all_categories ? 'checked' : ''}>
+              <span class="check-text">All Categories (मैं ये सभी उत्पाद बेच सकती हूँ)</span>
+            </label>
+            <div class="checkbox-grid" style="margin-bottom:1rem;">
+              ${cats.map((c) => `
+                <label class="check-label">
+                  <input type="checkbox" name="categories" value="${c.val}" ${state.categories.includes(c.val) ? 'checked' : ''}>
+                  <span class="check-text">${escapeHTML(c.label)}</span>
+                </label>
+              `).join('')}
+            </div>
+            <label class="check-label" style="margin:0.75rem 0 1.25rem;"><input type="checkbox" name="consent" ${state.consent ? 'checked' : ''}><span class="check-text">मैं सहमत हूं कि मेरे विवरण का उपयोग विक्रेता पंजीकरण हेतु किया जाएगा।</span></label>
+            <div class="tr-btn-row"><button type="button" class="btn btn-outline role-prev-btn">← Previous</button><button type="button" class="btn btn-secondary btn-large role-submit-btn">Submit Registration</button></div>
+          `;
+          const allCb = bodyWrap.querySelector('.role-all-cats-cb');
+          const catCbs = bodyWrap.querySelectorAll('input[name="categories"]');
+          allCb.addEventListener('change', () => {
+            state.all_categories = allCb.checked;
+            catCbs.forEach((cb) => { cb.checked = allCb.checked; });
+          });
+          catCbs.forEach((cb) => {
+            cb.addEventListener('change', () => {
+              if (!cb.checked) {
+                allCb.checked = false;
+                state.all_categories = false;
+              } else if (Array.from(catCbs).every((x) => x.checked)) {
+                allCb.checked = true;
+                state.all_categories = true;
+              }
+            });
+          });
+          bodyWrap.querySelector('.role-prev-btn').addEventListener('click', () => { captureCurrentInputs(); stepIdx = 0; render(); });
+          bodyWrap.querySelector('.role-submit-btn').addEventListener('click', () => {
+            captureCurrentInputs();
+            if (!state.categories.length) return showErr('Please select at least one category.');
+            if (!state.consent) return showErr('Please tick the consent checkbox.');
+            submitRegistration();
+          });
+        }
+      }
+    }
+
+    async function submitRegistration() {
+      if (isSubmitting) return;
+      if (window.location.protocol === 'file:' || window.location.hostname.endsWith('github.io')) {
+        return showErr('Registration works only when the server is running.');
+      }
+
+      isSubmitting = true;
+      const submitBtn = bodyWrap.querySelector('.role-submit-btn');
+      if (submitBtn) submitBtn.disabled = true;
+      showErr('');
+
+      try {
+        const data = await apiFetch('/api/roles/register', {
+          method: 'POST',
+          body: JSON.stringify({ role, ...state })
+        }, 'registration');
+
+        bodyWrap.classList.add('hidden');
+        progressWrap.innerHTML = '';
+        const dateStr = new Date(data.created_at || Date.now()).toLocaleString();
+        let summaryHtml = '';
+        if (role === 'student') {
+          summaryHtml = `
+            <div class="tr-alert tr-alert-info">✓ <strong>Registration Successful!</strong></div>
+            <div class="tr-detail-grid">
+              <div class="tr-detail-item"><label>Name</label><strong>${escapeHTML(data.full_name)}</strong></div>
+              <div class="tr-detail-item"><label>Registration ID</label><strong>${escapeHTML(data.regCode)}</strong></div>
+              <div class="tr-detail-item"><label>Course</label><strong>${escapeHTML(data.course)}</strong></div>
+              ${data.language ? `<div class="tr-detail-item"><label>Language</label><strong>${escapeHTML(data.language)}</strong></div>` : ''}
+              <div class="tr-detail-item"><label>Date</label><strong>${escapeHTML(dateStr)}</strong></div>
+              <div class="tr-detail-item"><label>Status</label><strong>${escapeHTML(data.status)}</strong></div>
+            </div>`;
+        } else if (role === 'sangi_hub') {
+          summaryHtml = `
+            <div class="tr-alert tr-alert-info">✓ <strong>संगी हब पंजीकरण सफल! (Registration Successful!)</strong></div>
+            <div class="tr-detail-grid">
+              <div class="tr-detail-item"><label>Member Name</label><strong>${escapeHTML(data.full_name)}</strong></div>
+              <div class="tr-detail-item"><label>Registration ID</label><strong>${escapeHTML(data.regCode)}</strong></div>
+              <div class="tr-detail-item"><label>District</label><strong>${escapeHTML(data.district)}</strong></div>
+              <div class="tr-detail-item"><label>Block</label><strong>${escapeHTML(data.block)}</strong></div>
+              <div class="tr-detail-item"><label>Area / Village</label><strong>${escapeHTML(data.area_locality)}</strong></div>
+              <div class="tr-detail-item"><label>Date</label><strong>${escapeHTML(dateStr)}</strong></div>
+              <div class="tr-detail-item"><label>Status</label><strong>${escapeHTML(data.status)}</strong></div>
+            </div>`;
+        } else if (role === 'delivery') {
+          const phone = data.adminContactPhone;
+          const contactHtml = phone
+            ? `<a href="tel:${escapeHTML(phone)}" style="font-weight:800;color:var(--c-sal-dark);">${escapeHTML(phone)}</a>`
+            : `<span>[Owner contact number to be added]</span>`;
+          summaryHtml = `
+            <div class="tr-alert tr-alert-info">✓ <strong>डिलीवरी साथी पंजीकरण सफल! (Registration Successful!)</strong></div>
+            <div class="tr-detail-grid">
+              <div class="tr-detail-item"><label>Name</label><strong>${escapeHTML(data.full_name)}</strong></div>
+              <div class="tr-detail-item"><label>Registration ID</label><strong>${escapeHTML(data.regCode)}</strong></div>
+              <div class="tr-detail-item"><label>Delivery Type</label><strong>${escapeHTML(data.delivery_type)}</strong></div>
+              <div class="tr-detail-item"><label>Availability</label><strong>${escapeHTML(data.availability)}</strong></div>
+              <div class="tr-detail-item"><label>Date</label><strong>${escapeHTML(dateStr)}</strong></div>
+              <div class="tr-detail-item"><label>Status</label><strong>${escapeHTML(data.status)}</strong></div>
+            </div>
+            <div class="tr-alert tr-alert-warn" style="margin-top:0.75rem;">
+              अन्य जानकारी के लिए संपर्क करें: ${contactHtml}
+            </div>`;
+        } else if (role === 'seller') {
+          summaryHtml = `
+            <div class="tr-alert tr-alert-info">✓ <strong>विक्रेता पंजीकरण सफल! आपका विक्रेता आईडी (Seller ID): ${escapeHTML(data.regCode)}</strong></div>
+            <div class="tr-detail-grid">
+              <div class="tr-detail-item"><label>Name</label><strong>${escapeHTML(data.full_name)}</strong></div>
+              <div class="tr-detail-item"><label>Seller ID (Demo)</label><strong>${escapeHTML(data.regCode)}</strong></div>
+              <div class="tr-detail-item"><label>Categories</label><strong>${escapeHTML((data.categories || []).join(', '))}</strong></div>
+              <div class="tr-detail-item"><label>Date</label><strong>${escapeHTML(dateStr)}</strong></div>
+              <div class="tr-detail-item"><label>Status</label><strong>${escapeHTML(data.status)}</strong></div>
+            </div>`;
+        }
+
+        successWrap.innerHTML = `${summaryHtml}
+          <div class="tr-btn-row tr-btn-end" style="margin-top:1rem;">
+            <button type="button" class="btn btn-secondary role-done-back-btn">← ${escapeHTML(cfg.backText)}</button>
+          </div>`;
+        successWrap.classList.remove('hidden');
+        successWrap.querySelector('.role-done-back-btn').addEventListener('click', () => {
+          formBox.classList.add('hidden');
+          ctaBox.classList.remove('hidden');
+        });
+      } catch (err) {
+        showErr('Registration works only when the server is running. Could not connect to the backend.');
+      } finally {
+        isSubmitting = false;
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    }
+
+    openBtn.addEventListener('click', () => {
+      stepIdx = 0;
+      ctaBox.classList.add('hidden');
+      formBox.classList.remove('hidden');
+      render();
+      formBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    backBtn.addEventListener('click', () => {
+      formBox.classList.add('hidden');
+      ctaBox.classList.remove('hidden');
+    });
+  });
+}
 
 // ════════════════════════════════════════════════════════════════
 // 7. BACK TO TOP BUTTON
@@ -941,6 +2277,330 @@ document.addEventListener('DOMContentLoaded', () => {
   initRoleSwitcher();
   initMobileMenu();
   initFaqAccordion();
-  initInterestForm();
+  initTeacherRegistration();
+  initRoleRegistrations();
+  initMarketplaceAndProductUpload();
   initBackToTop();
 });
+
+// ════════════════════════════════════════════════════════════════
+// 6C. PUBLIC MARKETPLACE & SELLER PRODUCT UPLOAD / RESUBMISSION
+// ════════════════════════════════════════════════════════════════
+function initMarketplaceAndProductUpload() {
+  const btnOpen = document.getElementById('btnOpenProductUpload');
+  const btnBack = document.getElementById('btnBackToMarketplace');
+  const btnLogout = document.getElementById('btnSellerLogout');
+  const toolbar = document.getElementById('marketplaceToolbar');
+  const liveView = document.getElementById('marketplaceLiveView');
+  const uploadPanel = document.getElementById('productUploadPanel');
+  const liveGrid = document.getElementById('marketplaceLiveGrid');
+  const emptyFilter = document.getElementById('marketplaceEmptyFilter');
+  const sampleFallback = document.getElementById('marketplaceSampleFallback');
+  const offlineBanner = document.getElementById('marketplaceOfflineBanner');
+  const catFilter = document.getElementById('marketplaceCategoryFilter');
+  const searchInput = document.getElementById('marketplaceSearchInput');
+
+  if (!btnOpen || !uploadPanel) return;
+
+  let sellerCsrf = '';
+  let allPublicProducts = [];
+  let myProductsCache = [];
+  let isUploadingProduct = false;
+  let isResubmitting = false;
+
+  const isStaticOffline = () =>
+    window.location.protocol === 'file:' || window.location.hostname.endsWith('github.io');
+
+  async function loadPublicMarketplace() {
+    if (isStaticOffline()) {
+      offlineBanner.classList.remove('hidden');
+      return;
+    }
+    try {
+      const cat = catFilter?.value || 'all';
+      const search = searchInput?.value.trim() || '';
+      const qs = new URLSearchParams({ category: cat, search });
+      const res = await fetch(`/api/products?${qs.toString()}`);
+      if (!res.ok) throw new Error('offline');
+      const data = await res.json();
+      offlineBanner.classList.add('hidden');
+      const products = data.products || [];
+
+      if (cat === 'all' && !search) {
+        allPublicProducts = products;
+      }
+
+      if (products.length > 0) {
+        sampleFallback.classList.add('hidden');
+        emptyFilter.classList.add('hidden');
+        liveGrid.classList.remove('hidden');
+        liveGrid.innerHTML = products.map((p) => {
+          const imgUrl = p.imageIds && p.imageIds.length ? `/api/products/image/${p.imageIds[0]}` : '';
+          return `
+            <article class="sample-card">
+              <div class="sample-art-box" style="padding:0;overflow:hidden;min-height:170px;">
+                ${imgUrl ? `<img src="${imgUrl}" alt="${escapeHTML(p.title)}" style="width:100%;height:170px;object-fit:cover;display:block;">` : ''}
+                <span class="sample-tag">Seller ${escapeHTML(p.seller_code || 'SSSS1')}</span>
+              </div>
+              <div class="sample-info">
+                <span class="sample-cat">${escapeHTML(p.category)}</span>
+                <h4 class="sample-name">${escapeHTML(p.title)}</h4>
+                <p class="sample-desc">${escapeHTML(p.description)}</p>
+                <div style="font-size:0.9rem;color:var(--c-text-muted);margin-bottom:8px;">
+                  <strong>₹${escapeHTML(p.price)}</strong> • Material: ${escapeHTML(p.material)}
+                </div>
+                <button type="button" class="btn btn-outline btn-full" disabled style="opacity:0.85;cursor:not-allowed;">
+                  ऑर्डर सुविधा जल्द आ रही है – Ordering opens soon
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      } else if (allPublicProducts.length > 0) {
+        liveGrid.classList.add('hidden');
+        sampleFallback.classList.add('hidden');
+        emptyFilter.classList.remove('hidden');
+      } else {
+        liveGrid.classList.add('hidden');
+        emptyFilter.classList.add('hidden');
+        sampleFallback.classList.remove('hidden');
+      }
+    } catch (err) {
+      offlineBanner.classList.remove('hidden');
+      liveGrid.classList.add('hidden');
+      sampleFallback.classList.remove('hidden');
+    }
+  }
+
+  catFilter?.addEventListener('change', loadPublicMarketplace);
+  searchInput?.addEventListener('input', loadPublicMarketplace);
+  loadPublicMarketplace();
+
+  function setSellerVerifiedUI(sellerCode) {
+    const verifyBox = document.getElementById('sellerVerifyBox');
+    const wsBox = document.getElementById('sellerWorkspaceBox');
+    if (sellerCode) {
+      verifyBox.classList.add('hidden');
+      wsBox.classList.remove('hidden');
+      btnLogout.classList.remove('hidden');
+      document.getElementById('sellerVerifiedBadge').textContent = sellerCode;
+      document.getElementById('prodSellerIdLabel').value = sellerCode;
+      loadMyProducts();
+    } else {
+      verifyBox.classList.remove('hidden');
+      wsBox.classList.add('hidden');
+      btnLogout.classList.add('hidden');
+    }
+  }
+
+  async function checkSellerSession() {
+    if (isStaticOffline()) {
+      document.getElementById('sellerUploadOffline').classList.remove('hidden');
+      return;
+    }
+    try {
+      const res = await fetch('/api/seller/me', { credentials: 'same-origin' });
+      document.getElementById('sellerUploadOffline').classList.add('hidden');
+      if (res.ok) {
+        const data = await res.json();
+        sellerCsrf = data.csrfToken || '';
+        setSellerVerifiedUI(data.sellerCode);
+      } else {
+        setSellerVerifiedUI(null);
+      }
+    } catch (e) {
+      document.getElementById('sellerUploadOffline').classList.remove('hidden');
+    }
+  }
+
+  btnOpen.addEventListener('click', () => {
+    liveView.classList.add('hidden');
+    toolbar.classList.add('hidden');
+    uploadPanel.classList.remove('hidden');
+    checkSellerSession();
+    uploadPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  btnBack.addEventListener('click', () => {
+    uploadPanel.classList.add('hidden');
+    toolbar.classList.remove('hidden');
+    liveView.classList.remove('hidden');
+    loadPublicMarketplace();
+  });
+
+  btnLogout.addEventListener('click', async () => {
+    try { await fetch('/api/seller/logout', { method: 'POST', credentials: 'same-origin' }); } catch (e) {}
+    sellerCsrf = '';
+    setSellerVerifiedUI(null);
+  });
+
+  document.getElementById('sellerVerifyForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const errEl = document.getElementById('sellerVerifyErr');
+    errEl.classList.add('hidden');
+    if (isStaticOffline()) {
+      errEl.textContent = 'Product upload works only when the server is running.';
+      errEl.classList.remove('hidden');
+      return;
+    }
+    const sellerCode = document.getElementById('sellerVerifyCode').value.trim();
+    const mobile = document.getElementById('sellerVerifyMobile').value.trim();
+    try {
+      const data = await apiFetch('/api/seller/verify', {
+        method: 'POST',
+        body: JSON.stringify({ sellerCode, mobile })
+      }, 'verification');
+      sellerCsrf = data.csrfToken;
+      setSellerVerifiedUI(data.sellerCode);
+    } catch (err) {
+      errEl.textContent = err.message;
+      errEl.classList.remove('hidden');
+    }
+  });
+
+  function showProdMsg(msg, isError) {
+    const errEl = document.getElementById('prodGlobalErr');
+    const okEl = document.getElementById('prodGlobalOk');
+    errEl.classList.add('hidden');
+    okEl.classList.add('hidden');
+    if (!msg) return;
+    const target = isError ? errEl : okEl;
+    target.textContent = msg;
+    target.classList.remove('hidden');
+  }
+
+  document.getElementById('productUploadForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (isUploadingProduct) return;
+    showProdMsg('');
+
+    const title = document.getElementById('prodTitle').value.trim();
+    const category = document.getElementById('prodCategory').value;
+    const material = document.getElementById('prodMaterial').value.trim();
+    const price = Number(document.getElementById('prodPrice').value);
+    const quantity = Number(document.getElementById('prodQty').value);
+    const description = document.getElementById('prodDescription').value.trim();
+    const files = document.getElementById('prodPhotosInput').files;
+
+    if (!title || !category || !material || !description || !Number.isFinite(price) || price <= 0 || !Number.isInteger(quantity) || quantity < 1) {
+      return showProdMsg('Please fill in all product fields with a positive price and whole quantity ≥ 1.', true);
+    }
+    if (!files || files.length < 1 || files.length > 4) {
+      return showProdMsg('Please select between 1 and 4 photos (JPG, PNG, or WebP).', true);
+    }
+
+    const fd = new FormData();
+    fd.append('title', title);
+    fd.append('category', category);
+    fd.append('material', material);
+    fd.append('price', String(price));
+    fd.append('quantity', String(quantity));
+    fd.append('description', description);
+    for (const f of files) fd.append('photos', f);
+
+    isUploadingProduct = true;
+    const btn = document.getElementById('prodSubmitBtn');
+    btn.disabled = true;
+    try {
+      const data = await apiFetch('/api/seller/products', {
+        method: 'POST',
+        headers: { 'X-CSRF-Token': sellerCsrf },
+        body: fd
+      }, 'upload');
+      document.getElementById('productUploadForm').reset();
+      document.getElementById('prodSellerIdLabel').value = document.getElementById('sellerVerifiedBadge').textContent;
+      showProdMsg(data.message || 'आपका उत्पाद समीक्षा के लिए भेज दिया गया है।', false);
+      loadMyProducts();
+    } catch (err) {
+      showProdMsg(err.message, true);
+    } finally {
+      isUploadingProduct = false;
+      btn.disabled = false;
+    }
+  });
+
+  async function loadMyProducts() {
+    const listEl = document.getElementById('myProductsList');
+    try {
+      const data = await apiFetch('/api/seller/products', {}, 'upload');
+      myProductsCache = data.products || [];
+      if (!myProductsCache.length) {
+        listEl.innerHTML = '<div class="tr-alert tr-alert-info" style="grid-column:1/-1;">अभी आपने कोई उत्पाद अपलोड नहीं किया है।</div>';
+        return;
+      }
+      listEl.innerHTML = myProductsCache.map((p) => {
+        const imgUrl = p.images && p.images.length ? `/api/products/image/${p.images[0].id}` : '';
+        const isRej = p.status === 'Rejected';
+        return `
+          <article class="sample-card">
+            <div class="sample-art-box" style="padding:0;overflow:hidden;min-height:150px;">
+              ${imgUrl ? `<img src="${imgUrl}" alt="${escapeHTML(p.title)}" style="width:100%;height:150px;object-fit:cover;display:block;">` : ''}
+              <span class="sample-tag">${escapeHTML(p.status)}</span>
+            </div>
+            <div class="sample-info">
+              <span class="sample-cat">${escapeHTML(p.category)}</span>
+              <h4 class="sample-name">${escapeHTML(p.title)}</h4>
+              <p class="sample-desc">₹${escapeHTML(p.price)} • Qty: ${escapeHTML(p.quantity)} • ${escapeHTML(p.material)}</p>
+              ${isRej && p.rejection_reason ? `<div class="tr-alert tr-alert-error" style="font-size:0.85rem;padding:8px;margin-bottom:8px;">Reason: ${escapeHTML(p.rejection_reason)}</div>` : ''}
+              ${isRej ? `<button type="button" class="btn btn-secondary btn-full btn-resubmit-open" data-prod-id="${p.id}">Edit &amp; Resubmit</button>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('.btn-resubmit-open').forEach((b) => {
+        b.addEventListener('click', () => {
+          const p = myProductsCache.find((x) => x.id === Number(b.getAttribute('data-prod-id')));
+          if (!p) return;
+          document.getElementById('resubId').value = p.id;
+          document.getElementById('resubTitle').value = p.title;
+          document.getElementById('resubCategory').value = p.category;
+          document.getElementById('resubPrice').value = p.price;
+          document.getElementById('resubQty').value = p.quantity;
+          document.getElementById('resubMaterial').value = p.material;
+          document.getElementById('resubDesc').value = p.description;
+          document.getElementById('resubmitProductBox').classList.remove('hidden');
+          document.getElementById('resubmitProductBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+    } catch (e) {}
+  }
+
+  document.getElementById('btnCancelResubmit')?.addEventListener('click', () => {
+    document.getElementById('resubmitProductBox').classList.add('hidden');
+  });
+
+  document.getElementById('resubmitProductForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (isResubmitting) return;
+    const id = document.getElementById('resubId').value;
+    const fd = new FormData();
+    fd.append('title', document.getElementById('resubTitle').value.trim());
+    fd.append('category', document.getElementById('resubCategory').value);
+    fd.append('price', document.getElementById('resubPrice').value);
+    fd.append('quantity', document.getElementById('resubQty').value);
+    fd.append('material', document.getElementById('resubMaterial').value.trim());
+    fd.append('description', document.getElementById('resubDesc').value.trim());
+    const files = document.getElementById('resubPhotos').files;
+    for (const f of files) fd.append('photos', f);
+
+    isResubmitting = true;
+    const btn = document.getElementById('resubSubmitBtn');
+    btn.disabled = true;
+    try {
+      const data = await apiFetch(`/api/seller/products/${id}/resubmit`, {
+        method: 'PUT',
+        headers: { 'X-CSRF-Token': sellerCsrf },
+        body: fd
+      }, 'upload');
+      document.getElementById('resubmitProductBox').classList.add('hidden');
+      showProdMsg(data.message || 'आपका उत्पाद पुनः समीक्षा के लिए भेज दिया गया है।', false);
+      loadMyProducts();
+    } catch (err) {
+      showProdMsg(err.message, true);
+    } finally {
+      isResubmitting = false;
+      btn.disabled = false;
+    }
+  });
+}
