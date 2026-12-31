@@ -774,6 +774,7 @@ function isHiddenDemoActive() {
         tapCount = 0;
         clearTimeout(tapTimer);
         try { sessionStorage.setItem('sakhi_hidden_demo', '1'); } catch (e) {}
+        window.dispatchEvent(new Event('sakhi-demo-activated'));
       }
     });
   });
@@ -787,6 +788,7 @@ const demoMemory = {
   products: [],
   nextProductId: 1,
   teacherApplicant: null,
+  teachers: [],
   teacherPortfolioImages: [],
   nextImgId: 1,
   teacherVideoUrl: '',
@@ -906,6 +908,30 @@ function buildDemoSubjectQuestions(subject) {
       correct: 'A'
     }
   ];
+}
+
+function shuffleDemoQuestionOptions(q) {
+  const entries = [
+    { key: 'A', hi: q.option_a_hi, en: q.option_a_en, isCorrect: q.correct === 'A' },
+    { key: 'B', hi: q.option_b_hi, en: q.option_b_en, isCorrect: q.correct === 'B' },
+    { key: 'C', hi: q.option_c_hi, en: q.option_c_en, isCorrect: q.correct === 'C' },
+    { key: 'D', hi: q.option_d_hi, en: q.option_d_en, isCorrect: q.correct === 'D' }
+  ];
+  for (let i = entries.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [entries[i], entries[j]] = [entries[j], entries[i]];
+  }
+  const keys = ['A', 'B', 'C', 'D'];
+  let newCorrect = 'A';
+  const out = { id: q.id, question_hi: q.question_hi, question_en: q.question_en };
+  entries.forEach((item, idx) => {
+    const k = keys[idx].toLowerCase();
+    out[`option_${k}_hi`] = item.hi;
+    out[`option_${k}_en`] = item.en;
+    if (item.isCorrect) newCorrect = keys[idx];
+  });
+  out.correct = newCorrect;
+  return out;
 }
 
 function makeDemoError(status, message, code) {
@@ -1088,6 +1114,46 @@ async function handleDemoApi(url, options = {}) {
     return { ok: true, productId, message: 'आपका उत्पाद समीक्षा के लिए भेज दिया गया है।' };
   }
 
+  if (path.startsWith('/api/seller/products/') && path.endsWith('/resubmit') && method === 'PUT') {
+    if (!demoMemory.currentSeller) throw makeDemoError(401, 'Please verify as a seller first.');
+    const parts = path.split('/');
+    const id = Number(parts[4]);
+    const prod = demoMemory.products.find((p) => p.id === id && p.seller_reg_id === demoMemory.currentSeller.id);
+    if (!prod) throw makeDemoError(404, 'Product not found.');
+    const fd = options.body instanceof FormData ? options.body : null;
+    if (fd) {
+      const title = String(fd.get('title') || '').trim();
+      const category = String(fd.get('category') || '').trim();
+      const material = String(fd.get('material') || '').trim();
+      const description = String(fd.get('description') || '').trim();
+      const price = Number(fd.get('price'));
+      const quantity = Number(fd.get('quantity'));
+      if (!title || !category || !material || !description || !Number.isFinite(price) || price <= 0 || !Number.isInteger(quantity) || quantity < 1) {
+        throw makeDemoError(400, 'Please fill in all product fields with a positive price and whole quantity ≥ 1.');
+      }
+      prod.title = title;
+      prod.category = category;
+      prod.material = material;
+      prod.description = description;
+      prod.price = price;
+      prod.quantity = quantity;
+      const photos = fd.getAll('photos').filter((f) => f && f.name);
+      if (photos.length) {
+        const allowed = ['image/jpeg', 'image/png', 'image/webp'];
+        const images = [];
+        for (const f of photos) {
+          if (!allowed.includes(f.type)) throw makeDemoError(400, 'Only JPG, PNG, and WebP images are allowed.');
+          if (f.size > 5 * 1024 * 1024) throw makeDemoError(400, 'Each photo must be 5 MB or less.');
+          images.push({ id: URL.createObjectURL(f), original_name: f.name });
+        }
+        prod.images = images;
+        prod.imageIds = images.map((i) => i.id);
+      }
+    }
+    prod.status = 'Approved';
+    return { ok: true, message: 'आपका उत्पाद पुनः समीक्षा के लिए भेज दिया गया है।' };
+  }
+
   if (path === '/api/products' && method === 'GET') {
     const cat = parsed.searchParams.get('category') || 'all';
     const search = (parsed.searchParams.get('search') || '').trim().toLowerCase();
@@ -1113,6 +1179,45 @@ async function handleDemoApi(url, options = {}) {
     return { ok: true };
   }
 
+  if (path === '/api/teacher/login' && method === 'POST') {
+    const email = String(jsonBody.email || '').trim().toLowerCase();
+    const password = String(jsonBody.password || '');
+    const match = demoMemory.teachers.find((t) => t.email.toLowerCase() === email && t.password === password);
+    if (!match) {
+      throw makeDemoError(401, 'Invalid email or password.');
+    }
+    demoMemory.teacherApplicant = match;
+    demoMemory.teacherPortfolioImages = match._portfolioImages || [];
+    demoMemory.teacherVideoUrl = match._videoUrl || '';
+    demoMemory.testAttempt = match._testAttempt || null;
+    return { ok: true, applicant: demoFormatApplicant() };
+  }
+
+  if (path === '/api/teacher/step1' && method === 'PATCH') {
+    if (!demoMemory.teacherApplicant) throw makeDemoError(401, 'Please register first.');
+    const gender = String(jsonBody.gender || '').trim();
+    const state = String(jsonBody.state || '').trim();
+    const full_name = String(jsonBody.full_name || '').trim();
+    const district = String(jsonBody.district || '').trim();
+    if (gender === 'Male') {
+      throw makeDemoError(403, 'Male applicants are not eligible. Only girls and women can register as teachers.', 'GENDER_MALE');
+    }
+    if (gender === 'Other') {
+      throw makeDemoError(403, 'Only girls and women are eligible to register as teachers.', 'GENDER_OTHER');
+    }
+    if (state !== 'Jharkhand') {
+      throw makeDemoError(403, 'Only residents of Jharkhand are eligible at this stage.', 'STATE_NOT_JHARKHAND');
+    }
+    if (full_name.length < 2 || !district) {
+      throw makeDemoError(400, 'Please fill in all required fields.');
+    }
+    demoMemory.teacherApplicant.full_name = full_name;
+    demoMemory.teacherApplicant.district = district;
+    demoMemory.teacherApplicant.gender = gender;
+    demoMemory.teacherApplicant.state = state;
+    return { ok: true, applicant: demoFormatApplicant() };
+  }
+
   if (path === '/api/teacher/register' && method === 'POST') {
     const gender = String(jsonBody.gender || '').trim();
     const state = String(jsonBody.state || '').trim();
@@ -1128,11 +1233,17 @@ async function handleDemoApi(url, options = {}) {
     if (!jsonBody.full_name || !jsonBody.email || !jsonBody.mobile || !jsonBody.district || String(jsonBody.password || '').length < 8) {
       throw makeDemoError(400, 'Please complete all required fields (password minimum 8 characters).');
     }
-    demoMemory.teacherApplicant = {
-      id: 1,
+    const emailClean = String(jsonBody.email).trim();
+    const existingTeacher = demoMemory.teachers.find((t) => t.email.toLowerCase() === emailClean.toLowerCase());
+    if (existingTeacher) {
+      throw makeDemoError(409, 'An application with this email already exists. Please log in to continue.');
+    }
+    const newApplicant = {
+      id: demoMemory.teachers.length + 1,
       full_name: String(jsonBody.full_name).trim(),
-      email: String(jsonBody.email).trim(),
+      email: emailClean,
       mobile: String(jsonBody.mobile).trim(),
+      password: String(jsonBody.password),
       gender,
       state,
       district: String(jsonBody.district).trim(),
@@ -1145,9 +1256,14 @@ async function handleDemoApi(url, options = {}) {
       has_video: false,
       demo_video_name: '',
       subject: '',
-      subject_other: ''
+      subject_other: '',
+      _portfolioImages: [],
+      _videoUrl: '',
+      _testAttempt: null
     };
-    demoMemory.teacherPortfolioImages = [];
+    demoMemory.teachers.push(newApplicant);
+    demoMemory.teacherApplicant = newApplicant;
+    demoMemory.teacherPortfolioImages = newApplicant._portfolioImages;
     demoMemory.teacherVideoUrl = '';
     demoMemory.testAttempt = null;
     return { ok: true, applicant: demoFormatApplicant() };
@@ -1183,6 +1299,9 @@ async function handleDemoApi(url, options = {}) {
   if (path.startsWith('/api/teacher/portfolio-image/') && method === 'DELETE') {
     const id = Number(path.split('/').pop());
     demoMemory.teacherPortfolioImages = demoMemory.teacherPortfolioImages.filter((i) => i.id !== id);
+    if (demoMemory.teacherApplicant) {
+      demoMemory.teacherApplicant._portfolioImages = demoMemory.teacherPortfolioImages;
+    }
     return { ok: true, applicant: demoFormatApplicant() };
   }
 
@@ -1202,7 +1321,7 @@ async function handleDemoApi(url, options = {}) {
     const effSubj = subject === 'Other' && subject_other ? subject_other : subject;
 
     if (!demoMemory.testAttempt || demoMemory.testAttempt.status !== 'in_progress') {
-      const fullBank = [...buildDemoSubjectQuestions(effSubj), ...DEMO_GENERAL_QUESTIONS];
+      const fullBank = [...buildDemoSubjectQuestions(effSubj), ...DEMO_GENERAL_QUESTIONS].map(shuffleDemoQuestionOptions);
       demoMemory.testAttempt = {
         id: demoMemory.nextAttemptId++,
         subject: effSubj,
@@ -1215,6 +1334,9 @@ async function handleDemoApi(url, options = {}) {
         passed: false,
         resultMessageHi: ''
       };
+      if (demoMemory.teacherApplicant) {
+        demoMemory.teacherApplicant._testAttempt = demoMemory.testAttempt;
+      }
     }
 
     const sanitizedQuestions = demoMemory.testAttempt.fullBank.map(({ correct, ...rest }) => rest);
@@ -1668,9 +1790,19 @@ function initTeacherRegistration() {
       }
     } catch (e) {
       demoBackendUnavailable = true;
-      offlineBanner.classList.remove('hidden');
+      if (isHiddenDemoActive()) {
+        offlineBanner.classList.add('hidden');
+      } else {
+        offlineBanner.classList.remove('hidden');
+      }
     }
   })();
+
+  window.addEventListener('sakhi-demo-activated', () => {
+    if (isHiddenDemoActive()) {
+      offlineBanner.classList.add('hidden');
+    }
+  });
 
   // ── Entry / Navigation Listeners ──
   btnTop?.addEventListener('click', () => openRegPanel({ showLogin: false }));
@@ -1909,6 +2041,7 @@ function initTeacherRegistration() {
           if (demoMemory.teacherApplicant) {
             demoMemory.teacherApplicant.has_video = true;
             demoMemory.teacherApplicant.demo_video_name = file.name;
+            demoMemory.teacherApplicant._videoUrl = demoMemory.teacherVideoUrl;
           }
           syncApplicantToUI(demoFormatApplicant());
           showStepMessage('Demo video uploaded successfully.', 'info');
@@ -2982,6 +3115,11 @@ function initMarketplaceAndProductUpload() {
         sampleFallback.classList.remove('hidden');
       }
     } catch (err) {
+      demoBackendUnavailable = true;
+      if (isHiddenDemoActive()) {
+        offlineBanner.classList.add('hidden');
+        return loadPublicMarketplace();
+      }
       offlineBanner.classList.remove('hidden');
       liveGrid.classList.add('hidden');
       sampleFallback.classList.remove('hidden');
@@ -3014,6 +3152,17 @@ function initMarketplaceAndProductUpload() {
       document.getElementById('sellerUploadOffline').classList.remove('hidden');
       return;
     }
+    if (isHiddenDemoActive()) {
+      document.getElementById('sellerUploadOffline').classList.add('hidden');
+      try {
+        const data = await handleDemoApi('/api/seller/me', { method: 'GET' });
+        sellerCsrf = data.csrfToken || '';
+        setSellerVerifiedUI(data.sellerCode);
+      } catch (e) {
+        setSellerVerifiedUI(null);
+      }
+      return;
+    }
     try {
       const res = await fetch('/api/seller/me', { credentials: 'same-origin' });
       document.getElementById('sellerUploadOffline').classList.add('hidden');
@@ -3028,6 +3177,15 @@ function initMarketplaceAndProductUpload() {
       document.getElementById('sellerUploadOffline').classList.remove('hidden');
     }
   }
+
+  window.addEventListener('sakhi-demo-activated', () => {
+    if (isHiddenDemoActive()) {
+      offlineBanner.classList.add('hidden');
+      document.getElementById('sellerUploadOffline')?.classList.add('hidden');
+      loadPublicMarketplace();
+      checkSellerSession();
+    }
+  });
 
   btnOpen.addEventListener('click', () => {
     liveView.classList.add('hidden');
@@ -3045,7 +3203,11 @@ function initMarketplaceAndProductUpload() {
   });
 
   btnLogout.addEventListener('click', async () => {
-    try { await fetch('/api/seller/logout', { method: 'POST', credentials: 'same-origin' }); } catch (e) {}
+    if (isHiddenDemoActive()) {
+      try { await handleDemoApi('/api/seller/logout', { method: 'POST' }); } catch (e) {}
+    } else {
+      try { await fetch('/api/seller/logout', { method: 'POST', credentials: 'same-origin' }); } catch (e) {}
+    }
     sellerCsrf = '';
     setSellerVerifiedUI(null);
   });
