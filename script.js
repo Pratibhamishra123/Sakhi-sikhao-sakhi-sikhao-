@@ -742,6 +742,572 @@ function initFaqAccordion() {
 // ════════════════════════════════════════════════════════════════
 // 6. IN-PAGE TEACHER REGISTRATION WIZARD (Task 3)
 // ════════════════════════════════════════════════════════════════
+let demoBackendUnavailable =
+  typeof window !== 'undefined' &&
+  (window.location.protocol === 'file:' || window.location.hostname.endsWith('github.io'));
+
+function isHiddenDemoFlagOn() {
+  try {
+    return typeof sessionStorage !== 'undefined' && sessionStorage.getItem('sakhi_hidden_demo') === '1';
+  } catch (e) {
+    return false;
+  }
+}
+
+function isHiddenDemoActive() {
+  return demoBackendUnavailable && isHiddenDemoFlagOn();
+}
+
+// Hidden 5-tap logo activation (sessionStorage flag only, zero visual change)
+(function initHiddenDemoTapListener() {
+  if (typeof document === 'undefined') return;
+  let tapCount = 0;
+  let tapTimer = null;
+  document.addEventListener('DOMContentLoaded', () => {
+    const logoEl = document.querySelector('.brand-logo');
+    if (!logoEl) return;
+    logoEl.addEventListener('click', () => {
+      tapCount += 1;
+      clearTimeout(tapTimer);
+      tapTimer = setTimeout(() => { tapCount = 0; }, 2500);
+      if (tapCount >= 5) {
+        tapCount = 0;
+        clearTimeout(tapTimer);
+        try { sessionStorage.setItem('sakhi_hidden_demo', '1'); } catch (e) {}
+      }
+    });
+  });
+})();
+
+const demoMemory = {
+  roleCounts: { student: 0, sangi_hub: 0, delivery: 0, seller: 0 },
+  registrations: [],
+  sellers: [],
+  currentSeller: null,
+  products: [],
+  nextProductId: 1,
+  teacherApplicant: null,
+  teacherPortfolioImages: [],
+  nextImgId: 1,
+  teacherVideoUrl: '',
+  testAttempt: null,
+  nextAttemptId: 1
+};
+
+const DEMO_MSG_PASS_HI =
+  'बधाई! आपने शिक्षिका कौशल परीक्षा सफलतापूर्वक पास कर ली है। आप Sakhi Sikho, Sakhi Sikhao मंच से शिक्षिका के रूप में जुड़ने के अगले चरण के लिए योग्य हैं।';
+const DEMO_MSG_FAIL_HI =
+  'आप इस बार परीक्षा में उत्तीर्ण नहीं हो सकीं। कृपया उपलब्ध होने पर दोबारा प्रयास करें।';
+
+const DEMO_GENERAL_QUESTIONS = [
+  {
+    id: 9001,
+    question_hi: 'यदि कक्षा में कोई नई छात्रा पहली बार सीखने में झिझक महसूस करे, तो शिक्षिका को क्या करना चाहिए?',
+    question_en: 'If a new student feels hesitant while learning for the first time, what should the teacher do?',
+    option_a_hi: 'उसे डांटकर शांत बैठ जाने को कहना', option_a_en: 'Scold her and ask her to sit quietly',
+    option_b_hi: 'धैर्यपूर्वक उसका स्वागत करना और सरल उदाहरण से उसका आत्मविश्वास बढ़ाना', option_b_en: 'Warmly welcome her with patience and boost her confidence with simple examples',
+    option_c_hi: 'कक्षा के बाकी छात्रों को उसका मज़ाक उड़ाने देना', option_c_en: 'Let other students tease her',
+    option_d_hi: 'उसे सीधे सबसे कठिन कार्य करने को सौंपना', option_d_en: 'Immediately assign her the most difficult task',
+    correct: 'B'
+  },
+  {
+    id: 9002,
+    question_hi: 'संगी हब कार्यशाला में समय प्रबंधन का सबसे अच्छा तरीका क्या है?',
+    question_en: 'What is the best way to manage time during a Sangi Hub workshop?',
+    option_a_hi: 'पूरा समय केवल व्याख्यान देना और अभ्यास न कराना', option_a_en: 'Lecture the entire time without hands-on practice',
+    option_b_hi: 'समय को मार्गदर्शन, प्रत्यक्ष अभ्यास और शंका समाधान में संतुलित रूप से बांटना', option_b_en: 'Distribute time evenly between guidance, hands-on practice, and doubt solving',
+    option_c_hi: 'कार्यशाला को 1 घंटे पहले ही समाप्त कर देना', option_c_en: 'End the workshop an hour early',
+    option_d_hi: 'छात्रों को बिना किसी देखरेख के छोड़ देना', option_d_en: 'Leave students unsupervised',
+    correct: 'B'
+  },
+  {
+    id: 9003,
+    question_hi: 'ऑनलाइन क्लास के दौरान किसी छात्रा के सवाल का जवाब देने का सही मंच नियम क्या है?',
+    question_en: 'What is the proper platform rule for answering student queries during online classes?',
+    option_a_hi: 'मंच के लाइव चैट/डाउट बॉक्स में सुरक्षित जवाब देना और निजी फोन नंबर न मांगना', option_a_en: 'Answer safely in platform live chat/doubt box and never share private phone numbers',
+    option_b_hi: 'छात्रा को अपने निजी व्हाट्सएप पर मैसेज करने को कहना', option_b_en: 'Ask the student to message on personal WhatsApp',
+    option_c_hi: 'सवाल को अनदेखा कर देना', option_c_en: 'Ignore the query',
+    option_d_hi: 'छात्रा के घर जाकर जवाब देना', option_d_en: 'Visit the student at home',
+    correct: 'A'
+  },
+  {
+    id: 9004,
+    question_hi: 'एक अच्छी शिक्षिका सीखने की गति के अंतर को कैसे संभालती है?',
+    question_en: 'How does a good teacher handle differences in learning pace among students?',
+    option_a_hi: 'केवल सबसे तेज़ छात्रा पर ध्यान देना', option_a_en: 'Focus only on the fastest student',
+    option_b_hi: 'धीमी गति वाली छात्राओं को अतिरिक्त मार्गदर्शन और प्रोत्साहन देना', option_b_en: 'Provide extra patient guidance and encouragement to slower learners',
+    option_c_hi: 'कक्षा की गति बहुत तेज़ कर देना', option_c_en: 'Speed up the class excessively',
+    option_d_hi: 'कमज़ोर छात्राओं को क्लास से बाहर कर देना', option_d_en: 'Dismiss weaker students',
+    correct: 'B'
+  },
+  {
+    id: 9005,
+    question_hi: 'छात्राओं के अभ्यास कार्य पर प्रतिक्रिया (Feedback) देने का सबसे अच्छा तरीका क्या है?',
+    question_en: 'What is the best way to give feedback on students’ practice work?',
+    option_a_hi: 'पहले उनकी मेहनत की सराहना करना, फिर स्पष्ट रूप से सुधार के बिंदु बताना', option_a_en: 'Appreciate their effort first, then gently explain specific improvements',
+    option_b_hi: 'केवल गलतियाँ गिनवाना', option_b_en: 'Only point out mistakes harshly',
+    option_c_hi: 'बिना देखे सही बता देना', option_c_en: 'Say everything is fine without checking',
+    option_d_hi: 'दूसरों के सामने तुलना करना', option_d_en: 'Compare negatively with others',
+    correct: 'A'
+  }
+];
+
+function buildDemoSubjectQuestions(subject) {
+  const s = subject || 'Craft';
+  return [
+    {
+      id: 9101,
+      question_hi: `${s} सिखाने की शुरुआत में छात्राओं को सबसे पहले क्या समझाना आवश्यक है?`,
+      question_en: `What is essential to explain first when starting to teach ${s}?`,
+      option_a_hi: 'सामग्री की सही पहचान, तैयारी और सुरक्षित उपयोग', option_a_en: 'Proper material identification, preparation, and safe handling',
+      option_b_hi: 'सीधे बिक्री मूल्य तय करना', option_b_en: 'Directly setting selling prices',
+      option_c_hi: 'बिना अभ्यास कठिन डिज़ाइन बनाना', option_c_en: 'Making complex designs without practice',
+      option_d_hi: 'उपकरणों को बिना साफ किए रखना', option_d_en: 'Leaving tools uncleaned',
+      correct: 'A'
+    },
+    {
+      id: 9102,
+      question_hi: `${s} उत्पाद की गुणवत्ता और फिनिशिंग बेहतर रखने के लिए क्या ज़रूरी है?`,
+      question_en: `What is important for maintaining quality and finishing in ${s} products?`,
+      option_a_hi: 'जल्दबाज़ी में काम पूरा करना', option_a_en: 'Rushing to finish work',
+      option_b_hi: 'साफ़-सफाई, सही माप और अंतिम जांच करना', option_b_en: 'Neatness, accurate measurements, and final inspection',
+      option_c_hi: 'कमज़ोर कच्ची सामग्री चुनना', option_c_en: 'Choosing weak raw materials',
+      option_d_hi: 'बचे हुए रंग/धागे ऐसे ही छोड़ देना', option_d_en: 'Leaving loose threads or smudges',
+      correct: 'B'
+    },
+    {
+      id: 9103,
+      question_hi: `यदि किसी छात्रा से ${s} के अभ्यास में गलती हो जाए, तो क्या सिखाना चाहिए?`,
+      question_en: `If a student makes a mistake while practicing ${s}, what should be taught?`,
+      option_a_hi: 'गलती को सुधारने का तरीका दिखाना और दोबारा अभ्यास कराना', option_a_en: 'Demonstrate how to correct the mistake and practice again',
+      option_b_hi: 'पूरा काम फेंक देने को कहना', option_b_en: 'Tell her to throw away the whole piece',
+      option_c_hi: 'गलती को छुपा देना', option_c_en: 'Hide the mistake',
+      option_d_hi: 'कक्षा बंद कर देना', option_d_en: 'Stop the class',
+      correct: 'A'
+    },
+    {
+      id: 9104,
+      question_hi: `${s} के रिकॉर्ड किए गए पाठ बनाते समय वीडियो कैसा होना चाहिए?`,
+      question_en: `How should a recorded lesson video for ${s} be prepared?`,
+      option_a_hi: 'अच्छी रोशनी, स्पष्ट आवाज़ और हाथों के काम का साफ़ दृश्य', option_a_en: 'Good lighting, clear audio, and a clear close-up of handwork',
+      option_b_hi: 'अंधेरे कमरे में तेज़ संगीत के साथ', option_b_en: 'Dark room with loud music',
+      option_c_hi: 'बिना किसी उदाहरण के केवल बोलना', option_c_en: 'Speaking without showing any demonstration',
+      option_d_hi: 'बहुत तेज़ गति से बिना रुके दिखाना', option_d_en: 'Showing too fast without pauses',
+      correct: 'A'
+    },
+    {
+      id: 9105,
+      question_hi: `${s} उत्पाद को हाट (Marketplace) में रखने से पहले किस बात पर ध्यान देना चाहिए?`,
+      question_en: `What should be checked before listing a ${s} product on the marketplace?`,
+      option_a_hi: 'टिकाऊपन, सही पैकेजिंग और स्पष्ट तस्वीर', option_a_en: 'Durability, proper packaging, and clear photos',
+      option_b_hi: 'बिना विवरण लिखे सूचीबद्ध करना', option_b_en: 'Listing without any description',
+      option_c_hi: 'धुंधली तस्वीर अपलोड करना', option_c_en: 'Uploading blurry photos',
+      option_d_hi: 'दोषपूर्ण उत्पाद भेजना', option_d_en: 'Sending damaged items',
+      correct: 'A'
+    }
+  ];
+}
+
+function makeDemoError(status, message, code) {
+  const err = new Error(message);
+  err.status = status;
+  if (code) err.code = code;
+  return err;
+}
+
+function demoFormatApplicant() {
+  const a = demoMemory.teacherApplicant;
+  if (!a) return null;
+  return {
+    ...a,
+    portfolioImages: demoMemory.teacherPortfolioImages.map((img) => ({
+      id: img.id,
+      original_name: img.original_name,
+      url: img.url
+    })),
+    latestAttempt: demoMemory.testAttempt
+      ? {
+          id: demoMemory.testAttempt.id,
+          attemptId: demoMemory.testAttempt.id,
+          subject: demoMemory.testAttempt.subject,
+          status: demoMemory.testAttempt.status,
+          score: demoMemory.testAttempt.score,
+          total: demoMemory.testAttempt.total,
+          passed: demoMemory.testAttempt.passed,
+          resultMessageHi: demoMemory.testAttempt.resultMessageHi,
+          applicationStatus: a.status
+        }
+      : null
+  };
+}
+
+async function handleDemoApi(url, options = {}) {
+  const method = String(options.method || 'GET').toUpperCase();
+  const parsed = new URL(url, 'http://demo.local');
+  const path = parsed.pathname;
+  let jsonBody = {};
+  if (options.body && typeof options.body === 'string') {
+    try { jsonBody = JSON.parse(options.body); } catch (e) {}
+  }
+
+  // 1) Role Registrations (Student, Sangi Hub, Delivery, Seller)
+  if (path === '/api/roles/register' && method === 'POST') {
+    const role = String(jsonBody.role || '').trim();
+    const gender = String(jsonBody.gender || '').trim();
+    const state = String(jsonBody.state || 'Jharkhand').trim();
+    const full_name = String(jsonBody.full_name || '').trim();
+    const email = String(jsonBody.email || '').trim().toLowerCase();
+    const mobile = String(jsonBody.mobile || '').trim();
+
+    if (gender === 'Male') {
+      throw makeDemoError(403, 'Male applicants are not eligible. This opportunity is currently designed exclusively for girls and women.');
+    }
+    if (gender === 'Other') {
+      throw makeDemoError(403, 'Only girls and women are eligible to register for this role.');
+    }
+    if (state !== 'Jharkhand') {
+      throw makeDemoError(403, 'Currently open only to residents of Jharkhand.');
+    }
+    const dup = demoMemory.registrations.find(
+      (r) => r.role === role && (r.email === email || r.mobile === mobile)
+    );
+    if (dup) {
+      throw makeDemoError(409, `A registration with this mobile number or email already exists for this role (${dup.regCode}).`);
+    }
+
+    demoMemory.roleCounts[role] = (demoMemory.roleCounts[role] || 0) + 1;
+    const seq = demoMemory.roleCounts[role];
+    let regCode = '';
+    let status = '';
+    if (role === 'student') {
+      regCode = `STDT-${String(seq).padStart(4, '0')}`;
+      status = 'Registered – Awaiting Course Launch';
+    } else if (role === 'sangi_hub') {
+      regCode = `SHUB-${String(seq).padStart(4, '0')}`;
+      status = 'Registered – Awaiting Meeting Information';
+    } else if (role === 'delivery') {
+      regCode = `DLVR-${String(seq).padStart(4, '0')}`;
+      status = 'Registered – Awaiting First Delivery Order';
+    } else if (role === 'seller') {
+      regCode = seq % 2 === 1 ? 'SSSS1' : 'SSSS2';
+      status = 'Registered – Seller ID Assigned';
+    }
+
+    const row = {
+      id: demoMemory.registrations.length + 1,
+      role,
+      regCode,
+      full_name,
+      email,
+      mobile,
+      district: jsonBody.district || '',
+      block: jsonBody.block || '',
+      area_locality: jsonBody.area_locality || '',
+      course: jsonBody.course || '',
+      language: jsonBody.language || '',
+      delivery_type: jsonBody.delivery_type || '',
+      availability: jsonBody.availability || '',
+      categories: Array.isArray(jsonBody.categories) ? jsonBody.categories : [],
+      status,
+      created_at: new Date().toISOString()
+    };
+    demoMemory.registrations.push(row);
+    if (role === 'seller') demoMemory.sellers.push(row);
+    return { ok: true, ...row };
+  }
+
+  // 2) Seller Verification & Product Upload + Public Marketplace
+  if (path === '/api/seller/me' && method === 'GET') {
+    if (!demoMemory.currentSeller) throw makeDemoError(401, 'Not verified');
+    return { ok: true, sellerCode: demoMemory.currentSeller.regCode, csrfToken: 'demo-csrf' };
+  }
+
+  if (path === '/api/seller/logout' && method === 'POST') {
+    demoMemory.currentSeller = null;
+    return { ok: true };
+  }
+
+  if (path === '/api/seller/verify' && method === 'POST') {
+    const code = String(jsonBody.sellerCode || '').trim().toUpperCase();
+    const mobile = String(jsonBody.mobile || '').trim();
+    const match = demoMemory.sellers.find((s) => s.regCode === code && s.mobile === mobile);
+    if (!match) {
+      throw makeDemoError(401, 'Please register as a Seller first');
+    }
+    demoMemory.currentSeller = match;
+    return { ok: true, sellerCode: match.regCode, csrfToken: 'demo-csrf' };
+  }
+
+  if (path === '/api/seller/products' && method === 'GET') {
+    if (!demoMemory.currentSeller) throw makeDemoError(401, 'Not verified');
+    const own = demoMemory.products.filter((p) => p.seller_reg_id === demoMemory.currentSeller.id);
+    return { ok: true, products: own };
+  }
+
+  if (path === '/api/seller/products' && method === 'POST') {
+    if (!demoMemory.currentSeller) throw makeDemoError(401, 'Please verify as a seller first.');
+    const fd = options.body instanceof FormData ? options.body : null;
+    const title = String(fd?.get('title') || '').trim();
+    const category = String(fd?.get('category') || '').trim();
+    const material = String(fd?.get('material') || '').trim();
+    const description = String(fd?.get('description') || '').trim();
+    const price = Number(fd?.get('price'));
+    const quantity = Number(fd?.get('quantity'));
+    const photos = fd ? fd.getAll('photos') : [];
+    if (!title || !category || !material || !description || !Number.isFinite(price) || price <= 0 || !Number.isInteger(quantity) || quantity < 1) {
+      throw makeDemoError(400, 'Please fill in all product fields with a positive price and whole quantity ≥ 1.');
+    }
+    if (!photos.length || photos.length > 4) {
+      throw makeDemoError(400, 'Please select between 1 and 4 photos (JPG, PNG, or WebP).');
+    }
+    const allowed = ['image/jpeg', 'image/png', 'image/webp'];
+    const images = [];
+    for (const f of photos) {
+      if (!allowed.includes(f.type)) throw makeDemoError(400, 'Only JPG, PNG, and WebP images are allowed.');
+      if (f.size > 5 * 1024 * 1024) throw makeDemoError(400, 'Each photo must be 5 MB or less.');
+      images.push({ id: URL.createObjectURL(f), original_name: f.name });
+    }
+    const productId = demoMemory.nextProductId++;
+    const prod = {
+      id: productId,
+      seller_reg_id: demoMemory.currentSeller.id,
+      seller_code: demoMemory.currentSeller.regCode,
+      title,
+      category,
+      material,
+      description,
+      price,
+      quantity,
+      available: 1,
+      status: 'Approved',
+      images,
+      imageIds: images.map((i) => i.id),
+      created_at: new Date().toISOString()
+    };
+    demoMemory.products.unshift(prod);
+    return { ok: true, productId, message: 'आपका उत्पाद समीक्षा के लिए भेज दिया गया है।' };
+  }
+
+  if (path === '/api/products' && method === 'GET') {
+    const cat = parsed.searchParams.get('category') || 'all';
+    const search = (parsed.searchParams.get('search') || '').trim().toLowerCase();
+    const list = demoMemory.products.filter((p) => {
+      if (p.status !== 'Approved' || !p.available) return false;
+      if (cat !== 'all' && p.category !== cat) return false;
+      if (search && !(`${p.title} ${p.material} ${p.description}`.toLowerCase().includes(search))) return false;
+      return true;
+    });
+    return { ok: true, products: list };
+  }
+
+  // 3) Teacher Registration (All 5 Steps)
+  if (path === '/api/teacher/me' && method === 'GET') {
+    return { ok: true, applicant: demoFormatApplicant(), csrfToken: 'demo-csrf' };
+  }
+
+  if (path === '/api/teacher/logout' && method === 'POST') {
+    demoMemory.teacherApplicant = null;
+    demoMemory.teacherPortfolioImages = [];
+    demoMemory.teacherVideoUrl = '';
+    demoMemory.testAttempt = null;
+    return { ok: true };
+  }
+
+  if (path === '/api/teacher/register' && method === 'POST') {
+    const gender = String(jsonBody.gender || '').trim();
+    const state = String(jsonBody.state || '').trim();
+    if (gender === 'Male') {
+      throw makeDemoError(403, 'Male applicants are not eligible. Only girls and women can register as teachers.', 'GENDER_MALE');
+    }
+    if (gender === 'Other') {
+      throw makeDemoError(403, 'Only girls and women are eligible to register as teachers.', 'GENDER_OTHER');
+    }
+    if (state !== 'Jharkhand') {
+      throw makeDemoError(403, 'Only residents of Jharkhand are eligible at this stage.', 'STATE_NOT_JHARKHAND');
+    }
+    if (!jsonBody.full_name || !jsonBody.email || !jsonBody.mobile || !jsonBody.district || String(jsonBody.password || '').length < 8) {
+      throw makeDemoError(400, 'Please complete all required fields (password minimum 8 characters).');
+    }
+    demoMemory.teacherApplicant = {
+      id: 1,
+      full_name: String(jsonBody.full_name).trim(),
+      email: String(jsonBody.email).trim(),
+      mobile: String(jsonBody.mobile).trim(),
+      gender,
+      state,
+      district: String(jsonBody.district).trim(),
+      current_step: 2,
+      status: 'In Progress',
+      skill_craft: '',
+      years_practicing: '',
+      taught_before: false,
+      experience_desc: '',
+      has_video: false,
+      demo_video_name: '',
+      subject: '',
+      subject_other: ''
+    };
+    demoMemory.teacherPortfolioImages = [];
+    demoMemory.teacherVideoUrl = '';
+    demoMemory.testAttempt = null;
+    return { ok: true, applicant: demoFormatApplicant() };
+  }
+
+  if (path === '/api/teacher/step2' && method === 'POST') {
+    if (!demoMemory.teacherApplicant) throw makeDemoError(401, 'Please register first.');
+    const fd = options.body instanceof FormData ? options.body : null;
+    const files = fd ? fd.getAll('images') : [];
+    const allowed = ['image/jpeg', 'image/png', 'image/webp'];
+    for (const f of files) {
+      if (!f || !f.name) continue;
+      if (!allowed.includes(f.type)) throw makeDemoError(400, 'Only JPG, PNG, and WebP images are allowed.');
+      if (f.size > 5 * 1024 * 1024) throw makeDemoError(400, `"${f.name}" exceeds 5 MB limit.`);
+      demoMemory.teacherPortfolioImages.push({
+        id: demoMemory.nextImgId++,
+        original_name: f.name,
+        url: URL.createObjectURL(f)
+      });
+    }
+    if (fd) {
+      demoMemory.teacherApplicant.skill_craft = String(fd.get('skill_craft') || '').trim();
+      demoMemory.teacherApplicant.years_practicing = String(fd.get('years_practicing') || '').trim();
+      demoMemory.teacherApplicant.taught_before = fd.get('taught_before') === 'true';
+      demoMemory.teacherApplicant.experience_desc = String(fd.get('experience_desc') || '').trim();
+    }
+    if (fd?.get('saveOnly') !== 'true') {
+      demoMemory.teacherApplicant.current_step = Math.max(demoMemory.teacherApplicant.current_step, 3);
+    }
+    return { ok: true, applicant: demoFormatApplicant() };
+  }
+
+  if (path.startsWith('/api/teacher/portfolio-image/') && method === 'DELETE') {
+    const id = Number(path.split('/').pop());
+    demoMemory.teacherPortfolioImages = demoMemory.teacherPortfolioImages.filter((i) => i.id !== id);
+    return { ok: true, applicant: demoFormatApplicant() };
+  }
+
+  if (path === '/api/teacher/step3/continue' && method === 'POST') {
+    if (!demoMemory.teacherApplicant) throw makeDemoError(401, 'Please register first.');
+    demoMemory.teacherApplicant.current_step = Math.max(demoMemory.teacherApplicant.current_step, 4);
+    return { ok: true, applicant: demoFormatApplicant() };
+  }
+
+  if (path === '/api/teacher/test/start' && method === 'POST') {
+    if (!demoMemory.teacherApplicant) throw makeDemoError(401, 'Please register first.');
+    const subject = String(jsonBody.subject || '').trim();
+    const subject_other = String(jsonBody.subject_other || '').trim();
+    if (!subject) throw makeDemoError(400, 'Please select a subject.');
+    demoMemory.teacherApplicant.subject = subject;
+    demoMemory.teacherApplicant.subject_other = subject_other;
+    const effSubj = subject === 'Other' && subject_other ? subject_other : subject;
+
+    if (!demoMemory.testAttempt || demoMemory.testAttempt.status !== 'in_progress') {
+      const fullBank = [...buildDemoSubjectQuestions(effSubj), ...DEMO_GENERAL_QUESTIONS];
+      demoMemory.testAttempt = {
+        id: demoMemory.nextAttemptId++,
+        subject: effSubj,
+        status: 'in_progress',
+        deadline: Date.now() + 20 * 60 * 1000,
+        fullBank,
+        answers: {},
+        score: null,
+        total: 10,
+        passed: false,
+        resultMessageHi: ''
+      };
+    }
+
+    const sanitizedQuestions = demoMemory.testAttempt.fullBank.map(({ correct, ...rest }) => rest);
+    return {
+      ok: true,
+      status: 'in_progress',
+      attemptId: demoMemory.testAttempt.id,
+      subject: demoMemory.testAttempt.subject,
+      deadline: demoMemory.testAttempt.deadline,
+      serverNow: Date.now(),
+      questions: sanitizedQuestions,
+      savedAnswers: demoMemory.testAttempt.answers
+    };
+  }
+
+  if (path === '/api/teacher/test/attempt' && method === 'GET') {
+    if (!demoMemory.testAttempt) throw makeDemoError(404, 'No attempt');
+    if (demoMemory.testAttempt.status === 'submitted') {
+      return {
+        ok: true,
+        status: 'submitted',
+        result: {
+          ...demoMemory.testAttempt,
+          applicantName: demoMemory.teacherApplicant?.full_name || '',
+          applicationStatus: demoMemory.teacherApplicant?.status || ''
+        }
+      };
+    }
+    const sanitizedQuestions = demoMemory.testAttempt.fullBank.map(({ correct, ...rest }) => rest);
+    return {
+      ok: true,
+      status: 'in_progress',
+      attemptId: demoMemory.testAttempt.id,
+      subject: demoMemory.testAttempt.subject,
+      deadline: demoMemory.testAttempt.deadline,
+      serverNow: Date.now(),
+      questions: sanitizedQuestions,
+      savedAnswers: demoMemory.testAttempt.answers
+    };
+  }
+
+  if (path === '/api/teacher/test/answer' && method === 'POST') {
+    if (!demoMemory.testAttempt || demoMemory.testAttempt.status !== 'in_progress') {
+      throw makeDemoError(400, 'Test already submitted or inactive.');
+    }
+    const qId = String(jsonBody.questionId || '');
+    const opt = String(jsonBody.selectedOption || '').toUpperCase();
+    if (qId && ['A', 'B', 'C', 'D'].includes(opt)) {
+      demoMemory.testAttempt.answers[qId] = opt;
+    }
+    return { ok: true };
+  }
+
+  if (path === '/api/teacher/test/submit' && method === 'POST') {
+    if (!demoMemory.testAttempt) throw makeDemoError(404, 'No active attempt');
+    const att = demoMemory.testAttempt;
+    if (att.status !== 'submitted') {
+      let score = 0;
+      for (const q of att.fullBank) {
+        if ((att.answers[String(q.id)] || '').toUpperCase() === q.correct) {
+          score += 1;
+        }
+      }
+      att.score = score;
+      att.total = att.fullBank.length;
+      att.passed = score >= 5;
+      att.status = 'submitted';
+      att.resultMessageHi = att.passed ? DEMO_MSG_PASS_HI : DEMO_MSG_FAIL_HI;
+      if (demoMemory.teacherApplicant) {
+        demoMemory.teacherApplicant.current_step = 5;
+        demoMemory.teacherApplicant.status = att.passed ? 'Passed – Awaiting Admin Approval' : 'Not Passed';
+      }
+    }
+    return {
+      ok: true,
+      result: {
+        attemptId: att.id,
+        status: 'submitted',
+        applicantName: demoMemory.teacherApplicant?.full_name || '',
+        subject: att.subject,
+        score: att.score,
+        total: att.total,
+        passed: att.passed,
+        applicationStatus: demoMemory.teacherApplicant?.status || '',
+        resultMessageHi: att.resultMessageHi
+      },
+      applicant: demoFormatApplicant()
+    };
+  }
+
+  throw makeDemoError(404, getServerOfflineMessage('default'));
+}
+
 function getServerOfflineMessage(context = 'default') {
   const isEn = currentLang === 'en';
   const map = {
@@ -775,6 +1341,9 @@ function getServerOfflineMessage(context = 'default') {
 }
 
 async function apiFetch(url, options = {}, context = 'default') {
+  if (isHiddenDemoActive()) {
+    return handleDemoApi(url, options);
+  }
   const isFormData = typeof FormData !== 'undefined' && options.body instanceof FormData;
   const headers = { ...(options.headers || {}) };
   if (!isFormData && options.body !== undefined && !headers['Content-Type'] && !headers['content-type']) {
@@ -788,6 +1357,10 @@ async function apiFetch(url, options = {}, context = 'default') {
       headers
     });
   } catch (netErr) {
+    demoBackendUnavailable = true;
+    if (isHiddenDemoFlagOn()) {
+      return handleDemoApi(url, options);
+    }
     const err = new Error(getServerOfflineMessage(context));
     err.isOffline = true;
     throw err;
@@ -812,6 +1385,10 @@ async function apiFetch(url, options = {}, context = 'default') {
 
   if (!res.ok) {
     if (isStaticOrServerDown) {
+      demoBackendUnavailable = true;
+      if (isHiddenDemoFlagOn()) {
+        return handleDemoApi(url, options);
+      }
       const err = new Error((isJson && data?.error) || getServerOfflineMessage(context));
       err.isOffline = true;
       err.status = res.status;
@@ -824,6 +1401,10 @@ async function apiFetch(url, options = {}, context = 'default') {
   }
 
   if (!isJson) {
+    demoBackendUnavailable = true;
+    if (isHiddenDemoFlagOn()) {
+      return handleDemoApi(url, options);
+    }
     const err = new Error(getServerOfflineMessage(context));
     err.isOffline = true;
     err.status = res.status;
@@ -1030,7 +1611,7 @@ function initTeacherRegistration() {
     }
     grid.innerHTML = images.map((img) => `
       <div class="tr-thumb-card">
-        <img src="/api/files/image/${img.id}" alt="${escapeHTML(img.original_name)}">
+        <img src="${img.url ? escapeHTML(img.url) : `/api/files/image/${img.id}`}" alt="${escapeHTML(img.original_name)}">
         <div style="font-size:0.78rem;margin-bottom:5px;word-break:break-all;">${escapeHTML(img.original_name)}</div>
         <button type="button" class="tr-thumb-remove" data-img-id="${img.id}">हटाएं (Remove)</button>
       </div>
@@ -1057,7 +1638,7 @@ function initTeacherRegistration() {
     nameEl.textContent = fileName;
     fallback.classList.add('hidden');
     player.classList.remove('hidden');
-    player.src = `/api/files/video/${applicantId}?t=${Date.now()}`;
+    player.src = demoMemory.teacherVideoUrl || `/api/files/video/${applicantId}?t=${Date.now()}`;
     player.onerror = () => {
       player.classList.add('hidden');
       fallback.classList.remove('hidden');
@@ -1086,6 +1667,7 @@ function initTeacherRegistration() {
         }
       }
     } catch (e) {
+      demoBackendUnavailable = true;
       offlineBanner.classList.remove('hidden');
     }
   })();
@@ -1307,6 +1889,33 @@ function initTeacherRegistration() {
 
     const formData = new FormData();
     formData.append('video', file);
+
+    if (isHiddenDemoActive()) {
+      const extOk = /\.(mp4|mov|webm)$/i.test(file.name);
+      if (!extOk) {
+        videoInput.value = '';
+        wrap.classList.add('hidden');
+        return showStepMessage('Only MP4, MOV, and WebM video files are allowed.', 'error');
+      }
+      let pct = 0;
+      const tick = setInterval(() => {
+        pct = Math.min(100, pct + 35);
+        bar.style.width = pct + '%';
+        txt.textContent = pct < 100 ? `${pct}%` : '100% — Uploaded!';
+        if (pct >= 100) {
+          clearInterval(tick);
+          videoInput.value = '';
+          demoMemory.teacherVideoUrl = URL.createObjectURL(file);
+          if (demoMemory.teacherApplicant) {
+            demoMemory.teacherApplicant.has_video = true;
+            demoMemory.teacherApplicant.demo_video_name = file.name;
+          }
+          syncApplicantToUI(demoFormatApplicant());
+          showStepMessage('Demo video uploaded successfully.', 'info');
+        }
+      }, 60);
+      return;
+    }
 
     const xhr = new XMLHttpRequest();
     xhr.open('POST', '/api/teacher/step3/video', true);
@@ -2133,7 +2742,7 @@ function initRoleRegistrations() {
 
     async function submitRegistration() {
       if (isSubmitting) return;
-      if (window.location.protocol === 'file:' || window.location.hostname.endsWith('github.io')) {
+      if (!isHiddenDemoActive() && (window.location.protocol === 'file:' || window.location.hostname.endsWith('github.io'))) {
         return showErr('Registration works only when the server is running.');
       }
 
@@ -2309,7 +2918,8 @@ function initMarketplaceAndProductUpload() {
   let isResubmitting = false;
 
   const isStaticOffline = () =>
-    window.location.protocol === 'file:' || window.location.hostname.endsWith('github.io');
+    !isHiddenDemoActive() &&
+    (window.location.protocol === 'file:' || window.location.hostname.endsWith('github.io'));
 
   async function loadPublicMarketplace() {
     if (isStaticOffline()) {
@@ -2320,9 +2930,14 @@ function initMarketplaceAndProductUpload() {
       const cat = catFilter?.value || 'all';
       const search = searchInput?.value.trim() || '';
       const qs = new URLSearchParams({ category: cat, search });
-      const res = await fetch(`/api/products?${qs.toString()}`);
-      if (!res.ok) throw new Error('offline');
-      const data = await res.json();
+      let data;
+      if (isHiddenDemoActive()) {
+        data = await handleDemoApi(`/api/products?${qs.toString()}`, { method: 'GET' });
+      } else {
+        const res = await fetch(`/api/products?${qs.toString()}`);
+        if (!res.ok) throw new Error('offline');
+        data = await res.json();
+      }
       offlineBanner.classList.add('hidden');
       const products = data.products || [];
 
@@ -2335,7 +2950,8 @@ function initMarketplaceAndProductUpload() {
         emptyFilter.classList.add('hidden');
         liveGrid.classList.remove('hidden');
         liveGrid.innerHTML = products.map((p) => {
-          const imgUrl = p.imageIds && p.imageIds.length ? `/api/products/image/${p.imageIds[0]}` : '';
+          const firstImg = p.imageIds && p.imageIds.length ? p.imageIds[0] : '';
+          const imgUrl = firstImg ? (String(firstImg).startsWith('blob:') ? firstImg : `/api/products/image/${firstImg}`) : '';
           return `
             <article class="sample-card">
               <div class="sample-art-box" style="padding:0;overflow:hidden;min-height:170px;">
@@ -2529,7 +3145,8 @@ function initMarketplaceAndProductUpload() {
         return;
       }
       listEl.innerHTML = myProductsCache.map((p) => {
-        const imgUrl = p.images && p.images.length ? `/api/products/image/${p.images[0].id}` : '';
+        const firstImgId = p.images && p.images.length ? p.images[0].id : '';
+        const imgUrl = firstImgId ? (String(firstImgId).startsWith('blob:') ? firstImgId : `/api/products/image/${firstImgId}`) : '';
         const isRej = p.status === 'Rejected';
         return `
           <article class="sample-card">
