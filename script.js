@@ -748,7 +748,7 @@ let demoBackendUnavailable =
 
 function isHiddenDemoFlagOn() {
   try {
-    return typeof sessionStorage !== 'undefined' && sessionStorage.getItem('sakhi_hidden_demo') === '1';
+    return typeof localStorage !== 'undefined' && localStorage.getItem('sakhi_hidden_demo') === '1';
   } catch (e) {
     return false;
   }
@@ -758,7 +758,7 @@ function isHiddenDemoActive() {
   return demoBackendUnavailable && isHiddenDemoFlagOn();
 }
 
-// Hidden 5-tap logo activation (sessionStorage flag only, zero visual change)
+// Hidden 5-tap logo activation (permanent localStorage flag only, 5 more taps turns off, zero visual change)
 (function initHiddenDemoTapListener() {
   if (typeof document === 'undefined') return;
   let tapCount = 0;
@@ -773,7 +773,13 @@ function isHiddenDemoActive() {
       if (tapCount >= 5) {
         tapCount = 0;
         clearTimeout(tapTimer);
-        try { sessionStorage.setItem('sakhi_hidden_demo', '1'); } catch (e) {}
+        try {
+          if (localStorage.getItem('sakhi_hidden_demo') === '1') {
+            localStorage.removeItem('sakhi_hidden_demo');
+          } else {
+            localStorage.setItem('sakhi_hidden_demo', '1');
+          }
+        } catch (e) {}
         window.dispatchEvent(new Event('sakhi-demo-activated'));
       }
     });
@@ -1230,8 +1236,8 @@ async function handleDemoApi(url, options = {}) {
     if (state !== 'Jharkhand') {
       throw makeDemoError(403, 'Only residents of Jharkhand are eligible at this stage.', 'STATE_NOT_JHARKHAND');
     }
-    if (!jsonBody.full_name || !jsonBody.email || !jsonBody.mobile || !jsonBody.district || String(jsonBody.password || '').length < 8) {
-      throw makeDemoError(400, 'Please complete all required fields (password minimum 8 characters).');
+    if (!jsonBody.full_name || !jsonBody.email || !jsonBody.mobile || !jsonBody.district || !jsonBody.password) {
+      throw makeDemoError(400, 'Please fill in all required fields.');
     }
     const emailClean = String(jsonBody.email).trim();
     const existingTeacher = demoMemory.teachers.find((t) => t.email.toLowerCase() === emailClean.toLowerCase());
@@ -1431,35 +1437,38 @@ async function handleDemoApi(url, options = {}) {
 }
 
 function getServerOfflineMessage(context = 'default') {
-  const isEn = currentLang === 'en';
-  const map = {
-    registration: {
-      en: 'Registration works only when the server is running.',
-      hi: 'पंजीकरण केवल तब काम करता है जब सर्वर चल रहा हो। (Registration works only when the server is running.)'
-    },
-    upload: {
-      en: 'Product upload works only when the server is running.',
-      hi: 'उत्पाद अपलोड केवल तब काम करता है जब सर्वर चल रहा हो। (Product upload works only when the server is running.)'
-    },
-    verification: {
-      en: 'Seller verification works only when the server is running.',
-      hi: 'विक्रेता सत्यापन केवल तब काम करता है जब सर्वर चल रहा हो। (Seller verification works only when the server is running.)'
-    },
-    test: {
-      en: 'Skill test works only when the server is running.',
-      hi: 'कौशल परीक्षा केवल तब काम करती है जब सर्वर चल रहा हो। (Skill test works only when the server is running.)'
-    },
-    marketplace: {
-      en: 'Marketplace works only when the server is running.',
-      hi: 'हाट केवल तब काम करता है जब सर्वर चल रहा हो। (Marketplace works only when the server is running.)'
-    },
-    default: {
-      en: 'This action works only when the server is running.',
-      hi: 'यह सुविधा केवल तब काम करती है जब सर्वर चल रहा हो। (This action works only when the server is running.)'
-    }
-  };
-  const entry = map[context] || map.default;
-  return isEn ? entry.en : entry.hi;
+  if (context === 'registration') {
+    return 'पंजीकरण जल्द शुरू होंगे (Registrations opening soon)';
+  }
+  return 'यह सुविधा जल्द आ रही है (Coming soon)';
+}
+
+function showDemoRegistrationComplete({ name, regId }) {
+  const existing = document.getElementById('demoRegCompleteScreen');
+  if (existing) existing.remove();
+  const overlay = document.createElement('div');
+  overlay.id = 'demoRegCompleteScreen';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.style.cssText =
+    'position:fixed;inset:0;z-index:9999;background:var(--c-bg);color:var(--c-text);font-family:var(--font-body);display:flex;align-items:center;justify-content:center;padding:1.5rem;';
+  overlay.innerHTML = `
+    <div class="tr-card" style="max-width:520px;width:100%;text-align:center;padding:2.25rem 1.75rem;border:2px solid var(--c-sal);background:var(--c-card);">
+      <div style="font-size:2.5rem;margin-bottom:0.75rem;">✓</div>
+      <h2 style="font-family:var(--font-display);color:var(--c-sal-dark);font-size:1.75rem;margin:0 0 0.75rem;">Registration Complete</h2>
+      <div class="tr-detail-grid" style="margin:1.25rem 0;text-align:left;">
+        <div class="tr-detail-item"><label>Name</label><strong>${escapeHTML(name || '')}</strong></div>
+        <div class="tr-detail-item"><label>Registration ID</label><strong>${escapeHTML(regId || '')}</strong></div>
+      </div>
+      <button type="button" id="demoRegBackHomeBtn" class="btn btn-secondary btn-large" style="margin-top:0.5rem;">Back to Home</button>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+  document.getElementById('demoRegBackHomeBtn').addEventListener('click', () => {
+    overlay.remove();
+    const hero = document.getElementById('hero');
+    if (hero) hero.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 }
 
 async function apiFetch(url, options = {}, context = 'default') {
@@ -1790,11 +1799,7 @@ function initTeacherRegistration() {
       }
     } catch (e) {
       demoBackendUnavailable = true;
-      if (isHiddenDemoActive()) {
-        offlineBanner.classList.add('hidden');
-      } else {
-        offlineBanner.classList.remove('hidden');
-      }
+      offlineBanner.classList.add('hidden');
     }
   })();
 
@@ -1915,11 +1920,13 @@ function initTeacherRegistration() {
     if (!full_name || !email || !mobile || !gender || !state || !district || !password) {
       return showStepMessage('Please fill in all required fields.', 'error');
     }
-    if (!/^[6-9]\d{9}$/.test(mobile)) {
-      return showStepMessage('Enter a valid 10-digit Indian mobile number starting with 6–9.', 'error');
-    }
-    if (password.length < 8) {
-      return showStepMessage('Password must be at least 8 characters.', 'error');
+    if (!isHiddenDemoActive()) {
+      if (!/^[6-9]\d{9}$/.test(mobile)) {
+        return showStepMessage('Enter a valid 10-digit Indian mobile number starting with 6–9.', 'error');
+      }
+      if (password.length < 8) {
+        return showStepMessage('Password must be at least 8 characters.', 'error');
+      }
     }
     if (!consent) {
       return showStepMessage('Please tick the consent checkbox to continue.', 'error');
@@ -2454,17 +2461,32 @@ function initRoleRegistrations() {
     }
 
     function validatePersonalFields(needDistrict) {
-      if (state.full_name.trim().length < 2) {
-        showErr('Please enter your full name (minimum 2 characters).');
-        return false;
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.email.trim())) {
-        showErr('Please enter a valid email address.');
-        return false;
-      }
-      if (!/^[6-9]\d{9}$/.test(state.mobile.trim())) {
-        showErr('Please enter a valid 10-digit Indian mobile number starting with 6–9.');
-        return false;
+      if (isHiddenDemoActive()) {
+        if (!state.full_name.trim()) {
+          showErr('Please enter your full name.');
+          return false;
+        }
+        if (!state.email.trim()) {
+          showErr('Please enter your email.');
+          return false;
+        }
+        if (!state.mobile.trim()) {
+          showErr('Please enter your mobile number.');
+          return false;
+        }
+      } else {
+        if (state.full_name.trim().length < 2) {
+          showErr('Please enter your full name (minimum 2 characters).');
+          return false;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.email.trim())) {
+          showErr('Please enter a valid email address.');
+          return false;
+        }
+        if (!/^[6-9]\d{9}$/.test(state.mobile.trim())) {
+          showErr('Please enter a valid 10-digit Indian mobile number starting with 6–9.');
+          return false;
+        }
       }
       if (!state.gender) {
         showErr('Please select your gender.');
@@ -2876,7 +2898,7 @@ function initRoleRegistrations() {
     async function submitRegistration() {
       if (isSubmitting) return;
       if (!isHiddenDemoActive() && (window.location.protocol === 'file:' || window.location.hostname.endsWith('github.io'))) {
-        return showErr('Registration works only when the server is running.');
+        return showErr(getServerOfflineMessage('registration'));
       }
 
       isSubmitting = true;
@@ -2956,8 +2978,13 @@ function initRoleRegistrations() {
           formBox.classList.add('hidden');
           ctaBox.classList.remove('hidden');
         });
+        if (isHiddenDemoActive()) {
+          formBox.classList.add('hidden');
+          ctaBox.classList.remove('hidden');
+          showDemoRegistrationComplete({ name: data.full_name, regId: data.regCode });
+        }
       } catch (err) {
-        showErr('Registration works only when the server is running. Could not connect to the backend.');
+        showErr(err.message || getServerOfflineMessage('registration'));
       } finally {
         isSubmitting = false;
         if (submitBtn) submitBtn.disabled = false;
@@ -3056,7 +3083,7 @@ function initMarketplaceAndProductUpload() {
 
   async function loadPublicMarketplace() {
     if (isStaticOffline()) {
-      offlineBanner.classList.remove('hidden');
+      offlineBanner.classList.add('hidden');
       return;
     }
     try {
@@ -3116,11 +3143,10 @@ function initMarketplaceAndProductUpload() {
       }
     } catch (err) {
       demoBackendUnavailable = true;
+      offlineBanner.classList.add('hidden');
       if (isHiddenDemoActive()) {
-        offlineBanner.classList.add('hidden');
         return loadPublicMarketplace();
       }
-      offlineBanner.classList.remove('hidden');
       liveGrid.classList.add('hidden');
       sampleFallback.classList.remove('hidden');
     }
@@ -3149,7 +3175,7 @@ function initMarketplaceAndProductUpload() {
 
   async function checkSellerSession() {
     if (isStaticOffline()) {
-      document.getElementById('sellerUploadOffline').classList.remove('hidden');
+      document.getElementById('sellerUploadOffline').classList.add('hidden');
       return;
     }
     if (isHiddenDemoActive()) {
@@ -3174,7 +3200,7 @@ function initMarketplaceAndProductUpload() {
         setSellerVerifiedUI(null);
       }
     } catch (e) {
-      document.getElementById('sellerUploadOffline').classList.remove('hidden');
+      document.getElementById('sellerUploadOffline').classList.add('hidden');
     }
   }
 
@@ -3217,7 +3243,7 @@ function initMarketplaceAndProductUpload() {
     const errEl = document.getElementById('sellerVerifyErr');
     errEl.classList.add('hidden');
     if (isStaticOffline()) {
-      errEl.textContent = 'Product upload works only when the server is running.';
+      errEl.textContent = getServerOfflineMessage('verification');
       errEl.classList.remove('hidden');
       return;
     }
