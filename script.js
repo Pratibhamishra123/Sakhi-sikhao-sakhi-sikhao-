@@ -746,9 +746,20 @@ let demoBackendUnavailable =
   typeof window !== 'undefined' &&
   (window.location.protocol === 'file:' || window.location.hostname.endsWith('github.io'));
 
+// Demo flow activation via ?demo=1 URL param (stored only in sessionStorage; old 5-tap removed)
+(function initDemoQueryParam() {
+  if (typeof window === 'undefined') return;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('demo') === '1') {
+      sessionStorage.setItem('sakhi_demo', '1');
+    }
+  } catch (e) {}
+})();
+
 function isHiddenDemoFlagOn() {
   try {
-    return typeof localStorage !== 'undefined' && localStorage.getItem('sakhi_hidden_demo') === '1';
+    return typeof sessionStorage !== 'undefined' && sessionStorage.getItem('sakhi_demo') === '1';
   } catch (e) {
     return false;
   }
@@ -757,34 +768,6 @@ function isHiddenDemoFlagOn() {
 function isHiddenDemoActive() {
   return demoBackendUnavailable && isHiddenDemoFlagOn();
 }
-
-// Hidden 5-tap logo activation (permanent localStorage flag only, 5 more taps turns off, zero visual change)
-(function initHiddenDemoTapListener() {
-  if (typeof document === 'undefined') return;
-  let tapCount = 0;
-  let tapTimer = null;
-  document.addEventListener('DOMContentLoaded', () => {
-    const logoEl = document.querySelector('.brand-logo');
-    if (!logoEl) return;
-    logoEl.addEventListener('click', () => {
-      tapCount += 1;
-      clearTimeout(tapTimer);
-      tapTimer = setTimeout(() => { tapCount = 0; }, 2500);
-      if (tapCount >= 5) {
-        tapCount = 0;
-        clearTimeout(tapTimer);
-        try {
-          if (localStorage.getItem('sakhi_hidden_demo') === '1') {
-            localStorage.removeItem('sakhi_hidden_demo');
-          } else {
-            localStorage.setItem('sakhi_hidden_demo', '1');
-          }
-        } catch (e) {}
-        window.dispatchEvent(new Event('sakhi-demo-activated'));
-      }
-    });
-  });
-})();
 
 const demoMemory = {
   roleCounts: { student: 0, sangi_hub: 0, delivery: 0, seller: 0 },
@@ -1000,12 +983,6 @@ async function handleDemoApi(url, options = {}) {
     if (state !== 'Jharkhand') {
       throw makeDemoError(403, 'Currently open only to residents of Jharkhand.');
     }
-    const dup = demoMemory.registrations.find(
-      (r) => r.role === role && (r.email === email || r.mobile === mobile)
-    );
-    if (dup) {
-      throw makeDemoError(409, `A registration with this mobile number or email already exists for this role (${dup.regCode}).`);
-    }
 
     demoMemory.roleCounts[role] = (demoMemory.roleCounts[role] || 0) + 1;
     const seq = demoMemory.roleCounts[role];
@@ -1060,11 +1037,22 @@ async function handleDemoApi(url, options = {}) {
   }
 
   if (path === '/api/seller/verify' && method === 'POST') {
-    const code = String(jsonBody.sellerCode || '').trim().toUpperCase();
-    const mobile = String(jsonBody.mobile || '').trim();
-    const match = demoMemory.sellers.find((s) => s.regCode === code && s.mobile === mobile);
+    const code = String(jsonBody.sellerCode || '').trim().toUpperCase() || 'SSSS1';
+    const mobile = String(jsonBody.mobile || '').trim() || '0000000000';
+    let match = demoMemory.sellers.find((s) => s.regCode === code && s.mobile === mobile);
     if (!match) {
-      throw makeDemoError(401, 'Please register as a Seller first');
+      match = {
+        id: demoMemory.registrations.length + 1,
+        role: 'seller',
+        regCode: code === 'SSSS2' ? 'SSSS2' : 'SSSS1',
+        full_name: 'Demo Seller',
+        email: 'demo@example.com',
+        mobile,
+        district: 'Ranchi',
+        status: 'Registered – Seller ID Assigned',
+        created_at: new Date().toISOString()
+      };
+      demoMemory.sellers.push(match);
     }
     demoMemory.currentSeller = match;
     return { ok: true, sellerCode: match.regCode, csrfToken: 'demo-csrf' };
@@ -1086,6 +1074,31 @@ async function handleDemoApi(url, options = {}) {
     const price = Number(fd?.get('price'));
     const quantity = Number(fd?.get('quantity'));
     const photos = fd ? fd.getAll('photos') : [];
+    if (isHiddenDemoActive()) {
+      const images = [];
+      for (const f of photos) {
+        if (f && f.name) images.push({ id: URL.createObjectURL(f), original_name: f.name });
+      }
+      const productId = demoMemory.nextProductId++;
+      const prod = {
+        id: productId,
+        seller_reg_id: demoMemory.currentSeller.id,
+        seller_code: demoMemory.currentSeller.regCode,
+        title: title || 'Demo Craft Item',
+        category: category || 'Painting',
+        material: material || 'Natural Clay',
+        description: description || 'Handmade Jharkhand craft.',
+        price: Number.isFinite(price) && price > 0 ? price : 250,
+        quantity: Number.isInteger(quantity) && quantity >= 1 ? quantity : 1,
+        available: 1,
+        status: 'Approved',
+        images,
+        imageIds: images.map((i) => i.id),
+        created_at: new Date().toISOString()
+      };
+      demoMemory.products.unshift(prod);
+      return { ok: true, productId, message: 'आपका उत्पाद समीक्षा के लिए भेज दिया गया है।' };
+    }
     if (!title || !category || !material || !description || !Number.isFinite(price) || price <= 0 || !Number.isInteger(quantity) || quantity < 1) {
       throw makeDemoError(400, 'Please fill in all product fields with a positive price and whole quantity ≥ 1.');
     }
@@ -1134,15 +1147,15 @@ async function handleDemoApi(url, options = {}) {
       const description = String(fd.get('description') || '').trim();
       const price = Number(fd.get('price'));
       const quantity = Number(fd.get('quantity'));
-      if (!title || !category || !material || !description || !Number.isFinite(price) || price <= 0 || !Number.isInteger(quantity) || quantity < 1) {
+        if (!isHiddenDemoActive() && (!title || !category || !material || !description || !Number.isFinite(price) || price <= 0 || !Number.isInteger(quantity) || quantity < 1)) {
         throw makeDemoError(400, 'Please fill in all product fields with a positive price and whole quantity ≥ 1.');
       }
-      prod.title = title;
-      prod.category = category;
-      prod.material = material;
-      prod.description = description;
-      prod.price = price;
-      prod.quantity = quantity;
+      prod.title = title || prod.title;
+      prod.category = category || prod.category;
+      prod.material = material || prod.material;
+      prod.description = description || prod.description;
+      prod.price = Number.isFinite(price) && price > 0 ? price : prod.price;
+      prod.quantity = Number.isInteger(quantity) && quantity >= 1 ? quantity : prod.quantity;
       const photos = fd.getAll('photos').filter((f) => f && f.name);
       if (photos.length) {
         const allowed = ['image/jpeg', 'image/png', 'image/webp'];
@@ -1186,11 +1199,34 @@ async function handleDemoApi(url, options = {}) {
   }
 
   if (path === '/api/teacher/login' && method === 'POST') {
-    const email = String(jsonBody.email || '').trim().toLowerCase();
+    const email = String(jsonBody.email || '').trim().toLowerCase() || 'demo.teacher@local';
     const password = String(jsonBody.password || '');
-    const match = demoMemory.teachers.find((t) => t.email.toLowerCase() === email && t.password === password);
+    let match = demoMemory.teachers.find((t) => t.email.toLowerCase() === email);
     if (!match) {
-      throw makeDemoError(401, 'Invalid email or password.');
+      match = {
+        id: demoMemory.teachers.length + 1,
+        full_name: email.split('@')[0] || 'Demo Teacher',
+        email,
+        mobile: '',
+        password,
+        gender: 'Female',
+        state: 'Jharkhand',
+        district: 'Ranchi',
+        current_step: 2,
+        status: 'In Progress',
+        skill_craft: '',
+        years_practicing: '',
+        taught_before: false,
+        experience_desc: '',
+        has_video: false,
+        demo_video_name: '',
+        subject: '',
+        subject_other: '',
+        _portfolioImages: [],
+        _videoUrl: '',
+        _testAttempt: null
+      };
+      demoMemory.teachers.push(match);
     }
     demoMemory.teacherApplicant = match;
     demoMemory.teacherPortfolioImages = match._portfolioImages || [];
@@ -1233,26 +1269,19 @@ async function handleDemoApi(url, options = {}) {
     if (gender === 'Other') {
       throw makeDemoError(403, 'Only girls and women are eligible to register as teachers.', 'GENDER_OTHER');
     }
-    if (state !== 'Jharkhand') {
+    if (state && state !== 'Jharkhand') {
       throw makeDemoError(403, 'Only residents of Jharkhand are eligible at this stage.', 'STATE_NOT_JHARKHAND');
     }
-    if (!jsonBody.full_name || !jsonBody.email || !jsonBody.mobile || !jsonBody.district || !jsonBody.password) {
-      throw makeDemoError(400, 'Please fill in all required fields.');
-    }
-    const emailClean = String(jsonBody.email).trim();
-    const existingTeacher = demoMemory.teachers.find((t) => t.email.toLowerCase() === emailClean.toLowerCase());
-    if (existingTeacher) {
-      throw makeDemoError(409, 'An application with this email already exists. Please log in to continue.');
-    }
+    const emailClean = String(jsonBody.email || '').trim() || `demo.${Date.now()}@local`;
     const newApplicant = {
       id: demoMemory.teachers.length + 1,
-      full_name: String(jsonBody.full_name).trim(),
+      full_name: String(jsonBody.full_name || '').trim() || 'Demo Teacher',
       email: emailClean,
-      mobile: String(jsonBody.mobile).trim(),
-      password: String(jsonBody.password),
-      gender,
-      state,
-      district: String(jsonBody.district).trim(),
+      mobile: String(jsonBody.mobile || '').trim(),
+      password: String(jsonBody.password || ''),
+      gender: gender || 'Female',
+      state: state || 'Jharkhand',
+      district: String(jsonBody.district || '').trim() || 'Ranchi',
       current_step: 2,
       status: 'In Progress',
       skill_craft: '',
@@ -1642,6 +1671,12 @@ function initTeacherRegistration() {
       li.classList.toggle('done', s < currentStepNum);
     });
     showStepMessage('');
+    if (!regView.classList.contains('hidden') && loginPanel.classList.contains('hidden')) {
+      const targetHash = `#/teacher/register/${currentStepNum}`;
+      if (window.location.hash.startsWith('#/teacher/') && window.location.hash !== targetHash) {
+        window.location.hash = targetHash;
+      }
+    }
   }
 
   async function apiJson(url, options = {}) {
@@ -1917,19 +1952,19 @@ function initTeacherRegistration() {
     const password = document.getElementById('trPassword').value;
     const consent = document.getElementById('trConsent').checked;
 
-    if (!full_name || !email || !mobile || !gender || !state || !district || !password) {
-      return showStepMessage('Please fill in all required fields.', 'error');
-    }
     if (!isHiddenDemoActive()) {
+      if (!full_name || !email || !mobile || !gender || !state || !district || !password) {
+        return showStepMessage('Please fill in all required fields.', 'error');
+      }
       if (!/^[6-9]\d{9}$/.test(mobile)) {
         return showStepMessage('Enter a valid 10-digit Indian mobile number starting with 6–9.', 'error');
       }
       if (password.length < 8) {
         return showStepMessage('Password must be at least 8 characters.', 'error');
       }
-    }
-    if (!consent) {
-      return showStepMessage('Please tick the consent checkbox to continue.', 'error');
+      if (!consent) {
+        return showStepMessage('Please tick the consent checkbox to continue.', 'error');
+      }
     }
 
     const btn = document.getElementById('trStep1NextBtn');
@@ -2462,31 +2497,20 @@ function initRoleRegistrations() {
 
     function validatePersonalFields(needDistrict) {
       if (isHiddenDemoActive()) {
-        if (!state.full_name.trim()) {
-          showErr('Please enter your full name.');
-          return false;
-        }
-        if (!state.email.trim()) {
-          showErr('Please enter your email.');
-          return false;
-        }
-        if (!state.mobile.trim()) {
-          showErr('Please enter your mobile number.');
-          return false;
-        }
-      } else {
-        if (state.full_name.trim().length < 2) {
-          showErr('Please enter your full name (minimum 2 characters).');
-          return false;
-        }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.email.trim())) {
-          showErr('Please enter a valid email address.');
-          return false;
-        }
-        if (!/^[6-9]\d{9}$/.test(state.mobile.trim())) {
-          showErr('Please enter a valid 10-digit Indian mobile number starting with 6–9.');
-          return false;
-        }
+        if (state.gender && !checkGenderMsg(state.gender)) return false;
+        return true;
+      }
+      if (state.full_name.trim().length < 2) {
+        showErr('Please enter your full name (minimum 2 characters).');
+        return false;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.email.trim())) {
+        showErr('Please enter a valid email address.');
+        return false;
+      }
+      if (!/^[6-9]\d{9}$/.test(state.mobile.trim())) {
+        showErr('Please enter a valid 10-digit Indian mobile number starting with 6–9.');
+        return false;
       }
       if (!state.gender) {
         showErr('Please select your gender.');
@@ -2606,9 +2630,11 @@ function initRoleRegistrations() {
           bodyWrap.querySelector('.role-next-btn').addEventListener('click', () => {
             captureCurrentInputs();
             if (!validatePersonalFields(true)) return;
-            if (!state.city_village) return showErr('Please enter your City / Village.');
-            if (!state.block) return showErr('Please enter your Block.');
-            if (!state.dob) return showErr('Please select your Date of Birth.');
+            if (!isHiddenDemoActive()) {
+              if (!state.city_village) return showErr('Please enter your City / Village.');
+              if (!state.block) return showErr('Please enter your Block.');
+              if (!state.dob) return showErr('Please select your Date of Birth.');
+            }
             stepIdx = 1;
             render();
           });
@@ -2661,11 +2687,13 @@ function initRoleRegistrations() {
           });
           bodyWrap.querySelector('.role-submit-btn').addEventListener('click', () => {
             captureCurrentInputs();
-            if (!state.course) return showErr('Please select one course.');
-            if (state.course === 'Regional Languages' && !state.language) {
-              return showErr('Please select a regional language.');
+            if (!isHiddenDemoActive()) {
+              if (!state.course) return showErr('Please select one course.');
+              if (state.course === 'Regional Languages' && !state.language) {
+                return showErr('Please select a regional language.');
+              }
+              if (!state.consent) return showErr('Please tick the consent checkbox.');
             }
-            if (!state.consent) return showErr('Please tick the consent checkbox.');
             submitRegistration();
           });
         }
@@ -2711,10 +2739,12 @@ function initRoleRegistrations() {
           bodyWrap.querySelector('.role-prev-btn').addEventListener('click', () => { captureCurrentInputs(); stepIdx = 0; render(); });
           bodyWrap.querySelector('.role-submit-btn').addEventListener('click', () => {
             captureCurrentInputs();
-            if (!state.district) return showErr('Please select your district of Jharkhand.');
-            if (!state.block) return showErr('Please enter your Block.');
-            if (!state.area_locality) return showErr('Please enter your Area / Village / Locality.');
-            if (!state.consent) return showErr('Please tick the consent checkbox.');
+            if (!isHiddenDemoActive()) {
+              if (!state.district) return showErr('Please select your district of Jharkhand.');
+              if (!state.block) return showErr('Please enter your Block.');
+              if (!state.area_locality) return showErr('Please enter your Area / Village / Locality.');
+              if (!state.consent) return showErr('Please tick the consent checkbox.');
+            }
             submitRegistration();
           });
         }
@@ -2759,9 +2789,11 @@ function initRoleRegistrations() {
           bodyWrap.querySelector('.role-prev-btn').addEventListener('click', () => { captureCurrentInputs(); stepIdx = 0; render(); });
           bodyWrap.querySelector('.role-next-btn').addEventListener('click', () => {
             captureCurrentInputs();
-            if (!state.district) return showErr('Please select your district of Jharkhand.');
-            if (!state.block) return showErr('Please enter your Block.');
-            if (!state.area_locality) return showErr('Please enter your Village / Area / Locality.');
+            if (!isHiddenDemoActive()) {
+              if (!state.district) return showErr('Please select your district of Jharkhand.');
+              if (!state.block) return showErr('Please enter your Block.');
+              if (!state.area_locality) return showErr('Please enter your Village / Area / Locality.');
+            }
             stepIdx = 2;
             render();
           });
@@ -2806,9 +2838,11 @@ function initRoleRegistrations() {
           bodyWrap.querySelector('.role-prev-btn').addEventListener('click', () => { captureCurrentInputs(); stepIdx = 1; render(); });
           bodyWrap.querySelector('.role-submit-btn').addEventListener('click', () => {
             captureCurrentInputs();
-            if (!state.delivery_type) return showErr('Please select your Preferred Delivery Type.');
-            if (!state.availability) return showErr('Please select your Availability.');
-            if (!state.consent) return showErr('Please tick the consent checkbox.');
+            if (!isHiddenDemoActive()) {
+              if (!state.delivery_type) return showErr('Please select your Preferred Delivery Type.');
+              if (!state.availability) return showErr('Please select your Availability.');
+              if (!state.consent) return showErr('Please tick the consent checkbox.');
+            }
             submitRegistration();
           });
         }
@@ -2887,8 +2921,10 @@ function initRoleRegistrations() {
           bodyWrap.querySelector('.role-prev-btn').addEventListener('click', () => { captureCurrentInputs(); stepIdx = 0; render(); });
           bodyWrap.querySelector('.role-submit-btn').addEventListener('click', () => {
             captureCurrentInputs();
-            if (!state.categories.length) return showErr('Please select at least one category.');
-            if (!state.consent) return showErr('Please tick the consent checkbox.');
+            if (!isHiddenDemoActive()) {
+              if (!state.categories.length) return showErr('Please select at least one category.');
+              if (!state.consent) return showErr('Please tick the consent checkbox.');
+            }
             submitRegistration();
           });
         }
@@ -3204,6 +3240,10 @@ function initMarketplaceAndProductUpload() {
     }
   }
 
+  window.addEventListener('sakhi-marketplace-shown', () => {
+    loadPublicMarketplace();
+  });
+
   window.addEventListener('sakhi-demo-activated', () => {
     if (isHiddenDemoActive()) {
       offlineBanner.classList.add('hidden');
@@ -3286,11 +3326,13 @@ function initMarketplaceAndProductUpload() {
     const description = document.getElementById('prodDescription').value.trim();
     const files = document.getElementById('prodPhotosInput').files;
 
-    if (!title || !category || !material || !description || !Number.isFinite(price) || price <= 0 || !Number.isInteger(quantity) || quantity < 1) {
-      return showProdMsg('Please fill in all product fields with a positive price and whole quantity ≥ 1.', true);
-    }
-    if (!files || files.length < 1 || files.length > 4) {
-      return showProdMsg('Please select between 1 and 4 photos (JPG, PNG, or WebP).', true);
+    if (!isHiddenDemoActive()) {
+      if (!title || !category || !material || !description || !Number.isFinite(price) || price <= 0 || !Number.isInteger(quantity) || quantity < 1) {
+        return showProdMsg('Please fill in all product fields with a positive price and whole quantity ≥ 1.', true);
+      }
+      if (!files || files.length < 1 || files.length > 4) {
+        return showProdMsg('Please select between 1 and 4 photos (JPG, PNG, or WebP).', true);
+      }
     }
 
     const fd = new FormData();
@@ -3409,3 +3451,293 @@ function initMarketplaceAndProductUpload() {
     }
   });
 }
+
+// ════════════════════════════════════════════════════════════════
+// 8. HASH-BASED PAGE-WISE NAVIGATION (GitHub Pages compatible)
+// ════════════════════════════════════════════════════════════════
+(function initPageRouter() {
+  if (typeof document === 'undefined' || typeof window === 'undefined') return;
+
+  const ANCHOR_TO_ROUTE = {
+    '#hero': '#/',
+    '#ways-to-join': '#/',
+    '#section-teacher': '#/teacher',
+    '#section-student': '#/student',
+    '#section-sangi-hub': '#/sangi-hub',
+    '#section-competitions': '#/competitions',
+    '#section-seller': '#/seller',
+    '#section-customer': '#/marketplace',
+    '#section-delivery': '#/delivery',
+    '#pricing': '#/pricing',
+    '#faq': '#/faq'
+  };
+
+  const ROUTE_SECTIONS = {
+    '/': ['hero', 'ways-to-join'],
+    '/teacher': ['section-teacher'],
+    '/student': ['section-student'],
+    '/sangi-hub': ['section-sangi-hub'],
+    '/competitions': ['section-competitions'],
+    '/seller': ['section-seller'],
+    '/marketplace': ['section-customer'],
+    '/delivery': ['section-delivery'],
+    '/pricing': ['pricing'],
+    '/faq': ['faq']
+  };
+
+  const ROLE_SLUG = {
+    student: 'student',
+    sangi_hub: 'sangi-hub',
+    delivery: 'delivery',
+    seller: 'seller'
+  };
+
+  function normalizeHash(rawHash) {
+    const h = (rawHash || '').trim();
+    if (!h || h === '#' || h === '#/' || h === '#hero' || h === '#ways-to-join') return '/';
+    if (ANCHOR_TO_ROUTE[h]) return ANCHOR_TO_ROUTE[h].slice(1);
+    if (h.startsWith('#/')) return h.slice(1).replace(/\/+$/, '') || '/';
+    return '/';
+  }
+
+  function navigate(routePath) {
+    const target = routePath.startsWith('#') ? routePath : `#${routePath.startsWith('/') ? '' : '/'}${routePath}`;
+    if (window.location.hash !== target) {
+      window.location.hash = target;
+    } else {
+      applyRoute();
+    }
+  }
+
+  function getBaseRoute(routePath) {
+    const parts = routePath.split('/').filter(Boolean);
+    if (!parts.length) return '/';
+    return '/' + parts[0];
+  }
+
+  let navBarEl = null;
+  let allSections = [];
+  let allStrips = [];
+
+  function ensureNavBar() {
+    if (navBarEl) return navBarEl;
+    const main = document.querySelector('main') || document.body;
+    navBarEl = document.createElement('div');
+    navBarEl.id = 'pageNavBar';
+    navBarEl.className = 'page-nav-bar hidden';
+    navBarEl.innerHTML = `
+      <div class="container page-nav-inner">
+        <button type="button" id="pageNavBackBtn" class="btn btn-outline">← Back</button>
+        <button type="button" id="pageNavHomeBtn" class="btn btn-outline">Home</button>
+      </div>
+    `;
+    main.insertBefore(navBarEl, main.firstChild);
+    navBarEl.querySelector('#pageNavBackBtn').addEventListener('click', () => {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        navigate('/');
+      }
+    });
+    navBarEl.querySelector('#pageNavHomeBtn').addEventListener('click', () => {
+      navigate('/');
+    });
+    return navBarEl;
+  }
+
+  function showOnlySections(visibleIds, isHome) {
+    document.body.classList.add('page-router-active');
+    const visSet = new Set(visibleIds);
+    allSections.forEach((sec) => {
+      const show = visSet.has(sec.id);
+      sec.setAttribute('data-page-hidden', show ? 'false' : 'true');
+    });
+    allStrips.forEach((strip) => {
+      strip.setAttribute('data-page-hidden', isHome ? 'false' : 'true');
+    });
+    const bar = ensureNavBar();
+    bar.classList.toggle('hidden', isHome);
+    // Highlight matching nav link
+    document.querySelectorAll('.nav-link').forEach((link) => {
+      const href = link.getAttribute('href') || '';
+      const mapped = ANCHOR_TO_ROUTE[href] || '';
+      link.classList.toggle('active', mapped === `#${visibleIds[0] ? (Object.keys(ROUTE_SECTIONS).find((k) => ROUTE_SECTIONS[k][0] === visibleIds[0]) || '/') : '/'}`);
+    });
+  }
+
+  function applyRoleSubRoute(roleKey, subParts) {
+    const mount = document.querySelector(`[data-role-reg="${roleKey}"]`);
+    if (!mount) return;
+    const ctaBox = mount.querySelector('.role-cta-box');
+    const formBox = mount.querySelector('.role-form-box');
+    const openBtn = mount.querySelector('.role-open-btn');
+    if (!ctaBox || !formBox) return;
+
+    if (!subParts.length) {
+      formBox.classList.add('hidden');
+      ctaBox.classList.remove('hidden');
+      return;
+    }
+    if (subParts[0] === 'register') {
+      if (formBox.classList.contains('hidden') && openBtn) {
+        openBtn.click();
+      }
+      const targetStep = Number(subParts[1] || 1);
+      // Sync step visually using Prev/Next buttons if needed
+      let guard = 0;
+      while (guard++ < 4) {
+        const curStepEl = mount.querySelector('.tr-prog-step.active');
+        const curStep = curStepEl ? Number(curStepEl.getAttribute('data-step') || 1) : 1;
+        if (curStep === targetStep) break;
+        if (curStep < targetStep) {
+          const nb = mount.querySelector('.role-next-btn');
+          if (!nb) break;
+          nb.click();
+        } else {
+          const pb = mount.querySelector('.role-prev-btn');
+          if (!pb) break;
+          pb.click();
+        }
+      }
+    }
+  }
+
+  function applyTeacherSubRoute(subParts) {
+    const infoView = document.getElementById('teacherInfoView');
+    const regView = document.getElementById('teacherRegView');
+    const loginPanel = document.getElementById('teacherLoginPanel');
+    const progressBar = document.getElementById('teacherProgressSteps');
+    if (!infoView || !regView) return;
+
+    if (!subParts.length) {
+      regView.classList.add('hidden');
+      regView.hidden = true;
+      infoView.classList.remove('hidden');
+      return;
+    }
+
+    infoView.classList.add('hidden');
+    regView.hidden = false;
+    regView.classList.remove('hidden');
+
+    if (subParts[0] === 'login') {
+      loginPanel?.classList.remove('hidden');
+      progressBar?.classList.add('hidden');
+      for (let i = 1; i <= 5; i++) document.getElementById(`tStep${i}`)?.classList.add('hidden');
+      return;
+    }
+
+    if (subParts[0] === 'register') {
+      const stepNum = Math.max(1, Math.min(5, Number(subParts[1] || 1)));
+      loginPanel?.classList.add('hidden');
+      progressBar?.classList.remove('hidden');
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById(`tStep${i}`)?.classList.toggle('hidden', i !== stepNum);
+      }
+      progressBar?.querySelectorAll('.tr-prog-step').forEach((li) => {
+        const s = Number(li.getAttribute('data-step'));
+        li.classList.toggle('active', s === stepNum);
+        li.classList.toggle('done', s < stepNum);
+      });
+    }
+  }
+
+  function applyMarketplaceSubRoute(subParts) {
+    const liveView = document.getElementById('marketplaceLiveView');
+    const toolbar = document.getElementById('marketplaceToolbar');
+    const uploadPanel = document.getElementById('productUploadPanel');
+    if (!liveView || !toolbar || !uploadPanel) return;
+
+    if (subParts[0] === 'upload') {
+      liveView.classList.add('hidden');
+      toolbar.classList.add('hidden');
+      uploadPanel.classList.remove('hidden');
+    } else {
+      uploadPanel.classList.add('hidden');
+      toolbar.classList.remove('hidden');
+      liveView.classList.remove('hidden');
+      window.dispatchEvent(new Event('sakhi-marketplace-shown'));
+    }
+  }
+
+  function applyRoute() {
+    const routePath = normalizeHash(window.location.hash);
+    const parts = routePath.split('/').filter(Boolean);
+    const base = getBaseRoute(routePath);
+    const visibleIds = ROUTE_SECTIONS[base] || ROUTE_SECTIONS['/'];
+    const isHome = base === '/';
+
+    showOnlySections(visibleIds, isHome);
+
+    if (base === '/teacher') applyTeacherSubRoute(parts.slice(1));
+    if (base === '/student') applyRoleSubRoute('student', parts.slice(1));
+    if (base === '/sangi-hub') applyRoleSubRoute('sangi_hub', parts.slice(1));
+    if (base === '/delivery') applyRoleSubRoute('delivery', parts.slice(1));
+    if (base === '/seller') applyRoleSubRoute('seller', parts.slice(1));
+    if (base === '/marketplace') applyMarketplaceSubRoute(parts.slice(1));
+
+    // Close mobile nav drawer if open
+    const navMenu = document.getElementById('main-nav');
+    if (navMenu) navMenu.classList.remove('open');
+
+    // Every new page starts at the top
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function wirePageNavHooks() {
+    // Intercept all internal anchor links to use hash routing
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      const href = a.getAttribute('href');
+      if (href === '#main-content') return;
+      if (ANCHOR_TO_ROUTE[href]) {
+        e.preventDefault();
+        navigate(ANCHOR_TO_ROUTE[href]);
+      }
+    });
+
+    // Teacher entry/back buttons update hash routes
+    document.getElementById('btnOpenTeacherRegTop')?.addEventListener('click', () => navigate('/teacher/register/1'));
+    document.getElementById('btnOpenTeacherRegBottom')?.addEventListener('click', () => navigate('/teacher/register/1'));
+    document.getElementById('btnOpenTeacherLoginTop')?.addEventListener('click', () => navigate('/teacher/login'));
+    document.getElementById('btnOpenTeacherLoginBottom')?.addEventListener('click', () => navigate('/teacher/login'));
+    document.getElementById('btnBackToTeacherInfo')?.addEventListener('click', () => navigate('/teacher'));
+    document.getElementById('btnOpenProductUpload')?.addEventListener('click', () => navigate('/marketplace/upload'));
+    document.getElementById('btnBackToMarketplace')?.addEventListener('click', () => navigate('/marketplace'));
+
+    // Role registration open/back buttons update hash routes
+    Object.entries(ROLE_SLUG).forEach(([roleKey, slug]) => {
+      const mount = document.querySelector(`[data-role-reg="${roleKey}"]`);
+      if (!mount) return;
+      mount.querySelector('.role-open-btn')?.addEventListener('click', () => {
+        if (!window.location.hash.startsWith(`#/${slug}/register`)) {
+          navigate(`/${slug}/register/1`);
+        }
+      });
+      mount.querySelector('.role-back-btn')?.addEventListener('click', () => {
+        navigate(`/${slug}`);
+      });
+    });
+
+    // Sync Teacher step changes with hash URL
+    document.getElementById('trStep2PrevBtn')?.addEventListener('click', () => navigate('/teacher/register/1'));
+    document.getElementById('trStep3PrevBtn')?.addEventListener('click', () => navigate('/teacher/register/2'));
+    document.getElementById('trStep4PrevBtn')?.addEventListener('click', () => navigate('/teacher/register/3'));
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    allSections = Array.from(document.querySelectorAll('main > section'));
+    allStrips = Array.from(document.querySelectorAll('main > .sohrai-border-strip'));
+    ensureNavBar();
+    wirePageNavHooks();
+    window.addEventListener('hashchange', applyRoute);
+    applyRoute();
+  });
+
+  window.__sakhiRouter = {
+    navigate,
+    applyRoute,
+    getRoute: () => normalizeHash(window.location.hash)
+  };
+})();

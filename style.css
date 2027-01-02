@@ -2825,3 +2825,32 @@ body {
   font-weight: 700;
 }
 
+
+/* Minimal hash-route page view toggling (reuses existing palette & typography) */
+body.page-router-active section[data-page-hidden="true"],
+body.page-router-active .sohrai-border-strip[data-page-hidden="true"] {
+  display: none !important;
+}
+
+.page-nav-bar {
+  background: var(--c-bg);
+  border-bottom: 1px solid var(--c-card-border);
+  padding: 0.75rem 0;
+}
+
+.page-nav-bar.hidden {
+  display: none;
+}
+
+.page-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.page-nav-bar .btn {
+  min-height: 40px;
+  padding: 0.4rem 1rem;
+  font-size: 0.95rem;
+}
